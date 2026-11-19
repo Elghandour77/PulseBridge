@@ -1,0 +1,44 @@
+﻿table_name|rows_loaded|status
+----------|-----------|------
+silver.person|5452|SUCCESS
+silver.blood_test|10099|SUCCESS
+silver.watch_day|41971|SUCCESS
+silver.outcome|5246|SUCCESS
+silver.guideline|12|SUCCESS
+silver.reject_log|159|SUCCESS
+gate_id|result|check_text|expected|actual
+-------|------|----------|--------|------
+S1|PASS|no duplicate keys (person, test, day, outcome)|0|0
+S2|PASS|every test, watch day and outcome belongs to a person in silver.person|0|0
+S3|PASS|codes are words from the allowed list (dataset, sex, test, weekday)|0|0
+S4|PASS|numbers inside their ranges (age 20-79, HbA1c 2-20, cholesterol 20-1500, steps >= 0, hours 0-24)|0|0
+S5|PASS|full_day recomputed from Bronze agrees with Silver (rule W2)|0|0
+S6|PASS|the weekday in PhysioNet equals the weekday in CDC for every NHANES day (two sources agree)|0|0
+S7|PASS|every rejected row has a rule and a reason|0|0
+S8|PASS|reconciliation balance = 0: cdc_people|0|0
+S8|PASS|reconciliation balance = 0: cdc_sugar_test|0|0
+S8|PASS|reconciliation balance = 0: cdc_cholesterol_test|0|0
+S8|PASS|reconciliation balance = 0: cdc_diabetes_question|0|0
+S8|PASS|reconciliation balance = 0: cdc_cholesterol_question|0|0
+S8|PASS|reconciliation balance = 0: physionet_daily_steps|0|0
+S8|PASS|reconciliation balance = 0: cdc_watch_days|0|0
+S8|PASS|reconciliation balance = 0: nchs_deaths|0|0
+S8|PASS|reconciliation balance = 0: fitbit_daily_steps|0|0
+S8|PASS|reconciliation balance = 0: fitbit_sleep|0|0
+S8|PASS|reconciliation balance = 0: guidelines|0|0
+S9|PASS|every Silver row carries the batch that wrote it|0|0
+ord|bronze_table|silver_table|bronze_rows|silver_rows|not_applicable|out_of_study|duplicates|rejected|balance|not_applicable_means
+---|------------|------------|-----------|-----------|--------------|------------|----------|--------|-------|--------------------
+1|cdc_people|silver.person (NHANES)|10175|5417|0|4758|0|0|0|not applicable = -
+2|cdc_sugar_test|silver.blood_test (sugar)|6979|5073|336|1570|0|0|0|blank result = not tested
+3|cdc_cholesterol_test|silver.blood_test (cholesterol)|8291|5026|667|2598|0|0|0|blank result = not tested
+4|cdc_diabetes_question|silver.person.told_diabetes|9770|5417|0|4353|0|0|0|answers of study people become told_diabetes
+5|cdc_cholesterol_question|silver.person.told_high_cholesterol|6464|5417|0|1047|0|0|0|answers of study people become told_high_cholesterol
+6|physionet_daily_steps|silver.watch_day (NHANES)|69018|40598|0|28420|0|0|0|day with no CDC wear row
+7|cdc_watch_days|silver.watch_day (NHANES)|69018|40598|0|28420|0|0|0|day with no PhysioNet steps row
+8|nchs_deaths|silver.outcome|10175|5246|12|4758|0|159|0|not linked to the death records (ELIGSTAT not 1)
+9|fitbit_daily_steps|silver.watch_day (Fitbit)|1397|1373|0|0|24|0|0|not applicable = -
+10|fitbit_sleep|silver.watch_day.sleep_hours (Fitbit)|413|410|0|0|3|0|0|night with no Fitbit step day
+11|guidelines|silver.guideline|12|12|0|0|0|0|0|not applicable = -
+
+(11 rows affected)

@@ -1,0 +1,14 @@
+﻿Changed database context to 'pulsebridge_simple'.
+
+(5 rows affected)
+
+(11 rows affected)
+
+(21 rows affected)
+meta_table|rows
+----------|----
+meta.source|5
+meta.landing_file|11
+meta.cleaning_rule|21
+
+(3 rows affected)

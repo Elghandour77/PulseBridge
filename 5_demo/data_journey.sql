@@ -1,0 +1,44 @@
+-- PulseBridge Simple: the data journey, live. Read-only. Select one block, then Ctrl+Shift+E (VS Code) or F5 (SSMS).
+USE pulsebridge_simple;
+GO
+-- 0) The warehouse at a glance: tables and rows per layer
+SELECT s.name AS layer, COUNT(DISTINCT t.object_id) AS tables, SUM(p.rows) AS rows
+FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id JOIN sys.partitions p ON p.object_id = t.object_id AND p.index_id IN (0, 1)
+WHERE s.name IN ('bronze', 'silver', 'gold') GROUP BY s.name ORDER BY CASE s.name WHEN 'bronze' THEN 1 WHEN 'silver' THEN 2 ELSE 3 END;
+
+-- 1) One NHANES person, Bronze (text, CDC codes) -> Silver (plain words) -> Gold (keys and levels)
+SELECT p.SEQN, p.RIAGENDR, p.RIDAGEYR, s.LBXGH, d.DIQ010
+FROM bronze.cdc_people p LEFT JOIN bronze.cdc_sugar_test s ON s.SEQN = p.SEQN LEFT JOIN bronze.cdc_diabetes_question d ON d.SEQN = p.SEQN
+WHERE p.SEQN = '73595';
+SELECT * FROM silver.person WHERE person_id = 'NHANES-73595';
+SELECT * FROM silver.blood_test WHERE person_id = 'NHANES-73595';
+SELECT p.person_id, m.measure_name, f.value, l.level, l.meaning
+FROM gold.fact_blood_test f JOIN gold.dim_person p ON p.person_key = f.person_key
+JOIN gold.dim_measure m ON m.measure_key = f.measure_key JOIN gold.dim_level l ON l.level_key = f.level_key
+WHERE p.person_id = 'NHANES-73595';
+
+-- 2) The same person's week on the watch: PhysioNet steps + CDC wear and sleep -> one Silver day -> one Gold summary
+SELECT SEQN, PAXDAYM, steps FROM bronze.physionet_daily_steps WHERE SEQN = '73595' ORDER BY TRY_CONVERT(INT, PAXDAYM);
+SELECT SEQN, PAXDAYD, PAXWWMD, PAXSWMD, PAXQFD FROM bronze.cdc_watch_days WHERE SEQN = '73595' ORDER BY TRY_CONVERT(INT, PAXDAYD);
+SELECT day_no, weekday, steps, sleep_hours, worn_hours, full_day FROM silver.watch_day WHERE person_id = 'NHANES-73595' ORDER BY day_no;
+SELECT * FROM gold.person_summary WHERE person_id = 'NHANES-73595';   -- 17,637 steps a day, yet sugar in the diabetes range and never told
+
+-- 3) A real Fitbit user: the same day in both exports (Bronze keeps both, Silver keeps the complete one)
+SELECT Id, ActivityDate, TotalSteps, export_file FROM bronze.fitbit_daily_steps WHERE Id = '1503960366' AND ActivityDate = '4/12/2016';
+SELECT person_id, day_no, activity_date, steps, sleep_hours, full_day FROM silver.watch_day WHERE person_id = 'FITBIT-1503960366' AND activity_date = '2016-04-12';
+
+-- 4) Every row accounted for, and the quality gates
+SELECT * FROM audit.vw_reconciliation ORDER BY ord;
+SELECT layer, gate_id, check_text, expected, actual, passed FROM audit.quality_gate
+WHERE batch_id IN (SELECT TOP (2) batch_id FROM audit.quality_gate GROUP BY batch_id ORDER BY MAX(gate_row) DESC) ORDER BY gate_row;
+
+-- 5) The questions Gold answers
+SELECT * FROM gold.vw_bus_matrix;
+SELECT * FROM gold.vw_hidden_by_age_sex WHERE sex = 'all';
+SELECT * FROM gold.vw_steps_vs_sugar;
+SELECT * FROM gold.vw_steps_vs_death;
+SELECT * FROM gold.vw_weekday_steps;
+
+-- 6) What any column means
+SELECT layer, table_name, column_name, meaning FROM audit.vw_dictionary ORDER BY layer_order, table_name, column_id;
+GO

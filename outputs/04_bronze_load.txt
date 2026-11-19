@@ -1,0 +1,76 @@
+﻿table_name|rows_loaded|status|message
+----------|-----------|------|-------
+bronze.cdc_people|10175|SUCCESS|rows 10175 (manifest 10175), columns 3 (manifest 3)
+bronze.cdc_sugar_test|6979|SUCCESS|rows 6979 (manifest 6979), columns 2 (manifest 2)
+bronze.cdc_cholesterol_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_diabetes_question|9770|SUCCESS|rows 9770 (manifest 9770), columns 2 (manifest 2)
+bronze.cdc_cholesterol_question|6464|SUCCESS|rows 6464 (manifest 6464), columns 2 (manifest 2)
+bronze.cdc_watch_days|69018|SUCCESS|rows 69018 (manifest 69018), columns 6 (manifest 6)
+bronze.physionet_daily_steps|69018|SUCCESS|rows 69018 (manifest 69018), columns 5 (manifest 5)
+bronze.nchs_deaths|10175|SUCCESS|rows 10175 (manifest 10175), columns 4 (manifest 4)
+bronze.fitbit_daily_steps|1397|SUCCESS|rows 1397 (manifest 1397), columns 4 (manifest 4)
+bronze.fitbit_sleep|413|SUCCESS|rows 413 (manifest 413), columns 4 (manifest 4)
+bronze.guidelines|12|SUCCESS|rows 12 (manifest 12), columns 9 (manifest 9)
+table_name|rows_loaded|status|message
+----------|-----------|------|-------
+bronze.cdc_people|10175|SUCCESS|rows 10175 (manifest 10175), columns 3 (manifest 3)
+bronze.cdc_sugar_test|6979|SUCCESS|rows 6979 (manifest 6979), columns 2 (manifest 2)
+bronze.cdc_cholesterol_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_diabetes_question|9770|SUCCESS|rows 9770 (manifest 9770), columns 2 (manifest 2)
+bronze.cdc_cholesterol_question|6464|SUCCESS|rows 6464 (manifest 6464), columns 2 (manifest 2)
+bronze.cdc_watch_days|69018|SUCCESS|rows 69018 (manifest 69018), columns 6 (manifest 6)
+bronze.physionet_daily_steps|69018|SUCCESS|rows 69018 (manifest 69018), columns 5 (manifest 5)
+bronze.nchs_deaths|10175|SUCCESS|rows 10175 (manifest 10175), columns 4 (manifest 4)
+bronze.fitbit_daily_steps|1397|SUCCESS|rows 1397 (manifest 1397), columns 4 (manifest 4)
+bronze.fitbit_sleep|413|SUCCESS|rows 413 (manifest 413), columns 4 (manifest 4)
+bronze.guidelines|12|SUCCESS|rows 12 (manifest 12), columns 9 (manifest 9)
+cdc_file|variable|code|description|published_count|bronze_count|result
+--------|--------|----|-----------|---------------|------------|------
+BPQ_H|BPQ080|.|Missing|0|0|MATCH
+BPQ_H|BPQ080|1|Yes|2037|2037|MATCH
+BPQ_H|BPQ080|2|No|4391|4391|MATCH
+BPQ_H|BPQ080|7|Refused|0|0|MATCH
+BPQ_H|BPQ080|9|Don't know|36|36|MATCH
+DEMO_H|RIAGENDR|.|Missing|0|0|MATCH
+DEMO_H|RIAGENDR|1|Male|5003|5003|MATCH
+DEMO_H|RIAGENDR|2|Female|5172|5172|MATCH
+DEMO_H|RIDAGEYR|.|Missing|0|0|MATCH
+DEMO_H|RIDAGEYR|0 to 79|Range of Values|9823|9823|MATCH
+DEMO_H|RIDAGEYR|80|80 years of age and over|352|352|MATCH
+DIQ_H|DIQ010|.|Missing|1|1|MATCH
+DIQ_H|DIQ010|1|Yes|737|737|MATCH
+DIQ_H|DIQ010|2|No|8841|8841|MATCH
+DIQ_H|DIQ010|3|Borderline|185|185|MATCH
+DIQ_H|DIQ010|7|Refused|1|1|MATCH
+DIQ_H|DIQ010|9|Don't know|5|5|MATCH
+GHB_H|LBXGH|.|Missing|336|336|MATCH
+GHB_H|LBXGH|3.5 to 17.5|Range of Values|6643|6643|MATCH
+PAXDAY_H|PAXDAYD|< blank >|Missing|0|0|MATCH
+PAXDAY_H|PAXDAYD|1|1st day of wear|7776|7776|MATCH
+PAXDAY_H|PAXDAYD|2|2nd day of wear|7769|7769|MATCH
+PAXDAY_H|PAXDAYD|3|3rd day of wear|7732|7732|MATCH
+PAXDAY_H|PAXDAYD|4|4th day of wear|7702|7702|MATCH
+PAXDAY_H|PAXDAYD|5|5th day of wear|7671|7671|MATCH
+PAXDAY_H|PAXDAYD|6|6th day of wear|7641|7641|MATCH
+PAXDAY_H|PAXDAYD|7|7th day of wear|7610|7610|MATCH
+PAXDAY_H|PAXDAYD|8|8th day of wear|7580|7580|MATCH
+PAXDAY_H|PAXDAYD|9|9th day of wear|7537|7537|MATCH
+PAXDAY_H|PAXDAYWD|< blank >|Missing|0|0|MATCH
+PAXDAY_H|PAXDAYWD|1|Sunday|11358|11358|MATCH
+PAXDAY_H|PAXDAYWD|2|Monday|10641|10641|MATCH
+PAXDAY_H|PAXDAYWD|3|Tuesday|9521|9521|MATCH
+PAXDAY_H|PAXDAYWD|4|Wednesday|9035|9035|MATCH
+PAXDAY_H|PAXDAYWD|5|Thursday|9140|9140|MATCH
+PAXDAY_H|PAXDAYWD|6|Friday|9029|9029|MATCH
+PAXDAY_H|PAXDAYWD|7|Saturday|10294|10294|MATCH
+PAXDAY_H|PAXQFD|.|Missing|0|0|MATCH
+PAXDAY_H|PAXQFD|0 to 3110|Range of Values|69018|69018|MATCH
+PAXDAY_H|PAXSWMD|.|Missing|0|0|MATCH
+PAXDAY_H|PAXSWMD|0 to 1440|Range of Values|69018|69018|MATCH
+PAXDAY_H|PAXWWMD|.|Missing|0|0|MATCH
+PAXDAY_H|PAXWWMD|0 to 1438|Range of Values|69018|69018|MATCH
+TCHOL_H|LBXTC|.|Missing|667|667|MATCH
+TCHOL_H|LBXTC|69 to 813|Range of Values|7624|7624|MATCH
+codebook_lines|matched
+--------------|-------
+45|45

@@ -1,0 +1,12 @@
+cdc_people.csv                    10,175 rows  3 columns   from cdc/DEMO_H.XPT
+cdc_sugar_test.csv                 6,979 rows  2 columns   from cdc/GHB_H.XPT
+cdc_cholesterol_test.csv           8,291 rows  2 columns   from cdc/TCHOL_H.XPT
+cdc_diabetes_question.csv          9,770 rows  2 columns   from cdc/DIQ_H.XPT
+cdc_cholesterol_question.csv       6,464 rows  2 columns   from cdc/BPQ_H.XPT
+cdc_watch_days.csv                69,018 rows  6 columns   from cdc/PAXDAY_H.XPT
+physionet_daily_steps.csv         69,018 rows  5 columns   from nhanes_steps_2011_2014/csv/nhanes_1440_scsslsteps.csv.xz
+nchs_deaths.csv                   10,175 rows  4 columns   from mortality/NHANES_2013_2014_MORT_2019_PUBLIC.dat
+fitbit_daily_steps.csv             1,397 rows  4 columns   from fitbit/mturkfitbit_export_3.12.16-4.11.16.zip;fitbit/mturkfitbit_export_4.12.16-5.12.16.zip
+fitbit_sleep.csv                     413 rows  4 columns   from fitbit/mturkfitbit_export_3.12.16-4.11.16.zip;fitbit/mturkfitbit_export_4.12.16-5.12.16.zip
+guidelines.csv                        12 rows  9 columns   from simple/1_extract/guidelines.csv
+_cdc_published.csv                   45 codebook lines

@@ -1,0 +1,13 @@
+measure,level,low,high,unit,age_from,age_to,meaning,source
+sugar_hba1c,normal,,5.7,%,,,"Below 5.7 %: normal blood sugar","American Diabetes Association. Standards of Care in Diabetes 2024, section 2 Diagnosis and Classification. Diabetes Care 47 (Suppl 1)"
+sugar_hba1c,prediabetes,5.7,6.5,%,,,"5.7 to 6.4 %: prediabetes","American Diabetes Association. Standards of Care in Diabetes 2024, section 2 Diagnosis and Classification. Diabetes Care 47 (Suppl 1)"
+sugar_hba1c,diabetes,6.5,,%,,,"6.5 % or more: diabetes range","American Diabetes Association. Standards of Care in Diabetes 2024, section 2 Diagnosis and Classification. Diabetes Care 47 (Suppl 1)"
+cholesterol,desirable,,200,mg/dL,,,"Below 200 mg/dL: desirable","National Cholesterol Education Program, Adult Treatment Panel III. NHLBI, 2002"
+cholesterol,borderline_high,200,240,mg/dL,,,"200 to 239 mg/dL: borderline high","National Cholesterol Education Program, Adult Treatment Panel III. NHLBI, 2002"
+cholesterol,high,240,,mg/dL,,,"240 mg/dL or more: high","National Cholesterol Education Program, Adult Treatment Panel III. NHLBI, 2002"
+steps,below_target,,8000,steps per day,18,59,"Under 8,000 steps a day (adults under 60)","Paluch AE et al. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. Lancet Public Health 2022;7:e219-e228"
+steps,at_target,8000,,steps per day,18,59,"8,000 steps a day or more: the risk of death stops falling around 8,000-10,000 steps (adults under 60)","Paluch AE et al. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. Lancet Public Health 2022;7:e219-e228"
+steps,below_target,,6000,steps per day,60,120,"Under 6,000 steps a day (adults 60 and older)","Paluch AE et al. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. Lancet Public Health 2022;7:e219-e228"
+steps,at_target,6000,,steps per day,60,120,"6,000 steps a day or more: the risk of death stops falling around 6,000-8,000 steps (adults 60 and older)","Paluch AE et al. Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts. Lancet Public Health 2022;7:e219-e228"
+sleep_hours,short,,7,hours,,,"Less than 7 hours a night","Watson NF et al. Recommended amount of sleep for a healthy adult: AASM and Sleep Research Society consensus. Sleep 2015;38(6):843-844"
+sleep_hours,enough,7,,hours,,,"7 hours a night or more","Watson NF et al. Recommended amount of sleep for a healthy adult: AASM and Sleep Research Society consensus. Sleep 2015;38(6):843-844"

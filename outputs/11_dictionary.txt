@@ -1,0 +1,8 @@
+﻿Changed database context to 'pulsebridge_simple'.
+layer|columns|without_meaning
+-----|-------|---------------
+bronze|43|0
+gold|65|0
+silver|48|0
+layer|table_name|column_name
+-----|----------|-----------

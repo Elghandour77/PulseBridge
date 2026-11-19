@@ -1,0 +1,32 @@
+﻿Changed database context to 'pulsebridge_simple'.
+1) Rows before
+table_name|rows
+----------|----
+silver.person|5452
+silver.blood_test|10099
+silver.watch_day|41971
+silver.outcome|5246
+2) Load Silver with @force_fail = 1 (it stops after person and blood_test)
+Stopped: Forced failure (demo): person and blood_test are loaded, nothing is committed yet
+3) Rows after the failure: the same as before (everything was rolled back)
+table_name|before_failure|after_failure|result
+----------|--------------|-------------|------
+silver.person|5452|5452|IDENTICAL
+silver.blood_test|10099|10099|IDENTICAL
+silver.watch_day|41971|41971|IDENTICAL
+silver.outcome|5246|5246|IDENTICAL
+4) What the audit kept: the steps that ran (ROLLED_BACK) and the ROLLBACK itself
+step_no|table_name|action|rule_id|rows_count|status|detail
+-------|----------|------|-------|----------|------|------
+1|silver.*|EMPTY|NULL|0|ROLLED_BACK|all Silver tables emptied (one transaction from here to COMMIT)
+2|silver.person|LOAD|P1|5417|ROLLED_BACK|NHANES adults 20-79, person_id = NHANES-<SEQN>
+3|silver.person|SCOPE|P2|4758|ROLLED_BACK|NHANES people younger than 20 or 80 and older: counted, not loaded
+4|silver.person|CLEAN|P3|5417|ROLLED_BACK|sex codes 1/2 written as male/female
+5|silver.person|CLEAN|P4|3|ROLLED_BACK|told_diabetes: rows left unknown (refused, don't know or not asked); 3 borderline = no
+6|silver.person|CLEAN|P5|29|ROLLED_BACK|told_high_cholesterol: rows left unknown (refused, don't know or not asked)
+7|silver.person|LOAD|P1|35|ROLLED_BACK|Fitbit users, person_id = FITBIT-<Id>; age, sex and doctor answers are not in this source
+8|silver.blood_test|REJECT|T2|0|ROLLED_BACK|results that are not a number or outside the plausible range
+9|silver.blood_test|LOAD|T2|10099|ROLLED_BACK|sugar and cholesterol results of study people
+10|silver.blood_test|CLEAN|T1|1003|ROLLED_BACK|blank results = not tested: no row
+11|silver.blood_test|SCOPE|K1|4168|ROLLED_BACK|results of people outside the study: counted, not loaded
+12|silver.*|ROLLBACK|NULL|NULL|FAILED|Forced failure (demo): person and blood_test are loaded, nothing is committed yet
