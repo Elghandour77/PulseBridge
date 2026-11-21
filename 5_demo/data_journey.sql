@@ -42,3 +42,12 @@ SELECT * FROM gold.vw_weekday_steps;
 -- 6) What any column means
 SELECT layer, table_name, column_name, meaning FROM audit.vw_dictionary ORDER BY layer_order, table_name, column_id;
 GO
+
+-- 7) How we know it is the same person in 3 sources: the same SEQN (CDC number) in CDC, PhysioNet and NCHS
+SELECT 'CDC people' AS source, SEQN FROM bronze.cdc_people WHERE SEQN = '73595'
+UNION ALL SELECT 'CDC sugar test', SEQN FROM bronze.cdc_sugar_test WHERE SEQN = '73595'
+UNION ALL SELECT 'PhysioNet steps', SEQN FROM bronze.physionet_daily_steps WHERE SEQN = '73595' AND PAXDAYM = '1'
+UNION ALL SELECT 'NCHS deaths', SEQN FROM bronze.nchs_deaths WHERE SEQN = '73595';
+SELECT gate_id, check_text, actual FROM audit.quality_gate WHERE gate_id = 'S6'
+  AND batch_id = (SELECT TOP (1) batch_id FROM audit.quality_gate WHERE layer = 'SILVER' ORDER BY gate_row DESC);   -- 0 = the two sources agree on every day
+GO
