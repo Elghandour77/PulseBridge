@@ -1,4 +1,4 @@
-"""Page renderer for the PulseBridge Simple reports: blocks -> Markdown or standalone HTML (English, or Arabic right to left).
+"""Page renderer for the PulseBridge reports: blocks -> Markdown or standalone HTML (English, or Arabic right to left).
 Copied from sql_layers/04_reports/make_reports.py (the rendering part only), so the two projects look the same."""
 import argparse, datetime as dt, decimal, html, re, sys
 from pathlib import Path

@@ -1,4 +1,4 @@
--- Restore one layer backup as its own database: pulsebridge_simple_bronze, _silver or _gold.
+-- Restore one layer backup as its own database: pulsebridge_bronze, _silver or _gold.
 -- sqlcmd variables: $(layer) = Bronze | Silver | Gold, $(backup_dir) = the folder that holds the .bak file.
 -- Needs SQL Server 2022 or newer (the backups were made on SQL Server 2022 Express).
 USE master;
@@ -6,8 +6,8 @@ GO
 SET NOCOUNT ON;
 DECLARE @layer NVARCHAR(10) = N'$(layer)';
 IF @layer NOT IN (N'Bronze', N'Silver', N'Gold') THROW 50051, 'layer must be Bronze, Silver or Gold', 1;
-DECLARE @bak NVARCHAR(400) = N'$(backup_dir)\PulseBridge_Simple_' + @layer + N'.bak';
-DECLARE @db SYSNAME = N'pulsebridge_simple_' + LOWER(@layer);
+DECLARE @bak NVARCHAR(400) = N'$(backup_dir)\PulseBridge_' + @layer + N'.bak';
+DECLARE @db SYSNAME = N'pulsebridge_' + LOWER(@layer);
 DECLARE @data NVARCHAR(400) = CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS NVARCHAR(400)) + @db + N'.mdf';
 DECLARE @log NVARCHAR(400) = CAST(SERVERPROPERTY('InstanceDefaultLogPath') AS NVARCHAR(400)) + @db + N'_log.ldf';
 DECLARE @files TABLE (LogicalName NVARCHAR(128), PhysicalName NVARCHAR(260), Type CHAR(1), FileGroupName NVARCHAR(128), Size NUMERIC(20,0),

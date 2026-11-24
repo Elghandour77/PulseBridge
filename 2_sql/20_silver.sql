@@ -1,11 +1,11 @@
--- PulseBridge Simple, Silver: 5 clean tables with plain column names, loaded in ONE transaction (Lab 4).
+-- PulseBridge, Silver: 5 clean tables with plain column names, loaded in ONE transaction (Lab 4).
 --   person      one row per person (NHANES adults 20-79 and the Fitbit users)
 --   blood_test  one row per person and test (sugar_hba1c, cholesterol)
 --   watch_day   one row per person and day the watch was worn (steps, sleep, hours worn, full day or not)
 --   outcome     one row per NHANES person linked to the death records (alive or died by 2019)
 --   guideline   what counts as normal, with its source
 -- plus reject_log: every rejected row with its rule and reason. Rules are in meta.cleaning_rule; the code cites them.
-USE pulsebridge_simple;
+USE pulsebridge;
 GO
 DROP TABLE IF EXISTS silver.person, silver.blood_test, silver.watch_day, silver.outcome, silver.guideline, silver.reject_log;
 GO

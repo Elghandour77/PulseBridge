@@ -1,8 +1,8 @@
--- PulseBridge Simple, Gold: a star schema built from Silver, plus one summary row per person.
+-- PulseBridge, Gold: a star schema built from Silver, plus one summary row per person.
 --   dimensions (who / what / when / which data):  dim_person, dim_measure, dim_level, dim_weekday, dim_dataset
 --   facts (the numbers):                          fact_blood_test, fact_watch_day, fact_outcome
 --   summary (one row per person):                 person_summary
-USE pulsebridge_simple;
+USE pulsebridge;
 GO
 DROP VIEW IF EXISTS gold.vw_bus_matrix, gold.vw_hidden_by_age_sex, gold.vw_steps_vs_sugar, gold.vw_steps_vs_death,
     gold.vw_weekday_steps, gold.vw_steps_by_group;

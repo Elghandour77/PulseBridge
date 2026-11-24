@@ -1,6 +1,6 @@
 -- Rollback demo (Lab 4): Silver stops on purpose in the middle of its transaction. Nothing changes, and the audit
 -- still shows how far it got. Then a normal load runs.
-USE pulsebridge_simple;
+USE pulsebridge;
 GO
 SET NOCOUNT ON;
 DROP TABLE IF EXISTS #before;

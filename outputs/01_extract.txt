@@ -8,5 +8,5 @@ physionet_daily_steps.csv         69,018 rows  5 columns   from nhanes_steps_201
 nchs_deaths.csv                   10,175 rows  4 columns   from mortality/NHANES_2013_2014_MORT_2019_PUBLIC.dat
 fitbit_daily_steps.csv             1,397 rows  4 columns   from fitbit/mturkfitbit_export_3.12.16-4.11.16.zip;fitbit/mturkfitbit_export_4.12.16-5.12.16.zip
 fitbit_sleep.csv                     413 rows  4 columns   from fitbit/mturkfitbit_export_3.12.16-4.11.16.zip;fitbit/mturkfitbit_export_4.12.16-5.12.16.zip
-guidelines.csv                        12 rows  9 columns   from simple/1_extract/guidelines.csv
+guidelines.csv                        12 rows  9 columns   from warehouse/1_extract/guidelines.csv
 _cdc_published.csv                   45 codebook lines

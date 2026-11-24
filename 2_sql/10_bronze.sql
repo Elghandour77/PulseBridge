@@ -1,6 +1,6 @@
--- PulseBridge Simple, Bronze: the 11 landing files exactly as they are, every column text.
+-- PulseBridge, Bronze: the 11 landing files exactly as they are, every column text.
 -- Column names are the publishers' own (SEQN, LBXGH, ...); what each one means is in the column descriptions (40_dictionary.sql).
-USE pulsebridge_simple;
+USE pulsebridge;
 GO
 DROP TABLE IF EXISTS bronze.cdc_people, bronze.cdc_sugar_test, bronze.cdc_cholesterol_test, bronze.cdc_diabetes_question,
     bronze.cdc_cholesterol_question, bronze.cdc_watch_days, bronze.physionet_daily_steps, bronze.nchs_deaths,

@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 rem ============================================================================================
-rem  PulseBridge Simple: from the raw files to Bronze, Silver, Gold and the reports, one command.
+rem  PulseBridge: from the raw files to Bronze, Silver, Gold and the reports, one command.
 rem    run_all.bat          rebuild everything (the audit history is kept)
 rem    run_all.bat fresh    drop the database first, rebuild from empty, and save one backup per layer
 rem  Stops on the first error. Raw output of every step: outputs\
@@ -9,9 +9,9 @@ rem ============================================================================
 cd /d "%~dp0"
 set "MODE=%~1"
 set "SERVER=localhost\SQLEXPRESS"
-set "DB=pulsebridge_simple"
-set "LANDING=C:\PulseBridgeData\simple_landing"
-set "BACKUP=C:\PulseBridgeData\backup\simple"
+set "DB=pulsebridge"
+set "LANDING=C:\PulseBridgeData\csv"
+set "BACKUP=C:\PulseBridgeData\backup\pulsebridge"
 set "OUT=%~dp0outputs"
 set "PY=%USERPROFILE%\anaconda3\python.exe"
 if not exist "%PY%" set "PY=python"
@@ -20,7 +20,7 @@ if not exist "%SQLCMD%" set "SQLCMD=sqlcmd"
 if not exist "%OUT%" mkdir "%OUT%"
 if not exist "%BACKUP%" mkdir "%BACKUP%"
 set "T0=%TIME%"
-echo PulseBridge Simple  server=%SERVER%  database=%DB%  mode=%MODE%
+echo PulseBridge  server=%SERVER%  database=%DB%  mode=%MODE%
 
 echo [1/7] Extract: raw files to small CSV files (only the columns we use)
 set "LAST=%OUT%\01_extract.txt"
@@ -83,7 +83,7 @@ exit /b %ERRORLEVEL%
 
 :backup
 if /i not "%MODE%"=="fresh" exit /b 0
-echo        backup: %BACKUP%\PulseBridge_Simple_%~1.bak
+echo        backup: %BACKUP%\PulseBridge_%~1.bak
 "%SQLCMD%" -S %SERVER% -d master -E -b -I -f 65001 -W -s "|" -v layer="%~1" backup_dir="%BACKUP%" -i 2_sql\90_backup_layer.sql -o %2
 exit /b %ERRORLEVEL%
 

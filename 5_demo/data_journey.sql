@@ -1,5 +1,5 @@
--- PulseBridge Simple: the data journey, live. Read-only. Select one block, then Ctrl+Shift+E (VS Code) or F5 (SSMS).
-USE pulsebridge_simple;
+-- PulseBridge: the data journey, live. Read-only. Select one block, then Ctrl+Shift+E (VS Code) or F5 (SSMS).
+USE pulsebridge;
 GO
 -- 0) The warehouse at a glance: tables and rows per layer
 SELECT s.name AS layer, COUNT(DISTINCT t.object_id) AS tables, SUM(p.rows) AS rows

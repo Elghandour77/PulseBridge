@@ -1,4 +1,4 @@
-﻿Changed database context to 'pulsebridge_simple'.
+﻿Changed database context to 'pulsebridge'.
 1) Rows before
 table_name|rows
 ----------|----

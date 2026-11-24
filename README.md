@@ -1,8 +1,8 @@
-# PulseBridge Simple
+# PulseBridge
 
 **Does your watch show what is in your blood?** A watch sees steps and sleep every day; a blood test sees sugar and cholesterol once a year at best. This warehouse puts both side by side for the same people, to find who looks fine on the watch but not in the blood, and who should get a blood test first.
 
-The simple version of PulseBridge: 5 sources, 11 small raw files, 43 raw columns, plain names everywhere.
+PulseBridge in short: 5 sources, 11 small raw files, 43 raw columns, plain names everywhere.
 
 ## The 5 sources
 

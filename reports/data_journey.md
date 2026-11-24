@@ -1,13 +1,13 @@
-# PulseBridge Simple: Data Journey
+# PulseBridge: Data Journey
 
-_Does your watch show what is in your blood? Generated 2026-11-19 23:06._
+_Does your watch show what is in your blood? Generated 2026-11-24 15:12._
 
 ## The steps, in order
 
 | step | stage | where | what_happens | rows |
 |---|---|---|---|---|
 | 0 | Raw files | data\inbox | Downloaded from the 5 sources, never edited | XPT, .dat, .csv.xz, .zip |
-| 1 | CSV | C:\PulseBridgeData\simple_landing | Only the columns we use, values unchanged; PhysioNet minutes added into steps per day | 191,712 |
+| 1 | CSV | C:\PulseBridgeData\csv | Only the columns we use, values unchanged; PhysioNet minutes added into steps per day | 191,712 |
 | 2 | Bronze | bronze.* | Each CSV in its own table, as text, checked against the manifest and CDC | 191,712 |
 | 3 | Silver | silver.* | Clean, typed, plain names; out-of-study rows counted, bad rows rejected with a reason | 62,768 |
 | 4 | Gold | gold.* | Star schema: facts with keys to the dimensions, one summary row per person | 57,316 fact rows |

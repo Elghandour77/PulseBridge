@@ -1,6 +1,6 @@
--- PulseBridge Simple, dictionary: one plain sentence on every column of Bronze, Silver and Gold (MS_Description).
+-- PulseBridge, dictionary: one plain sentence on every column of Bronze, Silver and Gold (MS_Description).
 -- Read it with: SELECT * FROM audit.vw_dictionary ORDER BY layer_order, table_name, column_id;
-USE pulsebridge_simple;
+USE pulsebridge;
 GO
 SET NOCOUNT ON;
 DECLARE @d TABLE (s SYSNAME, t SYSNAME, c SYSNAME, d NVARCHAR(300));

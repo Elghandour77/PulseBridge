@@ -1,6 +1,6 @@
-# PulseBridge Simple: Bronze
+# PulseBridge: Bronze
 
-_Does your watch show what is in your blood? Generated 2026-11-19 23:06, batch 121629F1-49D7-42E9-BAA5-85CCE104187E._
+_Does your watch show what is in your blood? Generated 2026-11-24 15:12, batch BD98F5F7-955B-44DE-85B3-7B2170E6DA6F._
 
 ## Summary
 

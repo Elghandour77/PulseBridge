@@ -1,6 +1,6 @@
-"""PulseBridge Simple: step 1, extract.  The raw files -> small CSV files SQL Server can load.
+"""PulseBridge: step 1, extract.  The raw files -> small CSV files SQL Server can load.
 
-    python 1_extract/extract.py [--inbox ..\\data\\inbox] [--landing C:\\PulseBridgeData\\simple_landing]
+    python 1_extract/extract.py [--inbox ..\\data\\inbox] [--landing C:\\PulseBridgeData\\csv]
 
 Only the columns the project uses are taken, and their values are not changed:
   CDC NHANES 2013-2014 (.XPT)   read with pyreadstat; integers stay integers, nothing is rounded
@@ -20,8 +20,8 @@ import pandas as pd
 import pyreadstat
 
 HERE = Path(__file__).resolve().parent
-SIMPLE = HERE.parent
-PROJECT = SIMPLE.parent
+WAREHOUSE = HERE.parent
+PROJECT = WAREHOUSE.parent
 
 # landing file -> (source, original file, columns we take)
 CDC = {
@@ -83,7 +83,7 @@ def published_counts(htm, name, variables):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inbox", default=str(PROJECT / "data" / "inbox"))
-    ap.add_argument("--landing", default=r"C:\PulseBridgeData\simple_landing")
+    ap.add_argument("--landing", default=r"C:\PulseBridgeData\csv")
     a = ap.parse_args()
     inbox, landing = Path(a.inbox), Path(a.landing)
     landing.mkdir(parents=True, exist_ok=True)
@@ -148,7 +148,7 @@ def main():
     # 5) Guidelines: written by us, copied as is
     shutil.copyfile(HERE / "guidelines.csv", landing / "guidelines.csv")
     g = pd.read_csv(landing / "guidelines.csv", dtype=str)
-    manifest.append(["guidelines.csv", "Health guidelines (ADA, NCEP, Paluch 2022, AASM)", "simple/1_extract/guidelines.csv",
+    manifest.append(["guidelines.csv", "Health guidelines (ADA, NCEP, Paluch 2022, AASM)", "warehouse/1_extract/guidelines.csv",
                      sha256(HERE / "guidelines.csv"), sha256(landing / "guidelines.csv"), len(g), len(g.columns)])
 
     with open(landing / "_manifest.csv", "w", encoding="utf-8", newline="") as f:

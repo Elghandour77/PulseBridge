@@ -1,4 +1,4 @@
-﻿Changed database context to 'pulsebridge_simple'.
+﻿Changed database context to 'pulsebridge'.
 
 (5 rows affected)
 

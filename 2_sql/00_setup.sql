@@ -1,13 +1,13 @@
--- PulseBridge Simple, setup: the database, 5 schemas, the audit tables and the metadata (sources, files, rules).
+-- PulseBridge, setup: the database, 5 schemas, the audit tables and the metadata (sources, files, rules).
 --   bronze = the files as they arrived (text)      silver = clean and typed      gold = the star schema
 --   audit  = what every run did                    meta   = the lists that drive the code (sources, files, rules)
 -- Re-runnable. The database is never dropped here (run_all.bat fresh drops it first).
-IF DB_ID(N'pulsebridge_simple') IS NULL CREATE DATABASE pulsebridge_simple;
+IF DB_ID(N'pulsebridge') IS NULL CREATE DATABASE pulsebridge;
 GO
-ALTER DATABASE pulsebridge_simple SET RECOVERY SIMPLE;   -- reloaded in full: no log backups needed
-ALTER DATABASE pulsebridge_simple SET AUTO_CLOSE OFF;    -- Express turns it on: the database would close between steps
+ALTER DATABASE pulsebridge SET RECOVERY SIMPLE;   -- reloaded in full: no log backups needed
+ALTER DATABASE pulsebridge SET AUTO_CLOSE OFF;    -- Express turns it on: the database would close between steps
 GO
-USE pulsebridge_simple;
+USE pulsebridge;
 GO
 IF SCHEMA_ID(N'bronze') IS NULL EXEC (N'CREATE SCHEMA bronze');
 IF SCHEMA_ID(N'silver') IS NULL EXEC (N'CREATE SCHEMA silver');
