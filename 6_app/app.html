@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PulseBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an iOS-style app. Large title, grouped inset lists, Fitness-style rings; a floating glass tab bar on phones,
+   a sidebar on wide screens. Colors are the iOS system colors, light and dark. */
+:root {
+  --bg: #F2F2F7; --card: #FFFFFF; --card2: #F2F2F7; --label: #000000; --label2: rgba(60,60,67,.62); --label3: rgba(60,60,67,.32);
+  --sep: rgba(60,60,67,.18); --fill: rgba(120,120,128,.12); --fill2: rgba(120,120,128,.2);
+  --blue: #007AFF; --green: #34C759; --orange: #FF9500; --red: #FF3B30; --indigo: #5856D6; --teal: #30B0C7;
+  --glass: rgba(249,249,249,.78); --glass-line: rgba(0,0,0,.08); --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #000000; --card: #1C1C1E; --card2: #2C2C2E; --label: #FFFFFF; --label2: rgba(235,235,245,.62); --label3: rgba(235,235,245,.3);
+  --sep: rgba(84,84,88,.6); --fill: rgba(120,120,128,.24); --fill2: rgba(120,120,128,.36);
+  --blue: #0A84FF; --green: #30D158; --orange: #FF9F0A; --red: #FF453A; --indigo: #5E5CE6; --teal: #40C8E0;
+  --glass: rgba(28,28,30,.72); --glass-line: rgba(255,255,255,.08); --shadow: none; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #000000; --card: #1C1C1E; --card2: #2C2C2E; --label: #FFFFFF; --label2: rgba(235,235,245,.62); --label3: rgba(235,235,245,.3);
+  --sep: rgba(84,84,88,.6); --fill: rgba(120,120,128,.24); --fill2: rgba(120,120,128,.36);
+  --blue: #0A84FF; --green: #30D158; --orange: #FF9F0A; --red: #FF453A; --indigo: #5E5CE6; --teal: #40C8E0;
+  --glass: rgba(28,28,30,.72); --glass-line: rgba(255,255,255,.08); --shadow: none; color-scheme: dark; }
+[lang="ar"] { --font: -apple-system, "SF Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+              --font-display: -apple-system, "SF Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--label); font: 17px/1.3 var(--font); letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
+[lang="ar"] body { letter-spacing: 0; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+.app { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+main { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+       padding-block: 12px calc(96px + env(safe-area-inset-bottom, 0px)); }
+.col { max-width: 680px; margin: 0 auto; display: grid; gap: 20px; }
+[role="tabpanel"] { display: grid; gap: 26px; }
+/* top bar */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding-top: env(safe-area-inset-top, 0px); min-height: 44px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--label2); }
+.brand svg { width: 22px; height: 22px; }
+.lang { border: 0; background: var(--fill); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; min-height: 32px; cursor: pointer; }
+.lang:focus-visible, .seg button:focus-visible, .tab:focus-visible, .chip:focus-visible, .fileBtn:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1 { font: 700 34px/41px var(--font-display); letter-spacing: .012em; margin: 4px 0 0; text-wrap: balance; }
+.lede { color: var(--label2); font-size: 17px; margin: 6px 0 0; max-width: 56ch; }
+h2 { font: 700 22px/28px var(--font-display); margin: 0 0 10px; letter-spacing: .01em; }
+.sectionLabel { font-size: 13px; color: var(--label2); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px; padding-inline: 16px; }
+[lang="ar"] .sectionLabel { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.foot { font-size: 13px; line-height: 18px; color: var(--label2); padding-inline: 16px; margin: 6px 0 0; }
+/* grouped inset list (Settings style) */
+.group { background: var(--card); border-radius: 12px; overflow: hidden; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 16px; position: relative; }
+.row + .row::before { content: ""; position: absolute; top: 0; inset-inline-start: 16px; inset-inline-end: 0; border-top: .5px solid var(--sep); }
+.row label, .row .k { font-size: 17px; }
+.row .v { color: var(--label2); font-variant-numeric: tabular-nums; text-align: end; }
+.row input[type=number] { width: 120px; border: 0; background: transparent; text-align: end; font-size: 17px; color: var(--blue); font-variant-numeric: tabular-nums; padding: 6px 0; }
+.row input[type=number]::placeholder { color: var(--label3); }
+.row input[type=number]:focus { outline: none; }
+.row:focus-within { background: var(--fill); }
+.unit { color: var(--label2); font-size: 15px; margin-inline-start: 4px; }
+/* segmented control */
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--fill); border-radius: 9px; padding: 2px; min-width: 190px; }
+.seg button { border: 0; background: transparent; border-radius: 7px; padding: 6px 10px; font-size: 14px; font-weight: 500; cursor: pointer; min-height: 30px; }
+.seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); font-weight: 600; }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], .dark .seg button[aria-pressed="true"] { background: #636366; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: #636366; } }
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 0; background: var(--card); border-radius: 999px; padding: 8px 14px; font-size: 15px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; min-height: 36px; box-shadow: var(--shadow); }
+.chip b { color: var(--blue); font-weight: 600; }
+.fileBtn { position: relative; color: var(--blue); cursor: pointer; font-size: 17px; }
+.fileBtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+/* cards */
+.card { background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: grid; gap: 14px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--label2); text-transform: uppercase; letter-spacing: .03em; display: flex; gap: 6px; align-items: center; }
+[lang="ar"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.big { font: 700 28px/34px var(--font-display); letter-spacing: .01em; margin: 0; text-wrap: balance; }
+.body2 { color: var(--label2); font-size: 15px; line-height: 20px; margin: 0; }
+[lang="ar"] .body2 { line-height: 24px; }
+.hero { background: linear-gradient(160deg, color-mix(in srgb, var(--blue) 14%, var(--card)), var(--card) 60%); }
+/* rings */
+.rings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ring { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.ring svg { width: 132px; height: 132px; }
+.ring .num { font: 700 22px/26px var(--font-display); font-variant-numeric: tabular-nums; }
+.ring .cap { font-size: 13px; color: var(--label2); }
+.ring circle { fill: none; stroke-width: 14; stroke-linecap: round; }
+.ring .track { stroke: var(--fill2); }
+.ring .prog { transition: stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1); transform: rotate(-90deg); transform-origin: 50% 50%; }
+/* status pill: color + icon + words, never color alone */
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+.pill.good { background: color-mix(in srgb, var(--green) 18%, transparent); }
+.pill.warn { background: color-mix(in srgb, var(--orange) 20%, transparent); }
+.pill.bad { background: color-mix(in srgb, var(--red) 16%, transparent); }
+.pill.info { background: var(--fill); }
+.pill svg { width: 14px; height: 14px; }
+.pill.good svg { color: var(--green); } .pill.warn svg { color: var(--orange); } .pill.bad svg { color: var(--red); }
+/* stat tiles */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--card2); border-radius: 14px; padding: 12px; display: grid; gap: 2px; }
+.stat .n { font: 700 22px/26px var(--font-display); font-variant-numeric: tabular-nums; }
+.stat .t { font-size: 13px; line-height: 17px; color: var(--label2); }
+@media (max-width: 460px) { .stats { grid-template-columns: 1fr 1fr; } }
+/* comparison bars */
+.bars { display: grid; gap: 12px; }
+.bar { display: grid; gap: 6px; }
+.bar .top { display: flex; justify-content: space-between; font-size: 15px; }
+.bar .top b { font-variant-numeric: tabular-nums; }
+.bar .track { height: 10px; background: var(--fill); border-radius: 999px; overflow: hidden; }
+.bar .fillbar { height: 100%; border-radius: 999px; background: var(--blue); }
+.bar.alt .fillbar { background: var(--orange); }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--label2); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
+/* week chart */
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 150px; }
+.day { display: grid; gap: 4px; align-items: end; justify-items: center; height: 100%; grid-template-rows: 1fr auto; }
+.day .cols { display: flex; gap: 3px; align-items: end; height: 100%; }
+.day .c { width: 12px; border-radius: 4px 4px 2px 2px; background: var(--blue); }
+.day .c.f { background: var(--orange); }
+.day span { font-size: 12px; color: var(--label2); }
+/* layers */
+.layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.layer { border-radius: 14px; padding: 14px; display: grid; gap: 4px; background: var(--card2); }
+.layer .n { font: 700 28px/32px var(--font-display); }
+.layer .t { font-weight: 600; }
+.layer .d { font-size: 13px; color: var(--label2); line-height: 17px; }
+@media (max-width: 460px) { .layers { grid-template-columns: 1fr; } }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* tab bar: the only glass, floating over the content */
+.tabs { position: fixed; inset-inline: 0; bottom: 0; display: flex; justify-content: center; padding: 8px max(16px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events: none; z-index: 5; }
+.tabbar { pointer-events: auto; display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: var(--glass);
+          -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); border: 1px solid var(--glass-line); box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+.tab { border: 0; background: transparent; border-radius: 999px; padding: 6px 18px; min-height: 48px; min-width: 76px; display: grid; justify-items: center; gap: 2px; font-size: 11px; font-weight: 500; color: var(--label2); cursor: pointer; }
+.tab svg { width: 24px; height: 24px; }
+.tab[aria-selected="true"] { color: var(--blue); background: var(--fill); }
+@media (prefers-reduced-transparency: reduce) { .tabbar { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .tabbar { background: var(--card); border-color: var(--label); } }
+@media (min-width: 1000px) {
+  .app { grid-template-columns: 240px minmax(0, 1fr); }
+  .tabs { position: sticky; top: 0; height: 100vh; inset: auto; padding: 24px 12px; justify-content: stretch; align-items: start; background: var(--bg); border-inline-end: .5px solid var(--sep); }
+  .tabbar { flex-direction: column; width: 100%; border-radius: 14px; background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tab { grid-template-columns: 24px 1fr; justify-items: start; align-items: center; gap: 12px; font-size: 15px; min-height: 44px; border-radius: 10px; padding: 8px 12px; }
+  main { padding-bottom: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="tabs" aria-label="Sections"><div class="tabbar" role="tablist" id="tabbar"></div></nav>
+  <main><div class="col">
+    <div class="topbar">
+      <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>PulseBridge</span></div>
+      <button class="lang" id="lang" type="button"></button>
+    </div>
+    <section id="view-check" role="tabpanel"></section>
+    <section id="view-findings" role="tabpanel" hidden></section>
+    <section id="view-data" role="tabpanel" hidden></section>
+  </div></main>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const T = {
+  en: {
+    dir: "ltr", other: "ع", tabs: { check: "Check", findings: "Findings", data: "Data" },
+    checkTitle: "Your check", checkLede: "Your watch sees your steps and sleep. It cannot see your blood. See where you stand, and which blood test to ask for first.",
+    tryLabel: "Try an example", ex1: "Walks a lot (NHANES 73595)", ex2: "A real Fitbit user", clear: "Clear",
+    you: "About you", age: "Age", years: "years", sex: "Sex", male: "Male", female: "Female",
+    watch: "Your watch", steps: "Steps per day", stepsU: "average", sleep: "Sleep per night", hours: "h", importFitbit: "Import a Fitbit file",
+    importNote: "Fitbit export: dailyActivity_merged.csv (steps) and sleepDay_merged.csv (sleep). Read on this device only.",
+    told: "Has a doctor ever told you that you have…", diab: "Diabetes", chol: "High cholesterol", yes: "Yes", no: "No", unsure: "Not sure",
+    blood: "Your blood results, if you have them", hba1c: "HbA1c (sugar)", cholv: "Cholesterol", optional: "optional",
+    rings: "Your watch", stepsRing: "steps a day", sleepRing: "hours of sleep", target: "target", ofTarget: "of target",
+    atTarget: "At target", below: "Below target", enough: "Enough sleep", short: "Short sleep", noInput: "Add your steps and sleep",
+    askFirst: "Blood test to ask for first", testSugar: "an HbA1c (blood sugar)", testChol: "a cholesterol",
+    askFor: t => `Ask for ${t} test first`,
+    why: (n, g, hs, hc) => `Among ${n} people like you in the study (${g}), ${hs}% had diabetes-range sugar that no doctor had mentioned, and ${hc}% had high cholesterol that no doctor had mentioned.`,
+    bothKnown: "Your doctor already knows about both", bothKnownBody: "You said a doctor told you about diabetes and high cholesterol. Keep your regular follow-up.",
+    needAge: "Add your age to compare you with people like you.",
+    yourBlood: "Your results", bloodLevel: { normal: "Normal", prediabetes: "Prediabetes", diabetes: "Diabetes range", desirable: "Desirable", borderline_high: "Borderline high", high: "High" },
+    like: "People like you in the study", likeSub: g => g,
+    s1: "had diabetes-range sugar", s2: "had high cholesterol", s3: "deaths per 1,000 person-years",
+    message: "The wrist cannot see the blood", messageBody: (a, b) => `${a} of the ${b} people with hidden high sugar in the study walked enough. Walking is good for you, and it is not a blood test.`,
+    disclaimer: "PulseBridge is a study tool, not a diagnosis. Numbers describe US adults in NHANES 2013-2014. Talk to a doctor about any test.",
+    group: (age, sex, lvl, tgt) => `${sex ? (sex === "male" ? "men" : "women") : "people"} aged ${age}${lvl ? (lvl === "at_target" ? `, walking at least ${tgt.toLocaleString()} steps` : `, walking under ${tgt.toLocaleString()} steps`) : ""}`,
+    findTitle: "What the data shows", findLede: "Four answers from 3,000+ US adults who wore a wrist watch for a week, had their blood tested, and were followed until 2019.",
+    f1: "Walking less, higher sugar", f1b: "People with sugar in the diabetes range (HbA1c 6.5 % or more)",
+    f2: "Walking less, more deaths", f2b: "Deaths per 1,000 person-years, until the end of 2019. Raw numbers: age and illness are not taken out.",
+    f3: "Hidden problems by age", f3b: "A high blood result that no doctor ever mentioned",
+    f4: "A week of steps", f4b: "Average steps by day. NHANES used a research watch, the Fitbit group their own Fitbits: compare the shape, not the level.",
+    belowT: "Below the step target", atT: "At the step target", hs: "hidden high sugar", hc: "hidden high cholesterol", people: "people",
+    dataTitle: "Where the data comes from", dataLede: "Five public sources, one data warehouse, every row checked.",
+    sources: "Sources", warehouse: "The warehouse", bronze: "Bronze", silver: "Silver", gold: "Gold",
+    bronzeD: "the files as they arrived", silverD: "clean, with plain names", goldD: "ready to answer questions",
+    checks: (a, b) => `${a} of ${b} quality checks passed`, same: "How we know it is the same person",
+    sameB: "CDC, PhysioNet and NCHS all use the CDC number of each person (SEQN). A check confirmed the two watch sources agree on every day. The Fitbit users are a separate group.",
+    nums: { adults: "adults in the study", fitbit: "real Fitbit users", days: "days on the watch", tests: "blood tests", linked: "followed to 2019", deaths: "deaths" },
+    days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+  },
+  ar: {
+    dir: "rtl", other: "EN", tabs: { check: "افحص", findings: "النتايج", data: "البيانات" },
+    checkTitle: "افحص نفسك", checkLede: "ساعتك بتشوف خطواتك ونومك، بس ماتقدرش تشوف دمك. اعرف إنت فين، وأنهي تحليل دم تطلبه الأول.",
+    tryLabel: "جرّب مثال", ex1: "بيمشي كتير (NHANES 73595)", ex2: "مستخدم Fitbit حقيقي", clear: "امسح",
+    you: "عنك", age: "السن", years: "سنة", sex: "الجنس", male: "ذكر", female: "أنثى",
+    watch: "ساعتك", steps: "الخطوات في اليوم", stepsU: "متوسط", sleep: "النوم في الليلة", hours: "س", importFitbit: "استورد ملف Fitbit",
+    importNote: "ملف تصدير Fitbit: dailyActivity_merged.csv للخطوات و sleepDay_merged.csv للنوم. بيتقري على جهازك بس.",
+    told: "هل دكتور قالك قبل كده إن عندك…", diab: "سكر", chol: "كوليسترول عالي", yes: "أيوه", no: "لأ", unsure: "مش متأكد",
+    blood: "نتايج تحاليلك، لو معاك", hba1c: "HbA1c (السكر)", cholv: "الكوليسترول", optional: "اختياري",
+    rings: "ساعتك", stepsRing: "خطوة في اليوم", sleepRing: "ساعة نوم", target: "الهدف", ofTarget: "من الهدف",
+    atTarget: "عند الهدف", below: "تحت الهدف", enough: "نوم كفاية", short: "نوم قليل", noInput: "اكتب خطواتك ونومك",
+    askFirst: "تحليل الدم اللي تطلبه الأول", testSugar: "السكر التراكمي HbA1c", testChol: "الكوليسترول",
+    askFor: t => `اطلب تحليل ${t} الأول`,
+    why: (n, g, hs, hc) => `من بين ${n} شخص شبهك في الدراسة (${g})، ${hs}% كان عندهم سكر في نطاق السكري ومحدش قالهم، و${hc}% كان عندهم كوليسترول عالي ومحدش قالهم.`,
+    bothKnown: "دكتورك عارف الاتنين", bothKnownBody: "قلت إن دكتور قالك عن السكر والكوليسترول العالي. كمّل متابعتك المعتادة.",
+    needAge: "اكتب سنك عشان نقارنك بناس شبهك.",
+    yourBlood: "نتايجك", bloodLevel: { normal: "طبيعي", prediabetes: "ما قبل السكر", diabetes: "نطاق السكري", desirable: "مثالي", borderline_high: "على الحد", high: "عالي" },
+    like: "ناس شبهك في الدراسة", likeSub: g => g,
+    s1: "سكرهم في نطاق السكري", s2: "الكوليسترول عندهم عالي", s3: "وفاة لكل 1,000 شخص-سنة",
+    message: "المعصم مش شايف الدم", messageBody: (a, b) => `${a} من الـ ${b} اللي كان عندهم سكر مخفي في الدراسة كانوا بيمشوا كفاية. المشي مفيد، بس مش بديل لتحليل الدم.`,
+    disclaimer: "PulseBridge أداة من دراسة، مش تشخيص. الأرقام بتوصف بالغين أمريكان في NHANES 2013-2014. كلّم دكتور قبل أي تحليل.",
+    group: (age, sex, lvl, tgt) => `${sex ? (sex === "male" ? "رجالة" : "ستات") : "ناس"} من ${age.replace("-", " لـ ")} سنة${lvl ? (lvl === "at_target" ? `، بيمشوا ${tgt.toLocaleString("en")} خطوة أو أكتر` : `، بيمشوا أقل من ${tgt.toLocaleString("en")} خطوة`) : ""}`,
+    findTitle: "الداتا بتقول إيه", findLede: "أربع إجابات من أكتر من 3,000 بالغ أمريكي لبسوا ساعة أسبوع، وعملوا تحليل دم، واتابعناهم لحد 2019.",
+    f1: "بيمشي أقل، سكر أعلى", f1b: "اللي سكرهم في نطاق السكري (HbA1c من 6.5% وطالع)",
+    f2: "بيمشي أقل، وفاة أكتر", f2b: "وفيات لكل 1,000 شخص-سنة لحد آخر 2019. أرقام خام: السن والمرض مش متشالين.",
+    f3: "مشاكل مخفية حسب السن", f3b: "تحليل عالي محدش قاله للشخص قبل كده",
+    f4: "أسبوع خطوات", f4b: "متوسط الخطوات حسب اليوم. NHANES استخدم ساعة بحثية، ومجموعة Fitbit ساعاتهم: قارن شكل الأسبوع مش الرقم.",
+    belowT: "تحت هدف الخطوات", atT: "عند هدف الخطوات", hs: "سكر مخفي", hc: "كوليسترول مخفي", people: "شخص",
+    dataTitle: "البيانات جاية منين", dataLede: "خمس مصادر عامة، وdata warehouse واحد، وكل صف متراجع.",
+    sources: "المصادر", warehouse: "الـ Warehouse", bronze: "Bronze", silver: "Silver", gold: "Gold",
+    bronzeD: "الملفات زي ما وصلت", silverD: "نضيفة وبأسماء واضحة", goldD: "جاهزة تجاوب على أسئلة",
+    checks: (a, b) => `${a} من ${b} فحص جودة نجحوا`, same: "إزاي عارفين إنه نفس الشخص",
+    sameB: "CDC و PhysioNet و NCHS بيستخدموا نفس رقم CDC لكل شخص (SEQN). وفحص أكد إن مصدرين الساعة متفقين في كل يوم. ومستخدمي Fitbit مجموعة تانية لوحدها.",
+    nums: { adults: "بالغ في الدراسة", fitbit: "مستخدم Fitbit حقيقي", days: "يوم على الساعة", tests: "تحليل دم", linked: "اتابعناهم لحد 2019", deaths: "وفاة" },
+    days: ["أحد", "إتنين", "تلات", "أربع", "خميس", "جمعة", "سبت"]
+  }
+};
+const ICON = {
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>',
+  findings: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 20V11M12 20V4M19 20v-6"/></svg>',
+  data: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></g></svg>',
+  ok: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m3.5 8.5 3 3 6-7"/></svg>',
+  warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 4v5M8 12v.01"/></svg>',
+  drop: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5S3.5 6.6 3.5 9.7a4.5 4.5 0 0 0 9 0C12.5 6.6 8 1.5 8 1.5z"/></svg>'
+};
+let lang = "en", tab = "check";
+try { lang = localStorage.getItem("pb-lang") || (navigator.language || "").startsWith("ar") && "ar" || "en"; } catch (e) {}
+const S = { age: "", sex: "", steps: "", sleep: "", diab: "", chol: "", hba1c: "", cholv: "" };
+const t = () => T[lang];
+const fmt = n => Number(n).toLocaleString("en", { maximumFractionDigits: 1 });
+const pct = (a, b) => b ? (100 * a / b) : 0;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function ageGroup(a) { a = Number(a); if (!a) return null; return a < 40 ? "20-39" : a < 60 ? "40-59" : "60-79"; }
+function stepTarget(a) {
+  const g = D.guidelines.find(r => r.measure === "steps" && r.level === "at_target" && Number(a || 30) >= r.age_from && Number(a || 30) <= r.age_to);
+  return g ? g.low : 8000;
+}
+function level(measure, v) {
+  const g = D.guidelines.find(r => r.measure === measure && r.age_from == null && (r.low == null || v >= r.low) && (r.high == null || v < r.high));
+  return g ? g.level : null;
+}
+function cell(ag, sex, lvl) {
+  const sum = rows => rows.reduce((a, r) => { for (const k in r) if (typeof r[k] === "number") a[k] = (a[k] || 0) + r[k]; return a; }, {});
+  let rows = D.cells.filter(r => r.age_group === ag && (!sex || r.sex === sex) && (!lvl || r.steps_level === lvl));
+  let c = sum(rows);
+  if (sex && c.people < 50) { rows = D.cells_both_sexes.filter(r => r.age_group === ag && (!lvl || r.steps_level === lvl)); c = sum(rows); c.noSex = true; }
+  return c;
+}
+function seg(name, opts) {
+  return `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" data-set="${name}" data-val="${v}" aria-pressed="${S[name] === v}">${esc(l)}</button>`).join("")}</div>`;
+}
+function ring(value, target, color, big, cap) {
+  const r = 52, c = 2 * Math.PI * r, p = target ? Math.min(value / target, 1) : 0;
+  return `<div class="ring"><svg viewBox="0 0 132 132" role="img" aria-label="${esc(big + " " + cap)}"><circle class="track" cx="66" cy="66" r="${r}"/>
+    <circle class="prog" cx="66" cy="66" r="${r}" stroke="${color}" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}"/></svg>
+    <div class="num">${big}</div><div class="cap">${cap}</div></div>`;
+}
+function pill(kind, text) { return `<span class="pill ${kind}">${kind === "good" ? ICON.ok : kind === "info" ? ICON.drop : ICON.warn}${esc(text)}</span>`; }
+
+function renderCheck() {
+  const L = t(), ag = ageGroup(S.age), tgt = stepTarget(S.age), steps = Number(S.steps), sleep = Number(S.sleep);
+  const lvl = steps ? (steps >= tgt ? "at_target" : "below_target") : null;
+  const ex = D.examples;
+  let html = `<header><h1>${L.checkTitle}</h1><p class="lede">${L.checkLede}</p></header>
+  <div><p class="sectionLabel">${L.tryLabel}</p><div class="chips">
+    <button class="chip" type="button" data-ex="NHANES-73595"><b>●</b>${L.ex1}</button>
+    <button class="chip" type="button" data-ex="FITBIT-1503960366"><b>●</b>${L.ex2}</button>
+    <button class="chip" type="button" data-ex="clear">${L.clear}</button></div></div>
+  <div><p class="sectionLabel">${L.you}</p><div class="group">
+    <div class="row"><label for="age">${L.age}</label><span><input id="age" type="number" inputmode="numeric" min="20" max="79" placeholder="—" value="${esc(S.age)}" data-in="age"><span class="unit">${L.years}</span></span></div>
+    <div class="row"><span class="k">${L.sex}</span>${seg("sex", [["male", L.male], ["female", L.female]])}</div></div></div>
+  <div><p class="sectionLabel">${L.watch}</p><div class="group">
+    <div class="row"><label for="steps">${L.steps}</label><input id="steps" type="number" inputmode="numeric" min="0" placeholder="—" value="${esc(S.steps)}" data-in="steps"></div>
+    <div class="row"><label for="sleep">${L.sleep}</label><span><input id="sleep" type="number" inputmode="decimal" min="0" max="24" step="0.1" placeholder="—" value="${esc(S.sleep)}" data-in="sleep"><span class="unit">${L.hours}</span></span></div>
+    <div class="row"><label class="fileBtn">${L.importFitbit}<input type="file" accept=".csv" multiple id="fitbit"></label></div></div>
+    <p class="foot">${L.importNote}</p></div>
+  <div><p class="sectionLabel">${L.told}</p><div class="group">
+    <div class="row"><span class="k">${L.diab}</span>${seg("diab", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div>
+    <div class="row"><span class="k">${L.chol}</span>${seg("chol", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div></div></div>
+  <div><p class="sectionLabel">${L.blood} · ${L.optional}</p><div class="group">
+    <div class="row"><label for="hba1c">${L.hba1c}</label><span><input id="hba1c" type="number" inputmode="decimal" step="0.1" placeholder="—" value="${esc(S.hba1c)}" data-in="hba1c"><span class="unit">%</span></span></div>
+    <div class="row"><label for="cholv">${L.cholv}</label><span><input id="cholv" type="number" inputmode="numeric" placeholder="—" value="${esc(S.cholv)}" data-in="cholv"><span class="unit">mg/dL</span></span></div></div></div>
+  <div id="results" aria-live="polite" style="display:grid;gap:16px"></div>`;
+  document.getElementById("view-check").innerHTML = html;
+  renderResults();
+}
+
+function renderResults() {
+  const L = t(), ag = ageGroup(S.age), tgt = stepTarget(S.age), steps = Number(S.steps), sleep = Number(S.sleep);
+  const lvl = steps ? (steps >= tgt ? "at_target" : "below_target") : null;
+  let out = "";
+  // rings
+  if (steps || sleep) {
+    const sp = steps ? (steps >= tgt ? pill("good", L.atTarget) : pill("warn", L.below)) : "";
+    const zp = sleep ? (sleep >= 7 ? pill("good", L.enough) : pill("warn", L.short)) : "";
+    out += `<div class="card"><div class="eyebrow">${L.rings}</div><div class="rings">
+      ${ring(steps || 0, tgt, "var(--green)", steps ? fmt(Math.round(steps)) : "—", `${L.stepsRing} · ${L.target} ${fmt(tgt)}`)}
+      ${ring(sleep || 0, 7, "var(--indigo)", sleep ? fmt(sleep) : "—", `${L.sleepRing} · ${L.target} 7`)}</div>
+      <div class="rings"><div style="text-align:center">${sp}</div><div style="text-align:center">${zp}</div></div></div>`;
+  }
+  // the test to ask for first
+  if (!ag) {
+    out += `<div class="card"><p class="body2">${L.needAge}</p></div>`;
+  } else {
+    const c = cell(ag, S.sex, lvl);
+    const hs = pct(c.hidden_sugar, c.hidden_sugar_base), hc = pct(c.hidden_chol, c.hidden_chol_base);
+    const knowsSugar = S.diab === "yes" || S.hba1c !== "", knowsChol = S.chol === "yes" || S.cholv !== "";
+    const g = L.group(ag, c.noSex ? "" : S.sex, lvl, tgt);
+    let pick = null;
+    if (!knowsSugar && !knowsChol) pick = hs >= hc ? "sugar" : "chol";
+    else if (!knowsSugar) pick = "sugar"; else if (!knowsChol) pick = "chol";
+    if (pick) {
+      const name = pick === "sugar" ? L.testSugar : L.testChol;
+      out += `<div class="card hero"><div class="eyebrow">${ICON.drop.replace('viewBox', 'width="14" height="14" viewBox')}${L.askFirst}</div>
+        <p class="big">${esc(L.askFor(name))}</p><p class="body2">${esc(L.why(fmt(c.people), g, fmt(hs), fmt(hc)))}</p></div>`;
+    } else if (S.diab === "yes" && S.chol === "yes") {
+      out += `<div class="card"><div class="eyebrow">${L.askFirst}</div><p class="big">${L.bothKnown}</p><p class="body2">${L.bothKnownBody}</p></div>`;
+    }
+    // own results
+    const own = [];
+    if (S.hba1c !== "") { const l = level("sugar_hba1c", Number(S.hba1c)); if (l) own.push(`<div class="row"><span class="k">${L.hba1c}</span><span>${pill(l === "normal" ? "good" : l === "prediabetes" ? "warn" : "bad", L.bloodLevel[l])} <span class="v">${fmt(S.hba1c)} %</span></span></div>`); }
+    if (S.cholv !== "") { const l = level("cholesterol", Number(S.cholv)); if (l) own.push(`<div class="row"><span class="k">${L.cholv}</span><span>${pill(l === "desirable" ? "good" : l === "borderline_high" ? "warn" : "bad", L.bloodLevel[l])} <span class="v">${fmt(S.cholv)} mg/dL</span></span></div>`); }
+    if (own.length) out += `<div><p class="sectionLabel">${L.yourBlood}</p><div class="group">${own.join("")}</div><p class="foot">ADA 2024 · NCEP ATP III</p></div>`;
+    // people like you
+    out += `<div class="card"><div class="eyebrow">${L.like}</div><p class="body2">${esc(g)} · ${fmt(c.people)} ${L.people}</p>
+      <div class="stats"><div class="stat"><span class="n">${fmt(pct(c.diabetes, c.sugar_tested))}%</span><span class="t">${L.s1}</span></div>
+      <div class="stat"><span class="n">${fmt(pct(c.high_chol, c.chol_tested))}%</span><span class="t">${L.s2}</span></div>
+      <div class="stat"><span class="n">${fmt(c.person_years ? 1000 * c.deaths / c.person_years : 0)}</span><span class="t">${L.s3}</span></div></div></div>`;
+  }
+  out += `<div class="card"><div class="eyebrow">${L.message}</div><p class="body2">${esc(L.messageBody(D.hidden_walkers.walk_enough, D.hidden_walkers.all))}</p></div>
+    <p class="foot">${L.disclaimer}</p>`;
+  document.getElementById("results").innerHTML = out;
+}
+
+function bars(rows, top) {
+  const max = top || Math.max(...rows.map(r => r.v)) || 1;
+  return `<div class="bars">${rows.map(r => `<div class="bar ${r.alt ? "alt" : ""}"><div class="top"><span>${esc(r.l)}</span><b>${esc(r.t)}</b></div>
+    <div class="track"><div class="fillbar" style="width:${(100 * r.v / max).toFixed(1)}%"></div></div></div>`).join("")}</div>`;
+}
+function renderFindings() {
+  const L = t(), sv = Object.fromEntries(D.steps_vs_sugar.map(r => [r.steps_level, r])), dv = Object.fromEntries(D.steps_vs_death.map(r => [r.steps_level, r]));
+  const ages = D.hidden_by_age.filter(r => r.age_group !== "all ages");
+  const amax = Math.max(...ages.flatMap(r => [r.hidden_sugar_pct, r.hidden_cholesterol_pct]));
+  const wk = Object.fromEntries(D.weekday.map(r => [r.dataset, r]));
+  const dn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const wmax = Math.max(...dn.flatMap(d => [wk.NHANES[d], wk.FITBIT[d]]));
+  document.getElementById("view-findings").innerHTML = `<header><h1>${L.findTitle}</h1><p class="lede">${L.findLede}</p></header>
+  <div class="card"><div class="eyebrow">1</div><p class="big">${L.f1}</p><p class="body2">${L.f1b}</p>
+    ${bars([{ l: L.belowT, v: sv.below_target.diabetes_pct, t: fmt(sv.below_target.diabetes_pct) + "%" }, { l: L.atT, v: sv.at_target.diabetes_pct, t: fmt(sv.at_target.diabetes_pct) + "%" }])}
+    <p class="foot" style="padding:0">${fmt(sv.below_target.people + sv.at_target.people)} ${L.people} · ADA 2024 · Paluch 2022</p></div>
+  <div class="card"><div class="eyebrow">2</div><p class="big">${L.f2}</p><p class="body2">${L.f2b}</p>
+    ${bars([{ l: L.belowT, v: dv.below_target.deaths_per_1000_person_years, t: fmt(dv.below_target.deaths_per_1000_person_years) }, { l: L.atT, v: dv.at_target.deaths_per_1000_person_years, t: fmt(dv.at_target.deaths_per_1000_person_years) }])}
+    <p class="foot" style="padding:0">${fmt(dv.below_target.people + dv.at_target.people)} ${L.people} · NCHS 2019</p></div>
+  <div class="card"><div class="eyebrow">3</div><p class="big">${L.f3}</p><p class="body2">${L.f3b}</p>
+    <div class="legend"><span><i style="background:var(--blue)"></i>${L.hs}</span><span><i style="background:var(--orange)"></i>${L.hc}</span></div>
+    ${ages.map(r => `<div style="display:grid;gap:6px"><b style="font-size:15px">${esc(r.age_group)}</b>${bars([{ l: L.hs, v: r.hidden_sugar_pct, t: fmt(r.hidden_sugar_pct) + "%" }, { l: L.hc, v: r.hidden_cholesterol_pct, t: fmt(r.hidden_cholesterol_pct) + "%", alt: 1 }], amax)}</div>`).join("")}</div>
+  <div class="card"><div class="eyebrow">4</div><p class="big">${L.f4}</p><p class="body2">${L.f4b}</p>
+    <div class="legend"><span><i style="background:var(--blue)"></i>NHANES</span><span><i style="background:var(--orange)"></i>Fitbit</span></div>
+    <div class="week" role="img" aria-label="${esc(L.f4)}">${dn.map((d, i) => `<div class="day" title="${d}: NHANES ${fmt(wk.NHANES[d])}, Fitbit ${fmt(wk.FITBIT[d])}"><div class="cols">
+      <div class="c" style="height:${(100 * wk.NHANES[d] / wmax).toFixed(0)}%"></div><div class="c f" style="height:${(100 * wk.FITBIT[d] / wmax).toFixed(0)}%"></div></div><span>${L.days[i]}</span></div>`).join("")}</div></div>`;
+}
+function renderData() {
+  const L = t(), c = D.counts;
+  document.getElementById("view-data").innerHTML = `<header><h1>${L.dataTitle}</h1><p class="lede">${L.dataLede}</p></header>
+  <div class="stats">${[["adults", c.adults], ["fitbit", c.fitbit_users], ["days", c.watch_days], ["tests", c.blood_tests], ["linked", c.linked], ["deaths", c.deaths]]
+    .map(([k, v]) => `<div class="stat" style="background:var(--card)"><span class="n">${fmt(v)}</span><span class="t">${L.nums[k]}</span></div>`).join("")}</div>
+  <div><p class="sectionLabel">${L.sources}</p><div class="group">${D.sources.map(s => `<div class="row" style="align-items:flex-start;flex-direction:column;gap:2px;padding-block:12px">
+    <span class="k" style="font-weight:600">${esc(s.source_name)}</span><span class="body2">${esc(s.publisher)}</span><a href="${esc(s.link)}" target="_blank" rel="noopener" style="font-size:15px">${esc(new URL(s.link).hostname.replace(/^www[n]?\./, ""))}</a></div>`).join("")}</div></div>
+  <div class="card"><div class="eyebrow">${L.warehouse}</div><div class="layers">
+    <div class="layer"><span class="n">${c.bronze_tables}</span><span class="t">${L.bronze}</span><span class="d">${L.bronzeD}</span></div>
+    <div class="layer"><span class="n">${c.silver_tables}</span><span class="t">${L.silver}</span><span class="d">${L.silverD}</span></div>
+    <div class="layer"><span class="n">${c.gold_tables}</span><span class="t">${L.gold}</span><span class="d">${L.goldD}</span></div></div>
+    <div>${pill("good", L.checks(c.gates_passed, c.gates))}</div></div>
+  <div class="card"><div class="eyebrow">${L.same}</div><p class="body2">${L.sameB}</p></div>`;
+}
+function renderTabs() {
+  const L = t();
+  document.getElementById("tabbar").innerHTML = ["check", "findings", "data"].map(k =>
+    `<button class="tab" role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}" aria-controls="view-${k}">${ICON[k]}<span>${L.tabs[k]}</span></button>`).join("");
+  for (const k of ["check", "findings", "data"]) document.getElementById("view-" + k).hidden = tab !== k;
+}
+function renderAll() {
+  const L = t();
+  document.documentElement.lang = lang; document.documentElement.dir = L.dir;
+  document.getElementById("lang").textContent = L.other;
+  document.getElementById("lang").setAttribute("aria-label", lang === "en" ? "العربية" : "English");
+  renderTabs(); renderCheck(); renderFindings(); renderData();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "lang") { lang = lang === "en" ? "ar" : "en"; try { localStorage.setItem("pb-lang", lang); } catch (x) {} renderAll(); return; }
+  if (b.dataset.tab) { tab = b.dataset.tab; renderTabs(); window.scrollTo({ top: 0 }); return; }
+  if (b.dataset.set) { S[b.dataset.set] = S[b.dataset.set] === b.dataset.val ? "" : b.dataset.val; renderCheck(); return; }
+  if (b.dataset.ex) {
+    for (const k in S) S[k] = "";
+    const ex = D.examples.find(r => r.person_id === b.dataset.ex);
+    if (ex) {
+      S.age = ex.age != null ? String(ex.age) : ""; S.sex = ex.sex === "male" || ex.sex === "female" ? ex.sex : "";
+      S.steps = ex.avg_steps != null ? String(ex.avg_steps) : ""; S.sleep = ex.avg_sleep_hours != null ? String(ex.avg_sleep_hours) : "";
+      S.diab = ex.told_diabetes === "unknown" ? "" : ex.told_diabetes; S.chol = ex.told_high_cholesterol === "unknown" ? "" : ex.told_high_cholesterol;
+    }
+    renderCheck(); return;
+  }
+});
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.in; if (k) { S[k] = e.target.value; renderResults(); } });
+document.addEventListener("change", async e => {
+  if (e.target.id !== "fitbit") return;
+  for (const f of e.target.files) {
+    const lines = (await f.text()).trim().split(/\r?\n/), head = lines[0].split(",").map(h => h.replace(/"/g, ""));
+    const uniq = [...new Set(lines.slice(1))].map(l => l.split(","));
+    const si = head.indexOf("TotalSteps"), mi = head.indexOf("TotalMinutesAsleep");
+    if (si >= 0) { const v = uniq.map(r => Number(r[si])).filter(x => x > 0); if (v.length) S.steps = String(Math.round(v.reduce((a, b) => a + b, 0) / v.length)); }
+    if (mi >= 0) { const v = uniq.map(r => Number(r[mi])).filter(x => x > 0); if (v.length) S.sleep = (v.reduce((a, b) => a + b, 0) / v.length / 60).toFixed(1); }
+  }
+  renderCheck();
+});
+renderAll();
+</script>
+</body>
+</html>
