@@ -75,6 +75,9 @@ call :sql %DB% "2_sql\50_ml.sql,2_sql\40_dictionary.sql" "%LAST%" || goto :fail
 set "LAST=%OUT%\14_notebooks.txt"
 "%PY%" -X utf8 7_ml\build_notebooks.py > "%LAST%" 2>&1 || goto :fail
 type "%LAST%" | findstr /b /c:"ran and wrote"
+set "LAST=%OUT%\15_eda_report.txt"
+"%PY%" -X utf8 3_reports\eda_report.py > "%LAST%" 2>&1 || goto :fail
+type "%LAST%" | findstr /b /c:"wrote"
 
 echo.
 echo DONE (started %T0%, finished %TIME%)

@@ -115,7 +115,7 @@ STATUS_AR = {"PASS": "ناجح", "FAIL": "فشل", "SUCCESS": "نجح", "FAILED"
              "report": "للعرض", "blocking": "مانع"}
 
 
-NOTE_AR = {"proof": "إثبات", "attention": "انتبه", "info": "معلومة"}
+NOTE_AR = {"proof": "إثبات", "attention": "انتبه", "info": "معلومة", "finding": "الاستنتاج"}
 
 
 def col_label(c):
@@ -135,6 +135,7 @@ def BARS(rows):                       return ("bars", rows)
 def UL(items):                        return ("ul", items)
 def HBARS(panels, caption=None):      return ("hbars", panels, caption)   # small multiples of horizontal bars, one shared scale
 def LINKS(items):                     return ("links", items)             # [(number, title, href, note)] relative links to files
+def FIG(path, caption, alt=None):     return ("fig", path, caption, alt or caption)   # a PNG, embedded so the page stays one file
 
 
 def md_escape(s):
@@ -177,6 +178,8 @@ def to_md(title, subtitle, blocks):
             for p in b[1]:
                 out += [f"**{p['title']}**", "", "| group | value |", "|---|---:|"]
                 out += [f"| {md_escape(r['label'])} | {md_escape(r['text'])} |" for r in p["rows"]] + [""]
+        elif k == "fig":
+            out += [f"![{b[3]}](../ml_outputs/{Path(b[1]).name})", "", f"_{b[2]}_", ""]
         elif k == "bars":
             out += ["| table | silver | rejected | duplicates | other |", "|---|---:|---:|---:|---:|"]
             out += [f"| {r['table_name']} | {n(r['silver_rows'])} | {n(r['rejected'])} | {n(r['duplicates'])} | {n(r['other'])} |"
@@ -257,6 +260,11 @@ def to_html(title, subtitle, eyebrow, layer, blocks, standalone, footer=None):
                       f'<span><i class="s-dup"></i>{L("duplicates", "مكرر")}</span><span><i class="s-oth"></i>{L("other (explained)", "أخرى (مشروحة)")}</span>'
                       f'<span class="muted">{L("bar = 100 % of the Bronze rows or cells of each table", "الشريط = 100% من صفوف أو خلايا Bronze لكل جدول")}</span></div>')
             body.append(f'<div class="bars">{"".join(rows_html)}</div>{legend}')
+        elif k == "fig":
+            import base64
+            data = base64.b64encode(Path(b[1]).read_bytes()).decode("ascii")
+            body.append(f'<figure class="fig"><img src="data:image/png;base64,{data}" alt="{html.escape(b[3])}">'
+                        f'<figcaption>{html.escape(b[2])}</figcaption></figure>')
         elif k == "links":
             body.append('<ol class="deliv">' + "".join(
                 f'<li><span class="deliv-n">{html.escape(str(i[0]))}</span><a class="deliv-t" href="{html.escape(i[2])}">{html.escape(i[1])}</a>'
@@ -382,6 +390,10 @@ pre { margin: 0; padding: 14px 16px; font: 12.5px/1.5 var(--f-mono); white-space
 .note { padding: 12px 14px; border: 1px solid var(--rule); border-inline-start: 3px solid var(--info); background: var(--sheet); max-width: 90ch; }
 .note.proof { border-inline-start-color: var(--pass); }
 .note.attention { border-inline-start-color: var(--warn); }
+.note.finding { border-inline-start-color: var(--accent); }
+.fig { margin: 0; background: #fff; border: 1px solid var(--rule); padding: 10px; max-width: 100%; display: grid; gap: 8px; }
+.fig img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.fig figcaption { font-size: 12.5px; color: #4a5458; max-width: 90ch; }
 .note strong { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-right: 6px; color: var(--ink-2); }
 .bars { display: grid; gap: 8px; background: var(--sheet); border: 1px solid var(--rule); padding: 14px 16px; }
 .bar-row { display: grid; grid-template-columns: minmax(120px, 230px) minmax(0, 1fr) 9ch; gap: 12px; align-items: center; }

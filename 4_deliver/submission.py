@@ -297,7 +297,11 @@ def main():
 
     # 07 EDA, 08 ML
     mlo = WAREHOUSE / "ml_outputs"
-    copy(WAREHOUSE / "7_ml" / "eda.ipynb", d["07_EDA"] / "eda.ipynb"); copy(mlo / "eda.html", d["07_EDA"] / "eda.html")
+    for src, dst in (("eda_report.html", "EDA_Report.html"), ("eda_report_ar.html", "EDA_Report_AR.html"), ("eda_report.md", "EDA_Report.md")):
+        copy(WAREHOUSE / "reports" / src, d["07_EDA"] / dst)                          # the readable report: question, figure, finding
+    md = d["07_EDA"] / "EDA_Report.md"
+    md.write_text(md.read_text(encoding="utf-8").replace("../ml_outputs/", "figures/"), encoding="utf-8")   # the figures sit next to it here
+    copy(WAREHOUSE / "7_ml" / "eda.ipynb", d["07_EDA"] / "notebook" / "eda.ipynb"); copy(mlo / "eda.html", d["07_EDA"] / "notebook" / "eda.html")
     for f in sorted(mlo.glob("eda_*.png")):
         copy(f, d["07_EDA"] / "figures" / f.name)
     copy(WAREHOUSE / "7_ml" / "models.ipynb", d["08_Machine_Learning"] / "models.ipynb"); copy(mlo / "models.html", d["08_Machine_Learning"] / "models.html")
@@ -316,7 +320,7 @@ def main():
     # START_HERE
     main_file = {"00_Idea_and_Sources": "Idea_and_Sources.html", "01_Bronze": "Bronze_Report.html", "02_Silver": "Silver_Report.html", "03_Gold": "README.txt",
                  "04_Lineage": "Lineage.html", "05_Gold_Feature_Description": "Gold_Feature_Description.html", "06_Gold_Report": "Gold_Report.html",
-                 "07_EDA": "eda.html", "08_Machine_Learning": "models.html", "09_Proposed_Diagram": "01_proposed_system.png", "10_App": "PulseBridge.html",
+                 "07_EDA": "EDA_Report.html", "08_Machine_Learning": "models.html", "09_Proposed_Diagram": "01_proposed_system.png", "10_App": "PulseBridge.html",
                  "11_Paper_Draft": "PAPER_KIT"}
     gates = db.one("SELECT SUM(IIF(layer = 'SILVER', 1, 0)) AS s, SUM(IIF(layer = 'SILVER' AND passed = 1, 1, 0)) AS s_ok, SUM(IIF(layer = 'GOLD', 1, 0)) AS g, "
                    "SUM(IIF(layer = 'GOLD' AND passed = 1, 1, 0)) AS g_ok FROM audit.quality_gate "
@@ -326,7 +330,7 @@ def main():
         ar = R.LANG == "ar"
         def link(k):
             f = main_file[k]
-            return f"{k}/{f.replace('.html', '_AR.html') if ar and f.endswith('.html') and k not in ('07_EDA', '08_Machine_Learning', '10_App') else f}"
+            return f"{k}/{f.replace('.html', '_AR.html') if ar and f.endswith('.html') and k not in ('08_Machine_Learning', '10_App') else f}"
         return [H("items", L("The deliverables, in the order of the list", "المطلوب، بترتيب القائمة")),
                 LINKS([(k[:2], L(en, ar_), link(k), "") for k, en, ar_ in ITEMS]),
                 H("numbers", L("In numbers", "بالأرقام")),

@@ -110,7 +110,7 @@ def main():
     for src, dst in figs.items():
         if (WAREHOUSE / src).exists():
             shutil.copy2(WAREHOUSE / src, OUT / "figures" / dst)
-    for f in ("gold_report.html", "lineage.html", "data_journey.html"):
+    for f in ("gold_report.html", "lineage.html", "data_journey.html", "eda_report.html"):
         shutil.copy2(WAREHOUSE / "reports" / f, OUT / "reports" / f)
     for f in ("eda.html", "models.html"):
         shutil.copy2(MLO / f, OUT / "reports" / f)
