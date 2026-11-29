@@ -1,25 +1,40 @@
--- PulseBridge, Bronze: the 11 landing files exactly as they are, every column text.
+-- PulseBridge, Bronze: the 21 landing files exactly as they are, every column text.
 -- Column names are the publishers' own (SEQN, LBXGH, ...); what each one means is in the column descriptions (40_dictionary.sql).
 USE pulsebridge;
 GO
-DROP TABLE IF EXISTS bronze.cdc_people, bronze.cdc_sugar_test, bronze.cdc_cholesterol_test, bronze.cdc_diabetes_question,
-    bronze.cdc_cholesterol_question, bronze.cdc_watch_days, bronze.physionet_daily_steps, bronze.nchs_deaths,
+DROP TABLE IF EXISTS bronze.cdc_people, bronze.cdc_sugar_test, bronze.cdc_fasting_sugar_test, bronze.cdc_cholesterol_test, bronze.cdc_hdl_test,
+    bronze.cdc_triglyceride_test, bronze.cdc_kidney_blood_test, bronze.cdc_kidney_urine_test, bronze.cdc_blood_count, bronze.cdc_body,
+    bronze.cdc_blood_pressure, bronze.cdc_diabetes_question, bronze.cdc_cholesterol_question, bronze.cdc_bp_cholesterol_questions,
+    bronze.cdc_kidney_question, bronze.cdc_food_day, bronze.cdc_watch_days, bronze.physionet_daily_steps, bronze.nchs_deaths,
     bronze.fitbit_daily_steps, bronze.fitbit_sleep, bronze.guidelines;
 GO
-CREATE TABLE bronze.cdc_people               (SEQN VARCHAR(20), RIAGENDR VARCHAR(20), RIDAGEYR VARCHAR(20));
-CREATE TABLE bronze.cdc_sugar_test           (SEQN VARCHAR(20), LBXGH VARCHAR(20));
-CREATE TABLE bronze.cdc_cholesterol_test     (SEQN VARCHAR(20), LBXTC VARCHAR(20));
-CREATE TABLE bronze.cdc_diabetes_question    (SEQN VARCHAR(20), DIQ010 VARCHAR(20));
-CREATE TABLE bronze.cdc_cholesterol_question (SEQN VARCHAR(20), BPQ080 VARCHAR(20));
-CREATE TABLE bronze.cdc_watch_days           (SEQN VARCHAR(20), PAXDAYD VARCHAR(20), PAXDAYWD VARCHAR(20), PAXWWMD VARCHAR(20),
-                                              PAXSWMD VARCHAR(20), PAXQFD VARCHAR(20));
-CREATE TABLE bronze.physionet_daily_steps    (SEQN VARCHAR(20), PAXDAYM VARCHAR(20), PAXDAYWM VARCHAR(20), steps VARCHAR(20),
-                                              minutes_with_data VARCHAR(20));
-CREATE TABLE bronze.nchs_deaths              (SEQN VARCHAR(20), ELIGSTAT VARCHAR(20), MORTSTAT VARCHAR(20), PERMTH_EXM VARCHAR(20));
-CREATE TABLE bronze.fitbit_daily_steps       (Id VARCHAR(20), ActivityDate VARCHAR(20), TotalSteps VARCHAR(20), export_file VARCHAR(60));
-CREATE TABLE bronze.fitbit_sleep             (Id VARCHAR(20), SleepDay VARCHAR(30), TotalMinutesAsleep VARCHAR(20), export_file VARCHAR(60));
-CREATE TABLE bronze.guidelines               (measure VARCHAR(20), level VARCHAR(20), low VARCHAR(20), high VARCHAR(20), unit VARCHAR(20),
-                                              age_from VARCHAR(20), age_to VARCHAR(20), meaning VARCHAR(200), source VARCHAR(300));
+CREATE TABLE bronze.cdc_people                   (SEQN VARCHAR(20), RIAGENDR VARCHAR(20), RIDAGEYR VARCHAR(20));
+CREATE TABLE bronze.cdc_sugar_test               (SEQN VARCHAR(20), LBXGH VARCHAR(20));
+CREATE TABLE bronze.cdc_fasting_sugar_test       (SEQN VARCHAR(20), LBXGLU VARCHAR(20));
+CREATE TABLE bronze.cdc_cholesterol_test         (SEQN VARCHAR(20), LBXTC VARCHAR(20));
+CREATE TABLE bronze.cdc_hdl_test                 (SEQN VARCHAR(20), LBDHDD VARCHAR(20));
+CREATE TABLE bronze.cdc_triglyceride_test        (SEQN VARCHAR(20), LBXTR VARCHAR(20), LBDLDL VARCHAR(20));
+CREATE TABLE bronze.cdc_kidney_blood_test        (SEQN VARCHAR(20), LBXSCR VARCHAR(20));
+CREATE TABLE bronze.cdc_kidney_urine_test        (SEQN VARCHAR(20), URDACT VARCHAR(20));
+CREATE TABLE bronze.cdc_blood_count              (SEQN VARCHAR(20), LBXHGB VARCHAR(20));
+CREATE TABLE bronze.cdc_body                     (SEQN VARCHAR(20), BMXWT VARCHAR(20), BMXHT VARCHAR(20), BMXBMI VARCHAR(20), BMXWAIST VARCHAR(20));
+CREATE TABLE bronze.cdc_blood_pressure           (SEQN VARCHAR(20), BPXSY1 VARCHAR(20), BPXDI1 VARCHAR(20), BPXSY2 VARCHAR(20), BPXDI2 VARCHAR(20),
+                                                  BPXSY3 VARCHAR(20), BPXDI3 VARCHAR(20), BPXSY4 VARCHAR(20), BPXDI4 VARCHAR(20));
+CREATE TABLE bronze.cdc_diabetes_question        (SEQN VARCHAR(20), DIQ010 VARCHAR(20));
+CREATE TABLE bronze.cdc_bp_cholesterol_questions (SEQN VARCHAR(20), BPQ020 VARCHAR(20), BPQ080 VARCHAR(20));
+CREATE TABLE bronze.cdc_kidney_question          (SEQN VARCHAR(20), KIQ022 VARCHAR(20));
+CREATE TABLE bronze.cdc_food_day                 (SEQN VARCHAR(20), DR1DRSTZ VARCHAR(20), DR1TKCAL VARCHAR(30), DR1TPROT VARCHAR(30), DR1TCARB VARCHAR(30),
+                                                  DR1TSUGR VARCHAR(30), DR1TFIBE VARCHAR(30), DR1TTFAT VARCHAR(30), DR1TSFAT VARCHAR(30), DR1TSODI VARCHAR(30));
+CREATE TABLE bronze.cdc_watch_days               (SEQN VARCHAR(20), PAXDAYD VARCHAR(20), PAXDAYWD VARCHAR(20), PAXWWMD VARCHAR(20),
+                                                  PAXSWMD VARCHAR(20), PAXQFD VARCHAR(20));
+CREATE TABLE bronze.physionet_daily_steps        (SEQN VARCHAR(20), PAXDAYM VARCHAR(20), PAXDAYWM VARCHAR(20), steps VARCHAR(20),
+                                                  minutes_with_data VARCHAR(20));
+CREATE TABLE bronze.nchs_deaths                  (SEQN VARCHAR(20), ELIGSTAT VARCHAR(20), MORTSTAT VARCHAR(20), PERMTH_EXM VARCHAR(20));
+CREATE TABLE bronze.fitbit_daily_steps           (Id VARCHAR(20), ActivityDate VARCHAR(20), TotalSteps VARCHAR(20), export_file VARCHAR(60));
+CREATE TABLE bronze.fitbit_sleep                 (Id VARCHAR(20), SleepDay VARCHAR(30), TotalMinutesAsleep VARCHAR(20), export_file VARCHAR(60));
+CREATE TABLE bronze.guidelines                   (measure VARCHAR(20), level VARCHAR(20), severity VARCHAR(20), sex VARCHAR(20), low VARCHAR(20),
+                                                  high VARCHAR(20), unit VARCHAR(20), age_from VARCHAR(20), age_to VARCHAR(20), factor VARCHAR(20),
+                                                  meaning VARCHAR(200), source VARCHAR(300));
 GO
 
 -- Load every file of meta.landing_file: EMPTY the table, LOAD the CSV, CHECK rows and columns against the manifest.
@@ -91,12 +106,13 @@ BEGIN
     FETCH NEXT FROM c INTO @file, @var, @code, @desc, @pub;
     WHILE @@FETCH_STATUS = 0
     BEGIN
-        SET @table = CASE @file WHEN 'DEMO_H' THEN 'bronze.cdc_people' WHEN 'GHB_H' THEN 'bronze.cdc_sugar_test' WHEN 'TCHOL_H' THEN 'bronze.cdc_cholesterol_test'
-                                WHEN 'DIQ_H' THEN 'bronze.cdc_diabetes_question' WHEN 'BPQ_H' THEN 'bronze.cdc_cholesterol_question'
-                                WHEN 'PAXDAY_H' THEN 'bronze.cdc_watch_days' END;
+        SET @table = (SELECT bronze_table FROM meta.landing_file WHERE cdc_file = @file);   -- which Bronze table holds this CDC file
         SET @where = CASE
             WHEN @code IN ('.', '< blank >') THEN QUOTENAME(@var) + N' IS NULL OR ' + QUOTENAME(@var) + N' = '''''
-            WHEN @code LIKE '% to %' THEN N'TRY_CONVERT(FLOAT, ' + QUOTENAME(@var) + N') BETWEEN ' + REPLACE(@code, ' to ', ' AND ')
+            -- a range: the codebook prints its ends rounded (1423.87) while the file keeps the full number (1423.8700000000001),
+            -- so the ends are widened by one millionth
+            WHEN @code LIKE '% to %' THEN N'TRY_CONVERT(FLOAT, ' + QUOTENAME(@var) + N') BETWEEN ' + LEFT(@code, CHARINDEX(' to ', @code) - 1)
+                                          + N' - 0.000001 AND ' + SUBSTRING(@code, CHARINDEX(' to ', @code) + 4, 20) + N' + 0.000001'
             ELSE QUOTENAME(@var) + N' = ''' + @code + N'''' END;
         SET @sql = N'SELECT @c = COUNT(*) FROM ' + @table + N' WHERE ' + @where;
         EXEC sp_executesql @sql, N'@c INT OUTPUT', @c = @n OUTPUT;

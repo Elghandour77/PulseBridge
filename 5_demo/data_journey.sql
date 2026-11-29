@@ -4,18 +4,19 @@ GO
 -- 0) The warehouse at a glance: tables and rows per layer
 SELECT s.name AS layer, COUNT(DISTINCT t.object_id) AS tables, SUM(p.rows) AS rows
 FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id JOIN sys.partitions p ON p.object_id = t.object_id AND p.index_id IN (0, 1)
-WHERE s.name IN ('bronze', 'silver', 'gold') GROUP BY s.name ORDER BY CASE s.name WHEN 'bronze' THEN 1 WHEN 'silver' THEN 2 ELSE 3 END;
+WHERE s.name IN ('bronze', 'silver', 'gold', 'ml') GROUP BY s.name ORDER BY CASE s.name WHEN 'bronze' THEN 1 WHEN 'silver' THEN 2 WHEN 'gold' THEN 3 ELSE 4 END;
 
 -- 1) One NHANES person, Bronze (text, CDC codes) -> Silver (plain words) -> Gold (keys and levels)
 SELECT p.SEQN, p.RIAGENDR, p.RIDAGEYR, s.LBXGH, d.DIQ010
 FROM bronze.cdc_people p LEFT JOIN bronze.cdc_sugar_test s ON s.SEQN = p.SEQN LEFT JOIN bronze.cdc_diabetes_question d ON d.SEQN = p.SEQN
 WHERE p.SEQN = '73595';
 SELECT * FROM silver.person WHERE person_id = 'NHANES-73595';
-SELECT * FROM silver.blood_test WHERE person_id = 'NHANES-73595';
-SELECT p.person_id, m.measure_name, f.value, l.level, l.meaning
-FROM gold.fact_blood_test f JOIN gold.dim_person p ON p.person_key = f.person_key
-JOIN gold.dim_measure m ON m.measure_key = f.measure_key JOIN gold.dim_level l ON l.level_key = f.level_key
-WHERE p.person_id = 'NHANES-73595';
+SELECT * FROM silver.checkup WHERE person_id = 'NHANES-73595' ORDER BY measure;          -- the whole check-up, one row per measure
+SELECT p.person_id, m.measure_name, m.measured_by, f.value, l.level, l.meaning
+FROM gold.fact_checkup f JOIN gold.dim_person p ON p.person_key = f.person_key
+JOIN gold.dim_measure m ON m.measure_key = f.measure_key LEFT JOIN gold.dim_level l ON l.level_key = f.level_key
+WHERE p.person_id = 'NHANES-73595' ORDER BY m.measured_by, m.measure;
+SELECT * FROM silver.food_day WHERE person_id = 'NHANES-73595';                          -- one day of food
 
 -- 2) The same person's week on the watch: PhysioNet steps + CDC wear and sleep -> one Silver day -> one Gold summary
 SELECT SEQN, PAXDAYM, steps FROM bronze.physionet_daily_steps WHERE SEQN = '73595' ORDER BY TRY_CONVERT(INT, PAXDAYM);
@@ -38,6 +39,18 @@ SELECT * FROM gold.vw_hidden_by_age_sex WHERE sex = 'all';
 SELECT * FROM gold.vw_steps_vs_sugar;
 SELECT * FROM gold.vw_steps_vs_death;
 SELECT * FROM gold.vw_weekday_steps;
+SELECT * FROM gold.vw_checkup_by_steps ORDER BY problem_pct_below_target - problem_pct_at_target DESC;
+SELECT * FROM gold.vw_diet_by_age;
+
+-- 5b) The semantic layer: one value becomes one guideline level, in one place
+SELECT * FROM gold.fn_level('systolic_bp', 142, 50, 'male');
+SELECT * FROM gold.fn_level('hdl', 45, 50, 'female');                                    -- the same 45 is normal for a man, low for a woman
+
+-- 5c) Machine learning in the warehouse: the feature view and the latest run
+SELECT TOP (5) * FROM gold.vw_ml_features;
+SELECT target, rung, model, roc_auc, roc_auc_low, roc_auc_high FROM ml.metric
+WHERE run_id = (SELECT MAX(run_id) FROM ml.run) AND model = 'xgboost' ORDER BY target, rung;
+SELECT target, risk FROM ml.prediction WHERE run_id = (SELECT MAX(run_id) FROM ml.run) AND person_id = 'NHANES-73595';
 
 -- 6) What any column means
 SELECT layer, table_name, column_name, meaning FROM audit.vw_dictionary ORDER BY layer_order, table_name, column_id;

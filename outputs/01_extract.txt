@@ -1,12 +1,22 @@
 cdc_people.csv                    10,175 rows  3 columns   from cdc/DEMO_H.XPT
 cdc_sugar_test.csv                 6,979 rows  2 columns   from cdc/GHB_H.XPT
+cdc_fasting_sugar_test.csv         3,329 rows  2 columns   from cdc/GLU_H.XPT
 cdc_cholesterol_test.csv           8,291 rows  2 columns   from cdc/TCHOL_H.XPT
+cdc_hdl_test.csv                   8,291 rows  2 columns   from cdc/HDL_H.XPT
+cdc_triglyceride_test.csv          3,329 rows  3 columns   from cdc/TRIGLY_H.XPT
+cdc_kidney_blood_test.csv          6,979 rows  2 columns   from cdc/BIOPRO_H.XPT
+cdc_kidney_urine_test.csv          8,291 rows  2 columns   from cdc/ALB_CR_H.XPT
+cdc_blood_count.csv                9,422 rows  2 columns   from cdc/CBC_H.XPT
+cdc_body.csv                       9,813 rows  5 columns   from cdc/BMX_H.XPT
+cdc_blood_pressure.csv             9,813 rows  9 columns   from cdc/BPX_H.XPT
 cdc_diabetes_question.csv          9,770 rows  2 columns   from cdc/DIQ_H.XPT
-cdc_cholesterol_question.csv       6,464 rows  2 columns   from cdc/BPQ_H.XPT
+cdc_bp_cholesterol_questions.csv   6,464 rows  3 columns   from cdc/BPQ_H.XPT
+cdc_kidney_question.csv            5,769 rows  2 columns   from cdc/KIQ_U_H.XPT
+cdc_food_day.csv                   9,813 rows  10 columns   from cdc/DR1TOT_H.XPT
 cdc_watch_days.csv                69,018 rows  6 columns   from cdc/PAXDAY_H.XPT
 physionet_daily_steps.csv         69,018 rows  5 columns   from nhanes_steps_2011_2014/csv/nhanes_1440_scsslsteps.csv.xz
 nchs_deaths.csv                   10,175 rows  4 columns   from mortality/NHANES_2013_2014_MORT_2019_PUBLIC.dat
 fitbit_daily_steps.csv             1,397 rows  4 columns   from fitbit/mturkfitbit_export_3.12.16-4.11.16.zip;fitbit/mturkfitbit_export_4.12.16-5.12.16.zip
 fitbit_sleep.csv                     413 rows  4 columns   from fitbit/mturkfitbit_export_3.12.16-4.11.16.zip;fitbit/mturkfitbit_export_4.12.16-5.12.16.zip
-guidelines.csv                        12 rows  9 columns   from warehouse/1_extract/guidelines.csv
-_cdc_published.csv                   45 codebook lines
+guidelines.csv                        66 rows  12 columns   from warehouse/1_extract/guidelines.csv
+_cdc_published.csv                  114 codebook lines

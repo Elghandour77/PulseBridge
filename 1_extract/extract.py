@@ -8,7 +8,7 @@ Only the columns the project uses are taken, and their values are not changed:
                                 so this step adds the minutes of each day into one number: steps per day
   NCHS deaths (.dat)            fixed-width text; the 4 fields are cut at the positions of NCHS's own read-in program
   Fitbit users (Zenodo .zip)    the daily-steps and sleep tables of both exports, with the export file name
-  Guidelines (guidelines.csv)   written by us from 4 published guidelines, one source per row
+  Guidelines (guidelines.csv)   written by us from published health and diet guidelines, one source per row
 Writes _manifest.csv (rows, columns, SHA-256 of the original and of the CSV) and _cdc_published.csv
 (the counts CDC prints in its codebooks, used by the Bronze publisher check).
 """
@@ -25,12 +25,23 @@ PROJECT = WAREHOUSE.parent
 
 # landing file -> (source, original file, columns we take)
 CDC = {
-    "cdc_people.csv":               ("DEMO_H",   ["SEQN", "RIAGENDR", "RIDAGEYR"]),
-    "cdc_sugar_test.csv":           ("GHB_H",    ["SEQN", "LBXGH"]),
-    "cdc_cholesterol_test.csv":     ("TCHOL_H",  ["SEQN", "LBXTC"]),
-    "cdc_diabetes_question.csv":    ("DIQ_H",    ["SEQN", "DIQ010"]),
-    "cdc_cholesterol_question.csv": ("BPQ_H",    ["SEQN", "BPQ080"]),
-    "cdc_watch_days.csv":           ("PAXDAY_H", ["SEQN", "PAXDAYD", "PAXDAYWD", "PAXWWMD", "PAXSWMD", "PAXQFD"]),
+    "cdc_people.csv":                   ("DEMO_H",   ["SEQN", "RIAGENDR", "RIDAGEYR"]),
+    "cdc_sugar_test.csv":               ("GHB_H",    ["SEQN", "LBXGH"]),
+    "cdc_fasting_sugar_test.csv":       ("GLU_H",    ["SEQN", "LBXGLU"]),
+    "cdc_cholesterol_test.csv":         ("TCHOL_H",  ["SEQN", "LBXTC"]),
+    "cdc_hdl_test.csv":                 ("HDL_H",    ["SEQN", "LBDHDD"]),
+    "cdc_triglyceride_test.csv":        ("TRIGLY_H", ["SEQN", "LBXTR", "LBDLDL"]),
+    "cdc_kidney_blood_test.csv":        ("BIOPRO_H", ["SEQN", "LBXSCR"]),
+    "cdc_kidney_urine_test.csv":        ("ALB_CR_H", ["SEQN", "URDACT"]),
+    "cdc_blood_count.csv":              ("CBC_H",    ["SEQN", "LBXHGB"]),
+    "cdc_body.csv":                     ("BMX_H",    ["SEQN", "BMXWT", "BMXHT", "BMXBMI", "BMXWAIST"]),
+    "cdc_blood_pressure.csv":           ("BPX_H",    ["SEQN", "BPXSY1", "BPXDI1", "BPXSY2", "BPXDI2", "BPXSY3", "BPXDI3", "BPXSY4", "BPXDI4"]),
+    "cdc_diabetes_question.csv":        ("DIQ_H",    ["SEQN", "DIQ010"]),
+    "cdc_bp_cholesterol_questions.csv": ("BPQ_H",    ["SEQN", "BPQ020", "BPQ080"]),
+    "cdc_kidney_question.csv":          ("KIQ_U_H",  ["SEQN", "KIQ022"]),
+    "cdc_food_day.csv":                 ("DR1TOT_H", ["SEQN", "DR1DRSTZ", "DR1TKCAL", "DR1TPROT", "DR1TCARB", "DR1TSUGR", "DR1TFIBE",
+                                                      "DR1TTFAT", "DR1TSFAT", "DR1TSODI"]),
+    "cdc_watch_days.csv":               ("PAXDAY_H", ["SEQN", "PAXDAYD", "PAXDAYWD", "PAXWWMD", "PAXSWMD", "PAXQFD"]),
 }
 MORT_FILE = "NHANES_2013_2014_MORT_2019_PUBLIC.dat"
 MORT_FIELDS = [("SEQN", 1, 14), ("ELIGSTAT", 15, 15), ("MORTSTAT", 16, 16), ("PERMTH_EXM", 46, 48)]   # 1-based, inclusive
@@ -148,7 +159,7 @@ def main():
     # 5) Guidelines: written by us, copied as is
     shutil.copyfile(HERE / "guidelines.csv", landing / "guidelines.csv")
     g = pd.read_csv(landing / "guidelines.csv", dtype=str)
-    manifest.append(["guidelines.csv", "Health guidelines (ADA, NCEP, Paluch 2022, AASM)", "warehouse/1_extract/guidelines.csv",
+    manifest.append(["guidelines.csv", "Health and diet guidelines (one source per row)", "warehouse/1_extract/guidelines.csv",
                      sha256(HERE / "guidelines.csv"), sha256(landing / "guidelines.csv"), len(g), len(g.columns)])
 
     with open(landing / "_manifest.csv", "w", encoding="utf-8", newline="") as f:

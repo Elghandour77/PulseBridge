@@ -1,0 +1,27 @@
+{
+ "run_id": 1,
+ "people": 3088,
+ "screening": {
+  "model": "logistic",
+  "tested_share": 0.2,
+  "hidden_cases": 79,
+  "found_by_model": 39,
+  "found_oldest_first": 34,
+  "found_random_expected": 15.8,
+  "never_told_people": 2664
+ },
+ "flag_top20_all": {
+  "found": 144,
+  "cases": 296,
+  "normal_tests": 458,
+  "precision": 0.239
+ },
+ "death": {
+  "model": "random_forest",
+  "auc_watch_no_checkup": 0.752,
+  "auc_checkup_no_watch": 0.777,
+  "auc_checkup_and_watch": 0.767,
+  "deaths": 145,
+  "people": 3082
+ }
+}

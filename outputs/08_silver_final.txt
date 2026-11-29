@@ -1,25 +1,42 @@
 ﻿table_name|rows_loaded|status
 ----------|-----------|------
 silver.person|5452|SUCCESS
-silver.blood_test|10099|SUCCESS
+silver.checkup|73304|SUCCESS
+silver.food_day|4776|SUCCESS
 silver.watch_day|41971|SUCCESS
 silver.outcome|5246|SUCCESS
-silver.guideline|12|SUCCESS
+silver.guideline|66|SUCCESS
 silver.reject_log|159|SUCCESS
+Warning: Null value is eliminated by an aggregate or other SET operation.
 gate_id|result|check_text|expected|actual
 -------|------|----------|--------|------
-S1|PASS|no duplicate keys (person, test, day, outcome)|0|0
-S2|PASS|every test, watch day and outcome belongs to a person in silver.person|0|0
-S3|PASS|codes are words from the allowed list (dataset, sex, test, weekday)|0|0
-S4|PASS|numbers inside their ranges (age 20-79, HbA1c 2-20, cholesterol 20-1500, steps >= 0, hours 0-24)|0|0
+S1|PASS|no duplicate keys (person, checkup, food day, watch day, outcome)|0|0
+S2|PASS|every checkup, food day, watch day and outcome belongs to a person in silver.person|0|0
+S3|PASS|codes are words from the allowed list (dataset, sex, measure, weekday, guideline measure and sex)|0|0
+S4|PASS|numbers inside their ranges (age 20-79, every checkup value in its plausible range, steps >= 0, hours 0-24, calories > 0)|0|0
 S5|PASS|full_day recomputed from Bronze agrees with Silver (rule W2)|0|0
 S6|PASS|the weekday in PhysioNet equals the weekday in CDC for every NHANES day (two sources agree)|0|0
 S7|PASS|every rejected row has a rule and a reason|0|0
 S8|PASS|reconciliation balance = 0: cdc_people|0|0
-S8|PASS|reconciliation balance = 0: cdc_sugar_test|0|0
-S8|PASS|reconciliation balance = 0: cdc_cholesterol_test|0|0
+S8|PASS|reconciliation balance = 0: cdc_kidney_blood_test (creatinine)|0|0
+S8|PASS|reconciliation balance = 0: cdc_sugar_test (sugar_hba1c)|0|0
+S8|PASS|reconciliation balance = 0: cdc_blood_pressure (systolic_bp)|0|0
+S8|PASS|reconciliation balance = 0: cdc_body (weight)|0|0
+S8|PASS|reconciliation balance = 0: cdc_blood_count (hemoglobin)|0|0
+S8|PASS|reconciliation balance = 0: cdc_hdl_test (hdl)|0|0
+S8|PASS|reconciliation balance = 0: cdc_triglyceride_test (triglycerides)|0|0
+S8|PASS|reconciliation balance = 0: cdc_fasting_sugar_test (fasting_sugar)|0|0
+S8|PASS|reconciliation balance = 0: cdc_body (height)|0|0
+S8|PASS|reconciliation balance = 0: cdc_cholesterol_test (cholesterol)|0|0
+S8|PASS|reconciliation balance = 0: cdc_triglyceride_test (ldl)|0|0
+S8|PASS|reconciliation balance = 0: cdc_blood_pressure (diastolic_bp)|0|0
+S8|PASS|reconciliation balance = 0: cdc_body (bmi)|0|0
+S8|PASS|reconciliation balance = 0: cdc_body (waist)|0|0
+S8|PASS|reconciliation balance = 0: cdc_kidney_urine_test (urine_acr)|0|0
 S8|PASS|reconciliation balance = 0: cdc_diabetes_question|0|0
-S8|PASS|reconciliation balance = 0: cdc_cholesterol_question|0|0
+S8|PASS|reconciliation balance = 0: cdc_bp_cholesterol_questions|0|0
+S8|PASS|reconciliation balance = 0: cdc_kidney_question|0|0
+S8|PASS|reconciliation balance = 0: cdc_food_day|0|0
 S8|PASS|reconciliation balance = 0: physionet_daily_steps|0|0
 S8|PASS|reconciliation balance = 0: cdc_watch_days|0|0
 S8|PASS|reconciliation balance = 0: nchs_deaths|0|0
@@ -27,18 +44,34 @@ S8|PASS|reconciliation balance = 0: fitbit_daily_steps|0|0
 S8|PASS|reconciliation balance = 0: fitbit_sleep|0|0
 S8|PASS|reconciliation balance = 0: guidelines|0|0
 S9|PASS|every Silver row carries the batch that wrote it|0|0
+S10|PASS|every creatinine result has its eGFR (rule C4)|5012|5012
 ord|bronze_table|silver_table|bronze_rows|silver_rows|not_applicable|out_of_study|duplicates|rejected|balance|not_applicable_means
 ---|------------|------------|-----------|-----------|--------------|------------|----------|--------|-------|--------------------
 1|cdc_people|silver.person (NHANES)|10175|5417|0|4758|0|0|0|not applicable = -
-2|cdc_sugar_test|silver.blood_test (sugar)|6979|5073|336|1570|0|0|0|blank result = not tested
-3|cdc_cholesterol_test|silver.blood_test (cholesterol)|8291|5026|667|2598|0|0|0|blank result = not tested
-4|cdc_diabetes_question|silver.person.told_diabetes|9770|5417|0|4353|0|0|0|answers of study people become told_diabetes
-5|cdc_cholesterol_question|silver.person.told_high_cholesterol|6464|5417|0|1047|0|0|0|answers of study people become told_high_cholesterol
-6|physionet_daily_steps|silver.watch_day (NHANES)|69018|40598|0|28420|0|0|0|day with no CDC wear row
-7|cdc_watch_days|silver.watch_day (NHANES)|69018|40598|0|28420|0|0|0|day with no PhysioNet steps row
-8|nchs_deaths|silver.outcome|10175|5246|12|4758|0|159|0|not linked to the death records (ELIGSTAT not 1)
-9|fitbit_daily_steps|silver.watch_day (Fitbit)|1397|1373|0|0|24|0|0|not applicable = -
-10|fitbit_sleep|silver.watch_day.sleep_hours (Fitbit)|413|410|0|0|3|0|0|night with no Fitbit step day
-11|guidelines|silver.guideline|12|12|0|0|0|0|0|not applicable = -
+2|cdc_blood_count (hemoglobin)|silver.checkup (hemoglobin)|9422|5073|878|3471|0|0|0|blank result = not tested or measured
+3|cdc_blood_pressure (diastolic_bp)|silver.checkup (diastolic_bp)|9813|5071|2326|2416|0|0|0|blank result = not tested or measured
+4|cdc_blood_pressure (systolic_bp)|silver.checkup (systolic_bp)|9813|5082|2282|2449|0|0|0|blank result = not tested or measured
+5|cdc_body (bmi)|silver.checkup (bmi)|9813|5203|758|3852|0|0|0|blank result = not tested or measured
+6|cdc_body (height)|silver.checkup (height)|9813|5213|746|3854|0|0|0|blank result = not tested or measured
+7|cdc_body (waist)|silver.checkup (waist)|9813|5009|1152|3652|0|0|0|blank result = not tested or measured
+8|cdc_body (weight)|silver.checkup (weight)|9813|5209|90|4514|0|0|0|blank result = not tested or measured
+9|cdc_cholesterol_test (cholesterol)|silver.checkup (cholesterol)|8291|5026|667|2598|0|0|0|blank result = not tested or measured
+10|cdc_fasting_sugar_test (fasting_sugar)|silver.checkup (fasting_sugar)|3329|2403|157|769|0|0|0|blank result = not tested or measured
+11|cdc_hdl_test (hdl)|silver.checkup (hdl)|8291|5026|667|2598|0|0|0|blank result = not tested or measured
+12|cdc_kidney_blood_test (creatinine)|silver.checkup (creatinine)|6979|5012|426|1541|0|0|0|blank result = not tested or measured
+13|cdc_kidney_urine_test (urine_acr)|silver.checkup (urine_acr)|8291|5159|239|2893|0|0|0|blank result = not tested or measured
+14|cdc_sugar_test (sugar_hba1c)|silver.checkup (sugar_hba1c)|6979|5073|336|1570|0|0|0|blank result = not tested or measured
+15|cdc_triglyceride_test (ldl)|silver.checkup (ldl)|3329|2347|224|758|0|0|0|blank result = not tested or measured
+16|cdc_triglyceride_test (triglycerides)|silver.checkup (triglycerides)|3329|2386|183|760|0|0|0|blank result = not tested or measured
+17|cdc_bp_cholesterol_questions|silver.person.told_high_bp, told_high_cholesterol|6464|5417|0|1047|0|0|0|answers of study people become told_high_bp and told_high_cholesterol
+18|cdc_diabetes_question|silver.person.told_diabetes|9770|5417|0|4353|0|0|0|answers of study people become told_diabetes
+19|cdc_kidney_question|silver.person.told_kidney_disease|5769|5417|0|352|0|0|0|answers of study people become told_kidney_disease
+20|cdc_food_day|silver.food_day|9813|4776|480|4557|0|0|0|food record not reliable or not done (rule F1)
+21|cdc_watch_days|silver.watch_day (NHANES)|69018|40598|0|28420|0|0|0|day with no PhysioNet steps row
+22|physionet_daily_steps|silver.watch_day (NHANES)|69018|40598|0|28420|0|0|0|day with no CDC wear row
+23|nchs_deaths|silver.outcome|10175|5246|12|4758|0|159|0|not linked to the death records (ELIGSTAT not 1)
+24|fitbit_daily_steps|silver.watch_day (Fitbit)|1397|1373|0|0|24|0|0|not applicable = -
+25|fitbit_sleep|silver.watch_day.sleep_hours (Fitbit)|413|410|0|0|3|0|0|night with no Fitbit step day
+26|guidelines|silver.guideline|66|66|0|0|0|0|0|not applicable = -
 
-(11 rows affected)
+(26 rows affected)

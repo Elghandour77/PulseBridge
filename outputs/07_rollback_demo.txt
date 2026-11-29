@@ -3,16 +3,18 @@
 table_name|rows
 ----------|----
 silver.person|5452
-silver.blood_test|10099
+silver.checkup|73304
+silver.food_day|4776
 silver.watch_day|41971
 silver.outcome|5246
-2) Load Silver with @force_fail = 1 (it stops after person and blood_test)
-Stopped: Forced failure (demo): person and blood_test are loaded, nothing is committed yet
+2) Load Silver with @force_fail = 1 (it stops after person and checkup)
+Stopped: Forced failure (demo): person and checkup are loaded, nothing is committed yet
 3) Rows after the failure: the same as before (everything was rolled back)
 table_name|before_failure|after_failure|result
 ----------|--------------|-------------|------
 silver.person|5452|5452|IDENTICAL
-silver.blood_test|10099|10099|IDENTICAL
+silver.checkup|73304|73304|IDENTICAL
+silver.food_day|4776|4776|IDENTICAL
 silver.watch_day|41971|41971|IDENTICAL
 silver.outcome|5246|5246|IDENTICAL
 4) What the audit kept: the steps that ran (ROLLED_BACK) and the ROLLBACK itself
@@ -23,10 +25,13 @@ step_no|table_name|action|rule_id|rows_count|status|detail
 3|silver.person|SCOPE|P2|4758|ROLLED_BACK|NHANES people younger than 20 or 80 and older: counted, not loaded
 4|silver.person|CLEAN|P3|5417|ROLLED_BACK|sex codes 1/2 written as male/female
 5|silver.person|CLEAN|P4|3|ROLLED_BACK|told_diabetes: rows left unknown (refused, don't know or not asked); 3 borderline = no
-6|silver.person|CLEAN|P5|29|ROLLED_BACK|told_high_cholesterol: rows left unknown (refused, don't know or not asked)
-7|silver.person|LOAD|P1|35|ROLLED_BACK|Fitbit users, person_id = FITBIT-<Id>; age, sex and doctor answers are not in this source
-8|silver.blood_test|REJECT|T2|0|ROLLED_BACK|results that are not a number or outside the plausible range
-9|silver.blood_test|LOAD|T2|10099|ROLLED_BACK|sugar and cholesterol results of study people
-10|silver.blood_test|CLEAN|T1|1003|ROLLED_BACK|blank results = not tested: no row
-11|silver.blood_test|SCOPE|K1|4168|ROLLED_BACK|results of people outside the study: counted, not loaded
-12|silver.*|ROLLBACK|NULL|NULL|FAILED|Forced failure (demo): person and blood_test are loaded, nothing is committed yet
+6|silver.person|CLEAN|P5|33|ROLLED_BACK|told_high_cholesterol and told_high_bp: answers left unknown (refused, don't know or not asked)
+7|silver.person|CLEAN|P6|6|ROLLED_BACK|told_kidney_disease: answers left unknown (refused, don't know or not asked)
+8|silver.person|LOAD|P1|35|ROLLED_BACK|Fitbit users, person_id = FITBIT-<Id>; age, sex, tests and doctor answers are not in this source
+9|silver.checkup|REJECT|C2|0|ROLLED_BACK|results that are not a number or outside the plausible range of their measure
+10|silver.checkup|LOAD|C2|68292|ROLLED_BACK|test and body results of study people (15 measures)
+11|silver.checkup|DERIVE|C3|10153|ROLLED_BACK|blood pressure: average of the readings taken, bottom number 0 not used
+12|silver.checkup|CLEAN|C1|11131|ROLLED_BACK|blank results = not tested or not measured: no row
+13|silver.checkup|SCOPE|K1|37695|ROLLED_BACK|results of people outside the study: counted, not loaded
+14|silver.checkup|DERIVE|C4|5012|ROLLED_BACK|eGFR (kidney filtering) from creatinine, age and sex, CKD-EPI 2021
+15|silver.*|ROLLBACK|NULL|NULL|FAILED|Forced failure (demo): person and checkup are loaded, nothing is committed yet

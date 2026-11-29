@@ -251,9 +251,100 @@ const ICON = {
   warn: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 4v5M8 12v.01"/></svg>',
   drop: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5S3.5 6.6 3.5 9.7a4.5 4.5 0 0 0 9 0C12.5 6.6 8 1.5 8 1.5z"/></svg>'
 };
+// The check-up, the models and the diet: strings added to T
+const X = {
+  en: {
+    body: "Your body", weight: "Weight", height: "Height", waist: "Waist", kg: "kg", cm: "cm",
+    bp: "High blood pressure", kidney: "Weak or failing kidneys",
+    rank: "Your check-up, ranked by the model", rankSub: "The chance of a problem, from what you entered. The models learned it from 3,000 adults (out-of-fold scores).",
+    askFirstNew: "Test to ask for first", askNew: t => `Ask for ${t} first`,
+    whyNew: (p, avg, x) => `The model gives you a ${p}% chance of a problem here: ${x} times the average adult in the study (${avg}%). The list below is ranked the same way.`,
+    known: "your doctor already knows", avgWord: "average",
+    sees: { good: "the model sees this well", fair: "the model sees this fairly", weak: "the model sees this weakly" },
+    tests: { sugar: "an HbA1c (blood sugar) test", fats: "a lipid panel (cholesterol, HDL)", pressure: "a blood pressure check",
+             kidney: "kidney tests (creatinine, urine albumin)", count: "a blood count (hemoglobin)" },
+    testShort: { sugar: "Blood sugar", fats: "Blood fats", pressure: "Blood pressure", kidney: "Kidneys", count: "Anemia" },
+    allKnown: "Your doctor already follows all of these", allKnownBody: "Keep your regular follow-up.",
+    diet: "Your calories and plate", dietNeed: "Add your age, sex, weight and height to get your calories.",
+    kcalNeed: "calories you need a day", kcalTarget: "your daily target",
+    lose: "BMI 25 or more: 500 kcal less than you need, about half a kilo a week", keep: "about what you need",
+    salt: n => `Salt (sodium): under ${n} mg a day`, fiber: n => `Fiber: at least ${n} g a day`, satfat: n => `Saturated fat: under ${n} g a day`,
+    focus: { pressure: "Start with salt: it matters most for blood pressure.", fats: "Start with saturated fat: it matters most for blood fats.",
+             sugar: "Start with the calorie target and fiber: they matter most for blood sugar.", none: "" },
+    activity: { sedentary: "sedentary", low_active: "low active", somewhat_active: "somewhat active", active: "active" },
+    dietSrc: "Mifflin-St Jeor 1990 · Tudor-Locke 2004 · NHLBI 1998 · Dietary Guidelines 2020-2025",
+    dietNote: "A guide from published guidelines, not a diet prescription. Ask a dietitian for a plan made for you.",
+    map: "What each step can see", mapB: "How well the models predict each problem (ROC-AUC: 0.5 = a coin, 1 = perfect), adding one source at a time. The jump from body to watch is what the watch adds.",
+    rungs: { "1 age, sex": "age, sex", "2 + body": "+ body", "3 + watch": "+ watch", "4 + food": "+ food", "5 + check-up + watch": "+ check-up" },
+    targets: { t_diabetes: "Sugar in the diabetes range", t_high_cholesterol: "High cholesterol", t_low_hdl: "Low HDL", t_high_bp: "Blood pressure stage 2",
+               t_kidney_disease: "Kidney disease sign", t_anemia: "Anemia", t_metabolic_syndrome: "Metabolic syndrome", t_died: "Death by 2019" },
+    hb: "hidden high blood pressure", hk: "hidden kidney disease", food: "food records", models: "models scored"
+  },
+  ar: {
+    body: "جسمك", weight: "الوزن", height: "الطول", waist: "الوسط", kg: "كجم", cm: "سم",
+    bp: "ضغط عالي", kidney: "ضعف أو فشل في الكلى",
+    rank: "كشفك مترتب بالموديل", rankSub: "احتمال وجود مشكلة، من اللي كتبته. الموديلات اتعلمت من 3,000 بالغ (درجات out-of-fold).",
+    askFirstNew: "التحليل اللي تطلبه الأول", askNew: t => `اطلب ${t} الأول`,
+    whyNew: (p, avg, x) => `الموديل بيديك احتمال ${p}% إن فيه مشكلة هنا: ${x} مرة قد متوسط البالغين في الدراسة (${avg}%). والقايمة اللي تحت مترتبة بنفس الطريقة.`,
+    known: "دكتورك عارف", avgWord: "المتوسط",
+    sees: { good: "الموديل شايف ده كويس", fair: "الموديل شايف ده لحد ما", weak: "الموديل شايف ده بضعف" },
+    tests: { sugar: "تحليل السكر التراكمي HbA1c", fats: "تحليل دهون الدم (كوليسترول و HDL)", pressure: "قياس الضغط",
+             kidney: "تحاليل الكلى (كرياتينين وزلال في البول)", count: "صورة دم (هيموجلوبين)" },
+    testShort: { sugar: "السكر", fats: "دهون الدم", pressure: "الضغط", kidney: "الكلى", count: "الأنيميا" },
+    allKnown: "دكتورك متابع كل دول", allKnownBody: "كمّل متابعتك المعتادة.",
+    diet: "سعراتك وطبقك", dietNeed: "اكتب سنك وجنسك ووزنك وطولك عشان نحسب سعراتك.",
+    kcalNeed: "سعر حراري محتاجه في اليوم", kcalTarget: "هدفك اليومي",
+    lose: "BMI من 25 وطالع: 500 سعر أقل من احتياجك، حوالي نص كيلو في الأسبوع", keep: "حوالي احتياجك",
+    salt: n => `الملح (الصوديوم): أقل من ${n} مجم في اليوم`, fiber: n => `الألياف: ${n} جم على الأقل في اليوم`, satfat: n => `الدهون المشبعة: أقل من ${n} جم في اليوم`,
+    focus: { pressure: "ابدأ بالملح: ده أهم حاجة للضغط.", fats: "ابدأ بالدهون المشبعة: دي أهم حاجة لدهون الدم.",
+             sugar: "ابدأ بهدف السعرات والألياف: دول أهم حاجة للسكر.", none: "" },
+    activity: { sedentary: "خامل", low_active: "نشاط قليل", somewhat_active: "نشيط شوية", active: "نشيط" },
+    dietSrc: "Mifflin-St Jeor 1990 · Tudor-Locke 2004 · NHLBI 1998 · الإرشادات الغذائية 2020-2025",
+    dietNote: "دليل من إرشادات منشورة، مش روشتة أكل. اسأل أخصائي تغذية عن خطة معمولة ليك.",
+    map: "كل خطوة شايفة قد إيه", mapB: "الموديلات بتتنبأ بكل مشكلة قد إيه (ROC-AUC: 0.5 = عملة، 1 = مثالي)، بإضافة مصدر واحد كل مرة. القفزة من الجسم للساعة هي اللي الساعة بتضيفه.",
+    rungs: { "1 age, sex": "السن والجنس", "2 + body": "+ الجسم", "3 + watch": "+ الساعة", "4 + food": "+ الأكل", "5 + check-up + watch": "+ الكشف" },
+    targets: { t_diabetes: "سكر في نطاق السكري", t_high_cholesterol: "كوليسترول عالي", t_low_hdl: "HDL قليل", t_high_bp: "ضغط مرحلة 2",
+               t_kidney_disease: "علامة مرض كلى", t_anemia: "أنيميا", t_metabolic_syndrome: "متلازمة الأيض", t_died: "وفاة لحد 2019" },
+    hb: "ضغط عالي مخفي", hk: "مرض كلى مخفي", food: "تسجيل أكل", models: "موديل اتقيّم"
+  }
+};
+Object.assign(T.en, X.en); Object.assign(T.ar, X.ar);
+T.en.nums.tests = "check-up results"; T.ar.nums.tests = "نتيجة كشف";
+T.en.nums.gates = "quality checks passed"; T.ar.nums.gates = "فحص جودة نجح";
+T.en.findLede = "Answers from 3,000+ US adults who wore a wrist watch for a week, had a full check-up, recorded a day of food, and were followed until 2019.";
+T.ar.findLede = "إجابات من أكتر من 3,000 بالغ أمريكي لبسوا ساعة أسبوع، وعملوا كشف كامل، وسجلوا أكل يوم، واتابعناهم لحد 2019.";
+T.en.checkLede = "Your watch sees your steps and sleep. It cannot see your blood. Enter what you know: the models rank your check-up and tell you which test to ask for first, with your calories and plate.";
+T.ar.checkLede = "ساعتك بتشوف خطواتك ونومك، بس مش شايفة دمك. اكتب اللي تعرفه: الموديلات بترتب كشفك وتقولك تطلب أنهي تحليل الأول، ومعاهم سعراتك وطبقك.";
+T.en.f3b = "A high result that no doctor ever mentioned"; T.ar.f3b = "نتيجة عالية محدش قالها للشخص قبل كده";
+
+// what the models need (gold.vw_ml_features names) from what the person typed
+const num = v => (v === "" || v == null || isNaN(Number(v))) ? null : Number(v);
+function bmiOf() { const w = num(S.weight), h = num(S.height); return w && h ? w / Math.pow(h / 100, 2) : null; }
+function risk(target) {
+  const m = D.models[target]; if (!m) return null;
+  const x = { age: num(S.age), male: S.sex ? (S.sex === "male" ? 1 : 0) : null, bmi: bmiOf(), waist_cm: num(S.waist), avg_steps: num(S.steps), avg_sleep_hours: num(S.sleep) };
+  let z = m.intercept;
+  m.features.forEach((f, i) => { const v = x[f] == null ? m.median[i] : x[f]; z += m.coef[i] * (v - m.mean[i]) / m.scale[i]; });   // a missing value gets the study median
+  return 1 / (1 + Math.exp(-z));
+}
+const CHECKS = [   // one line per test a person can ask for; fats = the higher of the two cholesterol models
+  { key: "sugar", targets: ["t_diabetes"], known: () => S.diab === "yes" || S.hba1c !== "" },
+  { key: "fats", targets: ["t_high_cholesterol", "t_low_hdl"], known: () => S.chol === "yes" || S.cholv !== "" },
+  { key: "pressure", targets: ["t_high_bp"], known: () => S.bp === "yes" },
+  { key: "kidney", targets: ["t_kidney_disease"], known: () => S.kidney === "yes" },
+  { key: "count", targets: ["t_anemia"], known: () => false }];
+function ranked() {
+  return CHECKS.map(c => {
+    const best = c.targets.map(t => ({ t, r: risk(t), m: D.models[t] })).sort((a, b) => b.r - a.r)[0];
+    return { ...c, target: best.t, risk: best.r, base: best.m.positives / best.m.people, auc: best.m.roc_auc, known: c.known() };
+  }).sort((a, b) => b.risk / b.base - a.risk / a.base);      // where you stand out most from the average adult
+}
+function guide(measure, v) {
+  return D.guidelines.find(r => r.measure === measure && (r.low == null || v >= r.low) && (r.high == null || v < r.high));
+}
 let lang = "en", tab = "check";
 try { lang = localStorage.getItem("pb-lang") || (navigator.language || "").startsWith("ar") && "ar" || "en"; } catch (e) {}
-const S = { age: "", sex: "", steps: "", sleep: "", diab: "", chol: "", hba1c: "", cholv: "" };
+const S = { age: "", sex: "", weight: "", height: "", waist: "", steps: "", sleep: "", diab: "", chol: "", bp: "", kidney: "", hba1c: "", cholv: "" };
 const t = () => T[lang];
 const fmt = n => Number(n).toLocaleString("en", { maximumFractionDigits: 1 });
 const pct = (a, b) => b ? (100 * a / b) : 0;
@@ -298,6 +389,10 @@ function renderCheck() {
   <div><p class="sectionLabel">${L.you}</p><div class="group">
     <div class="row"><label for="age">${L.age}</label><span><input id="age" type="number" inputmode="numeric" min="20" max="79" placeholder="—" value="${esc(S.age)}" data-in="age"><span class="unit">${L.years}</span></span></div>
     <div class="row"><span class="k">${L.sex}</span>${seg("sex", [["male", L.male], ["female", L.female]])}</div></div></div>
+  <div><p class="sectionLabel">${L.body}</p><div class="group">
+    <div class="row"><label for="weight">${L.weight}</label><span><input id="weight" type="number" inputmode="decimal" min="20" max="300" placeholder="—" value="${esc(S.weight)}" data-in="weight"><span class="unit">${L.kg}</span></span></div>
+    <div class="row"><label for="height">${L.height}</label><span><input id="height" type="number" inputmode="decimal" min="100" max="230" placeholder="—" value="${esc(S.height)}" data-in="height"><span class="unit">${L.cm}</span></span></div>
+    <div class="row"><label for="waist">${L.waist}</label><span><input id="waist" type="number" inputmode="decimal" min="40" max="200" placeholder="—" value="${esc(S.waist)}" data-in="waist"><span class="unit">${L.cm}</span></span></div></div></div>
   <div><p class="sectionLabel">${L.watch}</p><div class="group">
     <div class="row"><label for="steps">${L.steps}</label><input id="steps" type="number" inputmode="numeric" min="0" placeholder="—" value="${esc(S.steps)}" data-in="steps"></div>
     <div class="row"><label for="sleep">${L.sleep}</label><span><input id="sleep" type="number" inputmode="decimal" min="0" max="24" step="0.1" placeholder="—" value="${esc(S.sleep)}" data-in="sleep"><span class="unit">${L.hours}</span></span></div>
@@ -305,7 +400,9 @@ function renderCheck() {
     <p class="foot">${L.importNote}</p></div>
   <div><p class="sectionLabel">${L.told}</p><div class="group">
     <div class="row"><span class="k">${L.diab}</span>${seg("diab", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div>
-    <div class="row"><span class="k">${L.chol}</span>${seg("chol", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div></div></div>
+    <div class="row"><span class="k">${L.chol}</span>${seg("chol", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div>
+    <div class="row"><span class="k">${L.bp}</span>${seg("bp", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div>
+    <div class="row"><span class="k">${L.kidney}</span>${seg("kidney", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div></div></div>
   <div><p class="sectionLabel">${L.blood} · ${L.optional}</p><div class="group">
     <div class="row"><label for="hba1c">${L.hba1c}</label><span><input id="hba1c" type="number" inputmode="decimal" step="0.1" placeholder="—" value="${esc(S.hba1c)}" data-in="hba1c"><span class="unit">%</span></span></div>
     <div class="row"><label for="cholv">${L.cholv}</label><span><input id="cholv" type="number" inputmode="numeric" placeholder="—" value="${esc(S.cholv)}" data-in="cholv"><span class="unit">mg/dL</span></span></div></div></div>
@@ -332,18 +429,41 @@ function renderResults() {
     out += `<div class="card"><p class="body2">${L.needAge}</p></div>`;
   } else {
     const c = cell(ag, S.sex, lvl);
-    const hs = pct(c.hidden_sugar, c.hidden_sugar_base), hc = pct(c.hidden_chol, c.hidden_chol_base);
-    const knowsSugar = S.diab === "yes" || S.hba1c !== "", knowsChol = S.chol === "yes" || S.cholv !== "";
     const g = L.group(ag, c.noSex ? "" : S.sex, lvl, tgt);
-    let pick = null;
-    if (!knowsSugar && !knowsChol) pick = hs >= hc ? "sugar" : "chol";
-    else if (!knowsSugar) pick = "sugar"; else if (!knowsChol) pick = "chol";
-    if (pick) {
-      const name = pick === "sugar" ? L.testSugar : L.testChol;
-      out += `<div class="card hero"><div class="eyebrow">${ICON.drop.replace('viewBox', 'width="14" height="14" viewBox')}${L.askFirst}</div>
-        <p class="big">${esc(L.askFor(name))}</p><p class="body2">${esc(L.why(fmt(c.people), g, fmt(hs), fmt(hc)))}</p></div>`;
-    } else if (S.diab === "yes" && S.chol === "yes") {
-      out += `<div class="card"><div class="eyebrow">${L.askFirst}</div><p class="big">${L.bothKnown}</p><p class="body2">${L.bothKnownBody}</p></div>`;
+    // the models: rank the check-up, the first test not already known goes on top
+    const R = ranked(), first = R.find(r => !r.known);
+    if (first) {
+      out += `<div class="card hero"><div class="eyebrow">${ICON.drop.replace('viewBox', 'width="14" height="14" viewBox')}${L.askFirstNew}</div>
+        <p class="big">${esc(L.askNew(L.tests[first.key]))}</p><p class="body2">${esc(L.whyNew(fmt(100 * first.risk), fmt(100 * first.base), (first.risk / first.base).toFixed(1)))}</p></div>`;
+    } else {
+      out += `<div class="card"><div class="eyebrow">${L.askFirstNew}</div><p class="big">${L.allKnown}</p><p class="body2">${L.allKnownBody}</p></div>`;
+    }
+    const rmax = Math.max(...R.map(r => r.risk), 0.01);
+    out += `<div class="card"><div class="eyebrow">${L.rank}</div><p class="body2">${L.rankSub}</p><div class="bars">${R.map(r => {
+      const q = r.auc >= 0.8 ? "good" : r.auc >= 0.7 ? "fair" : "weak";
+      return `<div class="bar ${r.known ? "alt" : ""}"><div class="top"><span>${esc(L.testShort[r.key])}${r.known ? ` · <small>${L.known}</small>` : ""}</span><b>${fmt(100 * r.risk)}%</b></div>
+        <div class="track"><div class="fillbar" style="width:${(100 * r.risk / rmax).toFixed(1)}%"></div></div>
+        <span class="body2" style="font-size:13px">× ${(r.risk / r.base).toFixed(1)} · ${L.avgWord} ${fmt(100 * r.base)}% · ${L.sees[q]} (AUC ${r.auc.toFixed(2)})</span></div>`; }).join("")}</div></div>`;
+    // calories and plate (Mifflin-St Jeor x activity factor of the steps, calorie change of the BMI level, Dietary Guidelines limits)
+    const w = num(S.weight), h = num(S.height), a = num(S.age), bmi = bmiOf();
+    if (w && h && a && S.sex) {
+      const act = guide("activity", steps || 0), plan = guide("calorie_target", bmi);
+      const need = Math.round((10 * w + 6.25 * h - 5 * a + (S.sex === "male" ? 5 : -161)) * act.factor), goal = need + (plan ? plan.factor : 0);
+      const salt = D.guidelines.find(r => r.measure === "sodium" && r.level === "within").high;
+      const fib = D.guidelines.find(r => r.measure === "fiber_per_1000kcal" && r.level === "enough").low;
+      const sat = D.guidelines.find(r => r.measure === "sat_fat_pct" && r.level === "within").high;
+      const top = first ? first.key : "none", focus = L.focus[top] || L.focus.none;
+      out += `<div class="card"><div class="eyebrow">${L.diet}</div>
+        <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><span class="n">${fmt(need)}</span><span class="t">${L.kcalNeed} · ${L.activity[act.level]}</span></div>
+        <div class="stat"><span class="n">${fmt(goal)}</span><span class="t">${L.kcalTarget}: ${plan && plan.factor < 0 ? L.lose : L.keep}</span></div></div>
+        ${focus ? `<p class="body2" style="font-weight:600;color:var(--label)">${focus}</p>` : ""}
+        <div class="group" style="background:var(--card2)">
+          <div class="row"><span class="k">${L.salt(fmt(salt))}</span></div>
+          <div class="row"><span class="k">${L.fiber(fmt(Math.round(fib * goal / 1000)))}</span></div>
+          <div class="row"><span class="k">${L.satfat(fmt(Math.round(sat / 100 * goal / 9)))}</span></div></div>
+        <p class="foot" style="padding:0">${L.dietSrc}. ${L.dietNote}</p></div>`;
+    } else {
+      out += `<div class="card"><div class="eyebrow">${L.diet}</div><p class="body2">${L.dietNeed}</p></div>`;
     }
     // own results
     const own = [];
@@ -369,11 +489,24 @@ function bars(rows, top) {
 function renderFindings() {
   const L = t(), sv = Object.fromEntries(D.steps_vs_sugar.map(r => [r.steps_level, r])), dv = Object.fromEntries(D.steps_vs_death.map(r => [r.steps_level, r]));
   const ages = D.hidden_by_age.filter(r => r.age_group !== "all ages");
-  const amax = Math.max(...ages.flatMap(r => [r.hidden_sugar_pct, r.hidden_cholesterol_pct]));
+  const amax = Math.max(...ages.flatMap(r => [r.hidden_sugar_pct, r.hidden_cholesterol_pct, r.hidden_bp_pct, r.hidden_kidney_pct]));
+  const order = ["t_diabetes", "t_high_cholesterol", "t_low_hdl", "t_high_bp", "t_kidney_disease", "t_anemia", "t_metabolic_syndrome", "t_died"];
+  const rungs = ["1 age, sex", "2 + body", "3 + watch", "4 + food", "5 + check-up + watch"];
+  const vis = {}; D.visibility.forEach(r => { vis[r.target + "|" + r.rung] = r; });
+  const map = `<div style="overflow-x:auto"><table style="border-collapse:separate;border-spacing:3px;width:100%;font-size:13px;font-variant-numeric:tabular-nums">
+    <tr><th></th>${rungs.map(r => `<th style="font-weight:600;color:var(--label2);text-align:center;padding:4px">${esc(L.rungs[r])}</th>`).join("")}</tr>
+    ${order.map(tg => `<tr><td style="padding:6px 8px 6px 0;white-space:nowrap">${esc(L.targets[tg])}</td>${rungs.map(r => {
+      const v = vis[tg + "|" + r] || (tg === "t_died" && r === "4 + food" ? null : null);
+      if (!v) return `<td style="text-align:center;color:var(--label3)">·</td>`;
+      const a = Math.max(0, Math.min(1, (v.roc_auc - 0.5) / 0.4));
+      return `<td title="${esc(v.model)}, 95 %: ${v.roc_auc_low}-${v.roc_auc_high}" style="text-align:center;padding:8px 4px;border-radius:8px;background:color-mix(in srgb, var(--blue) ${Math.round(12 + 70 * a)}%, var(--card));color:${a > .55 ? "#fff" : "var(--label)"}">${v.roc_auc.toFixed(2)}</td>`; }).join("")}</tr>`).join("")}
+  </table></div>`;
   const wk = Object.fromEntries(D.weekday.map(r => [r.dataset, r]));
   const dn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const wmax = Math.max(...dn.flatMap(d => [wk.NHANES[d], wk.FITBIT[d]]));
   document.getElementById("view-findings").innerHTML = `<header><h1>${L.findTitle}</h1><p class="lede">${L.findLede}</p></header>
+  <div class="card"><div class="eyebrow">ML</div><p class="big">${L.map}</p><p class="body2">${L.mapB}</p>${map}
+    <p class="foot" style="padding:0">7_ml/models.ipynb · 5-fold CV · ${fmt(D.counts.models_scored)} ${L.models}</p></div>
   <div class="card"><div class="eyebrow">1</div><p class="big">${L.f1}</p><p class="body2">${L.f1b}</p>
     ${bars([{ l: L.belowT, v: sv.below_target.diabetes_pct, t: fmt(sv.below_target.diabetes_pct) + "%" }, { l: L.atT, v: sv.at_target.diabetes_pct, t: fmt(sv.at_target.diabetes_pct) + "%" }])}
     <p class="foot" style="padding:0">${fmt(sv.below_target.people + sv.at_target.people)} ${L.people} · ADA 2024 · Paluch 2022</p></div>
@@ -381,8 +514,9 @@ function renderFindings() {
     ${bars([{ l: L.belowT, v: dv.below_target.deaths_per_1000_person_years, t: fmt(dv.below_target.deaths_per_1000_person_years) }, { l: L.atT, v: dv.at_target.deaths_per_1000_person_years, t: fmt(dv.at_target.deaths_per_1000_person_years) }])}
     <p class="foot" style="padding:0">${fmt(dv.below_target.people + dv.at_target.people)} ${L.people} · NCHS 2019</p></div>
   <div class="card"><div class="eyebrow">3</div><p class="big">${L.f3}</p><p class="body2">${L.f3b}</p>
-    <div class="legend"><span><i style="background:var(--blue)"></i>${L.hs}</span><span><i style="background:var(--orange)"></i>${L.hc}</span></div>
-    ${ages.map(r => `<div style="display:grid;gap:6px"><b style="font-size:15px">${esc(r.age_group)}</b>${bars([{ l: L.hs, v: r.hidden_sugar_pct, t: fmt(r.hidden_sugar_pct) + "%" }, { l: L.hc, v: r.hidden_cholesterol_pct, t: fmt(r.hidden_cholesterol_pct) + "%", alt: 1 }], amax)}</div>`).join("")}</div>
+    ${ages.map(r => `<div style="display:grid;gap:6px"><b style="font-size:15px">${esc(r.age_group)}</b>${bars([{ l: L.hs, v: r.hidden_sugar_pct, t: fmt(r.hidden_sugar_pct) + "%" },
+      { l: L.hc, v: r.hidden_cholesterol_pct, t: fmt(r.hidden_cholesterol_pct) + "%", alt: 1 }, { l: L.hb, v: r.hidden_bp_pct, t: fmt(r.hidden_bp_pct) + "%" },
+      { l: L.hk, v: r.hidden_kidney_pct, t: fmt(r.hidden_kidney_pct) + "%", alt: 1 }], amax)}</div>`).join("")}</div>
   <div class="card"><div class="eyebrow">4</div><p class="big">${L.f4}</p><p class="body2">${L.f4b}</p>
     <div class="legend"><span><i style="background:var(--blue)"></i>NHANES</span><span><i style="background:var(--orange)"></i>Fitbit</span></div>
     <div class="week" role="img" aria-label="${esc(L.f4)}">${dn.map((d, i) => `<div class="day" title="${d}: NHANES ${fmt(wk.NHANES[d])}, Fitbit ${fmt(wk.FITBIT[d])}"><div class="cols">
@@ -391,8 +525,9 @@ function renderFindings() {
 function renderData() {
   const L = t(), c = D.counts;
   document.getElementById("view-data").innerHTML = `<header><h1>${L.dataTitle}</h1><p class="lede">${L.dataLede}</p></header>
-  <div class="stats">${[["adults", c.adults], ["fitbit", c.fitbit_users], ["days", c.watch_days], ["tests", c.blood_tests], ["linked", c.linked], ["deaths", c.deaths]]
-    .map(([k, v]) => `<div class="stat" style="background:var(--card)"><span class="n">${fmt(v)}</span><span class="t">${L.nums[k]}</span></div>`).join("")}</div>
+  <div class="stats">${[["adults", c.adults], ["fitbit", c.fitbit_users], ["days", c.watch_days], ["tests", c.blood_tests], ["food", c.food_records],
+                         ["linked", c.linked], ["deaths", c.deaths], ["models", c.models_scored], ["gates", c.gates_passed]].filter(([, v]) => v != null)
+    .map(([k, v]) => `<div class="stat" style="background:var(--card)"><span class="n">${fmt(v)}</span><span class="t">${L.nums[k] || L[k]}</span></div>`).join("")}</div>
   <div><p class="sectionLabel">${L.sources}</p><div class="group">${D.sources.map(s => `<div class="row" style="align-items:flex-start;flex-direction:column;gap:2px;padding-block:12px">
     <span class="k" style="font-weight:600">${esc(s.source_name)}</span><span class="body2">${esc(s.publisher)}</span><a href="${esc(s.link)}" target="_blank" rel="noopener" style="font-size:15px">${esc(new URL(s.link).hostname.replace(/^www[n]?\./, ""))}</a></div>`).join("")}</div></div>
   <div class="card"><div class="eyebrow">${L.warehouse}</div><div class="layers">
@@ -427,6 +562,8 @@ document.addEventListener("click", e => {
       S.age = ex.age != null ? String(ex.age) : ""; S.sex = ex.sex === "male" || ex.sex === "female" ? ex.sex : "";
       S.steps = ex.avg_steps != null ? String(ex.avg_steps) : ""; S.sleep = ex.avg_sleep_hours != null ? String(ex.avg_sleep_hours) : "";
       S.diab = ex.told_diabetes === "unknown" ? "" : ex.told_diabetes; S.chol = ex.told_high_cholesterol === "unknown" ? "" : ex.told_high_cholesterol;
+      S.bp = ex.told_high_bp === "unknown" ? "" : ex.told_high_bp; S.kidney = ex.told_kidney_disease === "unknown" ? "" : ex.told_kidney_disease;
+      for (const [k, f] of [["weight", "weight_kg"], ["height", "height_cm"], ["waist", "waist_cm"]]) S[k] = ex[f] != null ? String(ex[f]) : "";
     }
     renderCheck(); return;
   }

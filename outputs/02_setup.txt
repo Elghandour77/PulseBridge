@@ -2,13 +2,16 @@
 
 (5 rows affected)
 
-(11 rows affected)
-
 (21 rows affected)
+
+(23 rows affected)
+
+(34 rows affected)
 meta_table|rows
 ----------|----
 meta.source|5
-meta.landing_file|11
-meta.cleaning_rule|21
+meta.landing_file|21
+meta.measure|23
+meta.cleaning_rule|34
 
-(3 rows affected)
+(4 rows affected)

@@ -1,16 +1,16 @@
 # PulseBridge: Data Journey
 
-_Does your watch show what is in your blood? Generated 2026-11-24 15:12._
+_Does your watch show what is in your blood? Generated 2026-11-29 22:35._
 
 ## The steps, in order
 
 | step | stage | where | what_happens | rows |
 |---|---|---|---|---|
 | 0 | Raw files | data\inbox | Downloaded from the 5 sources, never edited | XPT, .dat, .csv.xz, .zip |
-| 1 | CSV | C:\PulseBridgeData\csv | Only the columns we use, values unchanged; PhysioNet minutes added into steps per day | 191,712 |
-| 2 | Bronze | bronze.* | Each CSV in its own table, as text, checked against the manifest and CDC | 191,712 |
-| 3 | Silver | silver.* | Clean, typed, plain names; out-of-study rows counted, bad rows rejected with a reason | 62,768 |
-| 4 | Gold | gold.* | Star schema: facts with keys to the dimensions, one summary row per person | 57,316 fact rows |
+| 1 | CSV | C:\PulseBridgeData\csv | Only the columns we use, values unchanged; PhysioNet minutes added into steps per day | 266,615 |
+| 2 | Bronze | bronze.* | Each CSV in its own table, as text, checked against the manifest and CDC | 266,615 |
+| 3 | Silver | silver.* | Clean, typed, plain names; out-of-study rows counted, bad rows rejected with a reason | 130,749 |
+| 4 | Gold | gold.* | Star schema: facts with keys to the dimensions, one summary row per person | 125,297 fact rows |
 
 ## Trace 1: one NHANES person (NHANES-73595)
 
@@ -57,19 +57,25 @@ _3. Silver person: plain names, words instead of codes (rules P1, P3, P4)_
 |---|---|---|---|---|---|
 | NHANES-73595 | NHANES | 58 | male | 0 | 0 |
 
-_3. Silver blood_test: one row per test_
+_3. Silver checkup: one row per test or measure (5 of them shown)_
 
-| person_id | test | value | unit |
+| person_id | measure | value | unit |
 |---|---|---|---|
-| NHANES-73595 | cholesterol | 165.0 | mg/dL |
-| NHANES-73595 | sugar_hba1c | 7.7 | % |
+| NHANES-73595 | bmi | 31.200 | kg/m2 |
+| NHANES-73595 | cholesterol | 165.000 | mg/dL |
+| NHANES-73595 | egfr | 86.200 | mL/min/1.73m2 |
+| NHANES-73595 | sugar_hba1c | 7.700 | % |
+| NHANES-73595 | systolic_bp | 142.700 | mm Hg |
 
-_4. Gold fact_blood_test with its dimensions: every test gets its guideline level (ADA, NCEP)_
+_4. Gold fact_checkup with its dimensions: every result gets its guideline level (gold.fn_level)_
 
 | person_key | person_id | measure | level | value |
 |---:|---|---|---|---|
-| 56 | NHANES-73595 | sugar_hba1c | diabetes | 7.7 |
-| 56 | NHANES-73595 | cholesterol | desirable | 165.0 |
+| 56 | NHANES-73595 | bmi | obese | 31.200 |
+| 56 | NHANES-73595 | cholesterol | desirable | 165.000 |
+| 56 | NHANES-73595 | egfr | mildly_decreased | 86.200 |
+| 56 | NHANES-73595 | sugar_hba1c | diabetes | 7.700 |
+| 56 | NHANES-73595 | systolic_bp | stage_2 | 142.700 |
 
 ## Trace 2: the same person's week on the watch
 

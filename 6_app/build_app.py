@@ -19,7 +19,7 @@ def num(v):
         return None
     try:
         f = float(v)
-        return int(f) if f.is_integer() else round(f, 2)
+        return int(f) if f.is_integer() else round(f, 4)          # 4 decimals: keeps factors such as 1.725 exact
     except (TypeError, ValueError):
         return v
 
@@ -41,15 +41,21 @@ def main():
     data = {
         "cells": clean(db.rows(cell_sql.format(keys="age_group, sex, steps_level"))),
         "cells_both_sexes": clean(db.rows(cell_sql.format(keys="age_group, steps_level"))),
-        "guidelines": clean(db.rows("SELECT measure, level, low, high, unit, age_from, age_to, meaning, source FROM silver.guideline ORDER BY guideline_id")),
+        "guidelines": clean(db.rows("SELECT measure, level, severity, sex, low, high, unit, age_from, age_to, factor, meaning, source FROM silver.guideline ORDER BY guideline_id")),
         "steps_vs_sugar": clean(db.rows("SELECT * FROM gold.vw_steps_vs_sugar")),
         "steps_vs_death": clean(db.rows("SELECT * FROM gold.vw_steps_vs_death")),
         "hidden_by_age": clean(db.rows("SELECT * FROM gold.vw_hidden_by_age_sex WHERE sex = 'all'")),
         "weekday": clean(db.rows("SELECT * FROM gold.vw_weekday_steps")),
+        "diet_by_age": clean(db.rows("SELECT * FROM gold.vw_diet_by_age")),
+        # the models: the app runs the logistic regressions of 7_ml/models.ipynb on the phone; the map shows what each step sees
+        "models": json.loads((WAREHOUSE / "ml_outputs" / "app_model.json").read_text(encoding="utf-8")),
+        "visibility": clean(db.rows("""SELECT m.target, m.rung, m.model, m.roc_auc, m.roc_auc_low, m.roc_auc_high, m.people, m.positives
+                                       FROM ml.metric m WHERE m.run_id = (SELECT MAX(run_id) FROM ml.run)
+                                         AND m.roc_auc = (SELECT MAX(x.roc_auc) FROM ml.metric x WHERE x.run_id = m.run_id AND x.target = m.target AND x.rung = m.rung)""")),
         "sources": db.rows("SELECT source_id, source_name, publisher, link, license, what_we_use FROM meta.source ORDER BY CASE source_id WHEN 'CDC' THEN 1 WHEN 'PHYSIONET' THEN 2 WHEN 'NCHS' THEN 3 WHEN 'FITBIT' THEN 4 ELSE 5 END"),
-        "examples": clean(db.rows("""SELECT s.person_id, p.age, s.sex, s.avg_steps, s.avg_sleep_hours, s.told_diabetes, s.told_high_cholesterol, s.sugar_hba1c, s.cholesterol
-                                     FROM gold.person_summary s JOIN gold.dim_person p ON p.person_key = s.person_key
-                                     WHERE s.person_id IN ('NHANES-73595', 'FITBIT-1503960366')""")),
+        "examples": clean(db.rows("""SELECT s.person_id, s.age, s.sex, s.avg_steps, s.avg_sleep_hours, s.weight_kg, s.height_cm, s.waist_cm,
+                                            s.told_diabetes, s.told_high_cholesterol, s.told_high_bp, s.told_kidney_disease, s.sugar_hba1c, s.cholesterol
+                                     FROM gold.person_summary s WHERE s.person_id IN ('NHANES-73595', 'FITBIT-1503960366')""")),
         "counts": clean([db.one("""SELECT
             (SELECT COUNT(*) FROM sys.tables WHERE SCHEMA_NAME(schema_id) = 'bronze') AS bronze_tables,
             (SELECT COUNT(*) FROM sys.tables WHERE SCHEMA_NAME(schema_id) = 'silver') AS silver_tables,
@@ -58,7 +64,9 @@ def main():
             (SELECT COUNT(*) FROM silver.person WHERE dataset = 'NHANES') AS adults,
             (SELECT COUNT(*) FROM silver.person WHERE dataset = 'FITBIT') AS fitbit_users,
             (SELECT COUNT(*) FROM silver.watch_day) AS watch_days,
-            (SELECT COUNT(*) FROM silver.blood_test) AS blood_tests,
+            (SELECT COUNT(*) FROM silver.checkup) AS blood_tests,
+            (SELECT COUNT(*) FROM silver.food_day) AS food_records,
+            (SELECT COUNT(*) FROM ml.metric WHERE run_id = (SELECT MAX(run_id) FROM ml.run)) AS models_scored,
             (SELECT COUNT(*) FROM silver.outcome) AS linked,
             (SELECT SUM(CAST(died AS INT)) FROM silver.outcome) AS deaths,
             (SELECT COUNT(*) FROM audit.quality_gate WHERE passed = 1 AND batch_id IN (SELECT TOP (2) batch_id FROM audit.quality_gate GROUP BY batch_id ORDER BY MAX(gate_row) DESC)) AS gates_passed,

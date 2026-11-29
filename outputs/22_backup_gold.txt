@@ -1,10 +1,10 @@
 ﻿Changed database context to 'master'.
 50 percent processed.
 100 percent processed.
-Processed 2872 pages for database 'pulsebridge', file 'pulsebridge' on file 1.
+Processed 5280 pages for database 'pulsebridge', file 'pulsebridge' on file 1.
 Processed 2 pages for database 'pulsebridge', file 'pulsebridge_log' on file 1.
-BACKUP DATABASE successfully processed 2874 pages in 0.063 seconds (356.336 MB/sec).
+BACKUP DATABASE successfully processed 5282 pages in 0.041 seconds (1006.383 MB/sec).
 The backup set on file 1 is valid.
 backup_file|size_mb|backup_finish_date
 -----------|-------|------------------
-C:\PulseBridgeData\backup\pulsebridge\PulseBridge_Gold.bak|22.5|2026-11-24 15:10:30.000
+C:\PulseBridgeData\backup\pulsebridge\PulseBridge_Gold.bak|41.3|2026-11-29 22:35:37.000

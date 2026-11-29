@@ -2,35 +2,90 @@
 ----------|-----------|------|-------
 bronze.cdc_people|10175|SUCCESS|rows 10175 (manifest 10175), columns 3 (manifest 3)
 bronze.cdc_sugar_test|6979|SUCCESS|rows 6979 (manifest 6979), columns 2 (manifest 2)
+bronze.cdc_fasting_sugar_test|3329|SUCCESS|rows 3329 (manifest 3329), columns 2 (manifest 2)
 bronze.cdc_cholesterol_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_hdl_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_triglyceride_test|3329|SUCCESS|rows 3329 (manifest 3329), columns 3 (manifest 3)
+bronze.cdc_kidney_blood_test|6979|SUCCESS|rows 6979 (manifest 6979), columns 2 (manifest 2)
+bronze.cdc_kidney_urine_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_blood_count|9422|SUCCESS|rows 9422 (manifest 9422), columns 2 (manifest 2)
+bronze.cdc_body|9813|SUCCESS|rows 9813 (manifest 9813), columns 5 (manifest 5)
+bronze.cdc_blood_pressure|9813|SUCCESS|rows 9813 (manifest 9813), columns 9 (manifest 9)
 bronze.cdc_diabetes_question|9770|SUCCESS|rows 9770 (manifest 9770), columns 2 (manifest 2)
-bronze.cdc_cholesterol_question|6464|SUCCESS|rows 6464 (manifest 6464), columns 2 (manifest 2)
+bronze.cdc_bp_cholesterol_questions|6464|SUCCESS|rows 6464 (manifest 6464), columns 3 (manifest 3)
+bronze.cdc_kidney_question|5769|SUCCESS|rows 5769 (manifest 5769), columns 2 (manifest 2)
+bronze.cdc_food_day|9813|SUCCESS|rows 9813 (manifest 9813), columns 10 (manifest 10)
 bronze.cdc_watch_days|69018|SUCCESS|rows 69018 (manifest 69018), columns 6 (manifest 6)
 bronze.physionet_daily_steps|69018|SUCCESS|rows 69018 (manifest 69018), columns 5 (manifest 5)
 bronze.nchs_deaths|10175|SUCCESS|rows 10175 (manifest 10175), columns 4 (manifest 4)
 bronze.fitbit_daily_steps|1397|SUCCESS|rows 1397 (manifest 1397), columns 4 (manifest 4)
 bronze.fitbit_sleep|413|SUCCESS|rows 413 (manifest 413), columns 4 (manifest 4)
-bronze.guidelines|12|SUCCESS|rows 12 (manifest 12), columns 9 (manifest 9)
+bronze.guidelines|66|SUCCESS|rows 66 (manifest 66), columns 12 (manifest 12)
 table_name|rows_loaded|status|message
 ----------|-----------|------|-------
 bronze.cdc_people|10175|SUCCESS|rows 10175 (manifest 10175), columns 3 (manifest 3)
 bronze.cdc_sugar_test|6979|SUCCESS|rows 6979 (manifest 6979), columns 2 (manifest 2)
+bronze.cdc_fasting_sugar_test|3329|SUCCESS|rows 3329 (manifest 3329), columns 2 (manifest 2)
 bronze.cdc_cholesterol_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_hdl_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_triglyceride_test|3329|SUCCESS|rows 3329 (manifest 3329), columns 3 (manifest 3)
+bronze.cdc_kidney_blood_test|6979|SUCCESS|rows 6979 (manifest 6979), columns 2 (manifest 2)
+bronze.cdc_kidney_urine_test|8291|SUCCESS|rows 8291 (manifest 8291), columns 2 (manifest 2)
+bronze.cdc_blood_count|9422|SUCCESS|rows 9422 (manifest 9422), columns 2 (manifest 2)
+bronze.cdc_body|9813|SUCCESS|rows 9813 (manifest 9813), columns 5 (manifest 5)
+bronze.cdc_blood_pressure|9813|SUCCESS|rows 9813 (manifest 9813), columns 9 (manifest 9)
 bronze.cdc_diabetes_question|9770|SUCCESS|rows 9770 (manifest 9770), columns 2 (manifest 2)
-bronze.cdc_cholesterol_question|6464|SUCCESS|rows 6464 (manifest 6464), columns 2 (manifest 2)
+bronze.cdc_bp_cholesterol_questions|6464|SUCCESS|rows 6464 (manifest 6464), columns 3 (manifest 3)
+bronze.cdc_kidney_question|5769|SUCCESS|rows 5769 (manifest 5769), columns 2 (manifest 2)
+bronze.cdc_food_day|9813|SUCCESS|rows 9813 (manifest 9813), columns 10 (manifest 10)
 bronze.cdc_watch_days|69018|SUCCESS|rows 69018 (manifest 69018), columns 6 (manifest 6)
 bronze.physionet_daily_steps|69018|SUCCESS|rows 69018 (manifest 69018), columns 5 (manifest 5)
 bronze.nchs_deaths|10175|SUCCESS|rows 10175 (manifest 10175), columns 4 (manifest 4)
 bronze.fitbit_daily_steps|1397|SUCCESS|rows 1397 (manifest 1397), columns 4 (manifest 4)
 bronze.fitbit_sleep|413|SUCCESS|rows 413 (manifest 413), columns 4 (manifest 4)
-bronze.guidelines|12|SUCCESS|rows 12 (manifest 12), columns 9 (manifest 9)
+bronze.guidelines|66|SUCCESS|rows 66 (manifest 66), columns 12 (manifest 12)
 cdc_file|variable|code|description|published_count|bronze_count|result
 --------|--------|----|-----------|---------------|------------|------
+ALB_CR_H|URDACT|.|Missing|239|239|MATCH
+ALB_CR_H|URDACT|0.21 to 9000|Range of Values|8052|8052|MATCH
+BIOPRO_H|LBXSCR|.|Missing|426|426|MATCH
+BIOPRO_H|LBXSCR|0.29 to 17.41|Range of Values|6553|6553|MATCH
+BMX_H|BMXBMI|.|Missing|758|758|MATCH
+BMX_H|BMXBMI|12.1 to 82.9|Range of Values|9055|9055|MATCH
+BMX_H|BMXHT|.|Missing|746|746|MATCH
+BMX_H|BMXHT|79.7 to 202.6|Range of Values|9067|9067|MATCH
+BMX_H|BMXWAIST|.|Missing|1152|1152|MATCH
+BMX_H|BMXWAIST|40.2 to 177.9|Range of Values|8661|8661|MATCH
+BMX_H|BMXWT|.|Missing|90|90|MATCH
+BMX_H|BMXWT|3.1 to 222.6|Range of Values|9723|9723|MATCH
+BPQ_H|BPQ020|.|Missing|0|0|MATCH
+BPQ_H|BPQ020|1|Yes|2174|2174|MATCH
+BPQ_H|BPQ020|2|No|4285|4285|MATCH
+BPQ_H|BPQ020|7|Refused|0|0|MATCH
+BPQ_H|BPQ020|9|Don't know|5|5|MATCH
 BPQ_H|BPQ080|.|Missing|0|0|MATCH
 BPQ_H|BPQ080|1|Yes|2037|2037|MATCH
 BPQ_H|BPQ080|2|No|4391|4391|MATCH
 BPQ_H|BPQ080|7|Refused|0|0|MATCH
 BPQ_H|BPQ080|9|Don't know|36|36|MATCH
+BPX_H|BPXDI1|.|Missing|2641|2641|MATCH
+BPX_H|BPXDI1|0 to 122|Range of Values|7172|7172|MATCH
+BPX_H|BPXDI2|.|Missing|2404|2404|MATCH
+BPX_H|BPXDI2|0 to 116|Range of Values|7409|7409|MATCH
+BPX_H|BPXDI3|.|Missing|2405|2405|MATCH
+BPX_H|BPXDI3|0 to 118|Range of Values|7408|7408|MATCH
+BPX_H|BPXDI4|.|Missing|9298|9298|MATCH
+BPX_H|BPXDI4|0 to 128|Range of Values|515|515|MATCH
+BPX_H|BPXSY1|.|Missing|2641|2641|MATCH
+BPX_H|BPXSY1|66 to 228|Range of Values|7172|7172|MATCH
+BPX_H|BPXSY2|.|Missing|2404|2404|MATCH
+BPX_H|BPXSY2|66 to 230|Range of Values|7409|7409|MATCH
+BPX_H|BPXSY3|.|Missing|2405|2405|MATCH
+BPX_H|BPXSY3|62 to 228|Range of Values|7408|7408|MATCH
+BPX_H|BPXSY4|.|Missing|9298|9298|MATCH
+BPX_H|BPXSY4|80 to 212|Range of Values|515|515|MATCH
+CBC_H|LBXHGB|.|Missing|878|878|MATCH
+CBC_H|LBXHGB|6.4 to 19.5|Range of Values|8544|8544|MATCH
 DEMO_H|RIAGENDR|.|Missing|0|0|MATCH
 DEMO_H|RIAGENDR|1|Male|5003|5003|MATCH
 DEMO_H|RIAGENDR|2|Female|5172|5172|MATCH
@@ -43,8 +98,38 @@ DIQ_H|DIQ010|2|No|8841|8841|MATCH
 DIQ_H|DIQ010|3|Borderline|185|185|MATCH
 DIQ_H|DIQ010|7|Refused|1|1|MATCH
 DIQ_H|DIQ010|9|Don't know|5|5|MATCH
+DR1TOT_H|DR1DRSTZ|.|Missing|0|0|MATCH
+DR1TOT_H|DR1DRSTZ|1|Reliable and met the minimum criteria|8531|8531|MATCH
+DR1TOT_H|DR1DRSTZ|2|Not reliable or not met the minimum criteria|122|122|MATCH
+DR1TOT_H|DR1DRSTZ|4|Reported consuming breast-milk|130|130|MATCH
+DR1TOT_H|DR1DRSTZ|5|Not done|1030|1030|MATCH
+DR1TOT_H|DR1TCARB|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TCARB|8.67 to 1423.87|Range of Values|8531|8531|MATCH
+DR1TOT_H|DR1TFIBE|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TFIBE|0 to 136.3|Range of Values|8531|8531|MATCH
+DR1TOT_H|DR1TKCAL|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TKCAL|117 to 12108|Range of Values|8531|8531|MATCH
+DR1TOT_H|DR1TPROT|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TPROT|0 to 869.49|Range of Values|8531|8531|MATCH
+DR1TOT_H|DR1TSFAT|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TSFAT|0 to 177.467|Range of Values|8531|8531|MATCH
+DR1TOT_H|DR1TSODI|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TSODI|17 to 21399|Range of Values|8531|8531|MATCH
+DR1TOT_H|DR1TSUGR|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TSUGR|0.13 to 1115.5|Range of Values|8531|8531|MATCH
+DR1TOT_H|DR1TTFAT|.|Missing|1282|1282|MATCH
+DR1TOT_H|DR1TTFAT|0 to 548.38|Range of Values|8531|8531|MATCH
 GHB_H|LBXGH|.|Missing|336|336|MATCH
 GHB_H|LBXGH|3.5 to 17.5|Range of Values|6643|6643|MATCH
+GLU_H|LBXGLU|.|Missing|157|157|MATCH
+GLU_H|LBXGLU|51 to 421|Range of Values|3172|3172|MATCH
+HDL_H|LBDHDD|.|Missing|667|667|MATCH
+HDL_H|LBDHDD|10 to 173|Range of Values|7624|7624|MATCH
+KIQ_U_H|KIQ022|.|Missing|0|0|MATCH
+KIQ_U_H|KIQ022|1|Yes|187|187|MATCH
+KIQ_U_H|KIQ022|2|No|5574|5574|MATCH
+KIQ_U_H|KIQ022|7|Refused|0|0|MATCH
+KIQ_U_H|KIQ022|9|Don't know|8|8|MATCH
 PAXDAY_H|PAXDAYD|< blank >|Missing|0|0|MATCH
 PAXDAY_H|PAXDAYD|1|1st day of wear|7776|7776|MATCH
 PAXDAY_H|PAXDAYD|2|2nd day of wear|7769|7769|MATCH
@@ -71,6 +156,10 @@ PAXDAY_H|PAXWWMD|.|Missing|0|0|MATCH
 PAXDAY_H|PAXWWMD|0 to 1438|Range of Values|69018|69018|MATCH
 TCHOL_H|LBXTC|.|Missing|667|667|MATCH
 TCHOL_H|LBXTC|69 to 813|Range of Values|7624|7624|MATCH
+TRIGLY_H|LBDLDL|.|Missing|224|224|MATCH
+TRIGLY_H|LBDLDL|14 to 375|Range of Values|3105|3105|MATCH
+TRIGLY_H|LBXTR|.|Missing|183|183|MATCH
+TRIGLY_H|LBXTR|13 to 4233|Range of Values|3146|3146|MATCH
 codebook_lines|matched
 --------------|-------
-45|45
+114|114

@@ -2,10 +2,11 @@
 ----------|-----------|------
 gold.dim_dataset|2|SUCCESS
 gold.dim_person|5452|SUCCESS
-gold.dim_measure|4|SUCCESS
-gold.dim_level|12|SUCCESS
+gold.dim_measure|23|SUCCESS
+gold.dim_level|66|SUCCESS
 gold.dim_weekday|7|SUCCESS
-gold.fact_blood_test|10099|SUCCESS
+gold.fact_checkup|73304|SUCCESS
+gold.fact_food_day|4776|SUCCESS
 gold.fact_watch_day|41971|SUCCESS
 gold.fact_outcome|5246|SUCCESS
 gold.person_summary|5452|SUCCESS
@@ -13,25 +14,29 @@ table_name|rows_loaded|status
 ----------|-----------|------
 gold.dim_dataset|2|SUCCESS
 gold.dim_person|5452|SUCCESS
-gold.dim_measure|4|SUCCESS
-gold.dim_level|12|SUCCESS
+gold.dim_measure|23|SUCCESS
+gold.dim_level|66|SUCCESS
 gold.dim_weekday|7|SUCCESS
-gold.fact_blood_test|10099|SUCCESS
+gold.fact_checkup|73304|SUCCESS
+gold.fact_food_day|4776|SUCCESS
 gold.fact_watch_day|41971|SUCCESS
 gold.fact_outcome|5246|SUCCESS
 gold.person_summary|5452|SUCCESS
 gate_id|result|check_text|expected|actual
 -------|------|----------|--------|------
 G1|PASS|rows: silver.person = gold.dim_person|5452|5452
-G1|PASS|rows: silver.blood_test = gold.fact_blood_test|10099|10099
+G1|PASS|rows: silver.checkup = gold.fact_checkup|73304|73304
+G1|PASS|rows: silver.food_day = gold.fact_food_day|4776|4776
 G1|PASS|rows: silver.watch_day = gold.fact_watch_day|41971|41971
 G1|PASS|rows: silver.outcome = gold.fact_outcome|5246|5246
 G1|PASS|rows: gold.dim_person = gold.person_summary|5452|5452
-G2|PASS|sum of blood test values: Silver = Gold|982176.1|982176.1
+G2|PASS|sum of check-up values: Silver = Gold|5766806.140|5766806.140
+G2|PASS|sum of calories eaten: Silver = Gold|10227021.000|10227021.000
 G2|PASS|sum of steps: Silver = Gold|292132387|292132387
 G2|PASS|number of deaths: Silver = Gold|277|277
 G3|PASS|every foreign key is enabled and trusted|0|0
-G4|PASS|every blood test falls in exactly one guideline level|0|0
+G4|PASS|every check-up value of a measure with levels falls in exactly one level for the person's sex and age|0|0
 G5|PASS|summary average steps recomputed from the facts (people with 3+ full days)|0|0
-G6|PASS|hidden high sugar follows rule H1 (diabetes range and told no)|0|0
-G6|PASS|hidden high cholesterol follows rule H2 (high and told no)|0|0
+G6|PASS|hidden problems follow rules H1-H4 (the top level and the doctor said no)|0|0
+G7|PASS|kidney disease (K2) and metabolic syndrome (M1) recomputed from the numbers, without the levels|0|0
+G8|PASS|calories needed recomputed with the Mifflin-St Jeor formula and the step groups (rule E1)|0|0

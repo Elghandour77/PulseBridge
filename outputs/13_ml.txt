@@ -1,0 +1,15 @@
+﻿Changed database context to 'pulsebridge'.
+feature_rows|diabetes|deaths
+------------|--------|------
+3088|296|145
+
+(1 rows affected)
+Changed database context to 'pulsebridge'.
+layer|columns|without_meaning
+-----|-------|---------------
+bronze|86|0
+gold|124|0
+ml|27|0
+silver|65|0
+layer|table_name|column_name
+-----|----------|-----------
