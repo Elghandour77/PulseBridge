@@ -118,9 +118,11 @@ def main():
     # ------------------------------------------------------------------ text
     dia = next(r for r in add if r["target"].startswith("sugar"))
     best_gain = max(add, key=lambda r: float(r["watch_adds"]))
-    shown = [r["target"] for r in add if r["shown"] == "yes"]
+    shown = [r["target"] for r in add if r["shown"] == "gain"]
+    worse = [r["target"] for r in add if r["shown"] == "loss"]
     verdict = ("did not improve the prediction of any outcome that we could show" if not shown
-               else f"improved the prediction with 95 % confidence only for {', '.join(shown)}")
+               else f"improved the prediction with 95 % confidence only for {', '.join(shown)}") \
+        + (f"; for {', '.join(worse)} it made the best model worse (the extra features added noise)" if worse else "")
     conclusion = ("In this sample the wrist did not see the blood beyond what age and two body measures already show; a check-up remains necessary."
                   if not shown else f"In this sample the watch added little beyond age and two body measures (shown only for {', '.join(shown)}); a check-up remains necessary.")
     summary = f"""# PulseBridge: summary and abstract draft
@@ -209,6 +211,7 @@ SQL Server 2022 Express, Python (pandas, scikit-learn, XGBoost, SHAP, matplotlib
 {md(add_rows)}
 
 Targets where the gain is above 0 with 95 % confidence: {", ".join(shown) if shown else "none"}.
+Targets where the watch made the model worse with 95 % confidence: {", ".join(worse) if worse else "none"}.
 
 ## 5. The four models on all features (ROC-AUC; Table T7)
 {md(cmp)}

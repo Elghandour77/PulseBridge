@@ -220,6 +220,7 @@ does not?
 How much the score rises from step 2 to step 3 is how much the watch sees. For death there is a fifth step: the check-up itself.
 
 **The models.** Logistic regression (simple, explainable), random forest, XGBoost (gradient-boosted trees) and a neural network (MLP).
+Their settings are fixed, common values chosen before seeing the results (no tuning on this data), so every step of the ladder gets the same models.
 **The scores.** 5-fold stratified cross-validation: every person is scored by a model that never saw them. ROC-AUC (0.5 = coin, 1 = perfect)
 with a 95 % bootstrap interval, PR-AUC (better when "yes" is rare) and the Brier score (error of the risk, lower is better).'''),
 ("code", SETUP + r'''
@@ -305,10 +306,13 @@ for t in T:
     ids, y, p3 = OOF[(t, "3 + watch", m)]; _, _, p2 = OOF[(t, "2 + body", m)]
     lo, hi = boot(y, p3, other=p2)
     add.append({"target": T[t], "model": m, "auc_step2_body": roc_auc_score(y, p2), "auc_step3_watch": roc_auc_score(y, p3),
-                "watch_adds": roc_auc_score(y, p3) - roc_auc_score(y, p2), "low": lo, "high": hi, "shown": "yes" if lo > 0 else "no"})
+                "watch_adds": roc_auc_score(y, p3) - roc_auc_score(y, p2), "low": lo, "high": hi,
+                "shown": "gain" if lo > 0 else ("loss" if hi < 0 else "no")})   # gain or loss shown with 95 % confidence, or neither
 add = pd.DataFrame(add)
 fig, ax = plt.subplots(figsize=(8, 4.5)); yy = np.arange(len(add))
-ax.errorbar(add.watch_adds, yy, xerr=[add.watch_adds - add.low, add.high - add.watch_adds], fmt="o", color=BLUE, ecolor=GREY, capsize=3)
+for i, r in add.iterrows():
+    ax.errorbar(r.watch_adds, i, xerr=[[r.watch_adds - r.low], [r.high - r.watch_adds]], fmt="o", capsize=3, ecolor=GREY,
+                color={"gain": GREEN, "loss": RED}.get(r.shown, BLUE))
 ax.axvline(0, c=RED, ls="--"); ax.set_yticks(yy); ax.set_yticklabels(add.target); ax.set_xlabel("ROC-AUC gained by adding the watch (95 % interval)")
 ax.set_title("What the watch adds on top of age, sex, BMI and waist")
 save(fig, "ml_02_watch_adds.png")
@@ -383,7 +387,8 @@ who = "NHANES-73595"
 if who in set(d.person_id):
     i = int(d.index[d.person_id == who][0]); plt.figure(); shap.plots.waterfall(sv[i], max_display=10, show=False)
     plt.title(f"{who}: why this risk"); plt.tight_layout(); plt.savefig(OUT / "ml_07_shap_person.png", dpi=150, bbox_inches="tight"); plt.show()
-    print(f"{who}: HbA1c {d.loc[i, 'sugar_hba1c']} %, told diabetes: {d.loc[i, 'told_diabetes']}, risk {pipe.predict_proba(d.loc[[i], feats])[0, 1]:.2f}")'''),
+    print(f"{who}: HbA1c {d.loc[i, 'sugar_hba1c']} %, told diabetes: {d.loc[i, 'told_diabetes']}, risk {pipe.predict_proba(d.loc[[i], feats])[0, 1]:.2f} "
+          "(this model learned from everyone, this person included: an explanation, not an independent score; the out-of-fold scores are above)")'''),
 ("md", r'''## 9. The model the app uses
 The app asks for what a person knows: age, sex, weight and height (BMI), waist, average steps and sleep. One logistic regression per target,
 trained on all people; its coefficients are written to `app_model.json` so the app computes the risk on the phone, with no server.'''),
@@ -435,7 +440,7 @@ summary'''),
 ("code", r'''print("Computed above, in plain words:")
 for _, r in add.iterrows():
     print(f"* {r.target}: age+sex+body {r.auc_step2_body:.2f} -> with the watch {r.auc_step3_watch:.2f} "
-          f"({'the watch adds a little we can show' if r.shown == 'yes' else 'the watch adds nothing we can show'}; gain {r.watch_adds:+.3f}, 95 % {r.low:+.3f} to {r.high:+.3f})")
+          f"({ {'gain': 'the watch adds a little, shown', 'loss': 'the watch makes this model worse, shown (it learns noise from the extra features)'}.get(r.shown, 'the watch adds nothing we can show') }; change {r.watch_adds:+.3f}, 95 % {r.low:+.3f} to {r.high:+.3f})")
 print(f"* Screening for hidden diabetes: the top 20 % by risk holds {100 * top_model / hidden:.0f} % of the hidden cases (oldest first: {100 * top_age / hidden:.0f} %, random: 20 %).")
 print(f"* Death by 2019: check-up without the watch {roc_auc_score(y_d := OOF[('t_died', '4 + check-up, no watch', m_d := res[(res.target == 't_died') & (res.rung == '5 + check-up + watch')].sort_values('roc_auc').iloc[-1].model)][1], OOF[('t_died', '4 + check-up, no watch', m_d)][2]):.2f}, "
       f"with the watch {roc_auc_score(y_d, OOF[('t_died', '5 + check-up + watch', m_d)][2]):.2f}.")'''),

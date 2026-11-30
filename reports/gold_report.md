@@ -1,6 +1,6 @@
 # PulseBridge: Gold
 
-_Does your watch show what is in your blood? Generated 2026-11-29 22:35, batch 3C9D9D16-3E30-4171-9F86-35738653D34E._
+_Can a wrist watch see the yearly check-up? Generated 2026-11-30 15:24, batch 3C9D9D16-3E30-4171-9F86-35738653D34E._
 
 ## Summary
 

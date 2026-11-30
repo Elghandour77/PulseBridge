@@ -64,7 +64,7 @@ def main():
             (SELECT COUNT(*) FROM silver.person WHERE dataset = 'NHANES') AS adults,
             (SELECT COUNT(*) FROM silver.person WHERE dataset = 'FITBIT') AS fitbit_users,
             (SELECT COUNT(*) FROM silver.watch_day) AS watch_days,
-            (SELECT COUNT(*) FROM silver.checkup) AS blood_tests,
+            (SELECT COUNT(*) FROM silver.checkup) AS checkup_results,
             (SELECT COUNT(*) FROM silver.food_day) AS food_records,
             (SELECT COUNT(*) FROM ml.metric WHERE run_id = (SELECT MAX(run_id) FROM ml.run)) AS models_scored,
             (SELECT COUNT(*) FROM silver.outcome) AS linked,
