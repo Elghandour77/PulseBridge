@@ -1,0 +1,5 @@
+model,fit_seconds_mean,fit_seconds_sd,predict_ms_per_1000,size,size_unit,train_people,inputs_after_indicators
+LR,0.0224,0.0057,5.4891,27,coefficients,2405,26
+RF,0.69,0.0665,134.2697,40534,tree nodes,2405,26
+XGBoost,0.2173,0.0087,8.7788,4064,tree nodes,2405,26
+MLP,0.8718,0.0138,5.001,577,weights,2405,26

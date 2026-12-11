@@ -61,7 +61,19 @@ def numbers():
         "found_random": f"{sc['found_random_expected']:.0f}",
         "flag_found": f0(fl["found"]), "flag_cases": f0(fl["cases"]), "flag_normal": f0(fl["normal_tests"]),
         "flag_precision": f"{fl['precision']:.2f}",
+        **compute_numbers(),
     }
+
+
+def compute_numbers():
+    d = pd.read_csv(TAB / "T_compute.csv").set_index("model")
+    out = {"train_n": f0(d.train_people.iloc[0]), "inputs": f0(d.inputs_after_indicators.iloc[0])}
+    for m, k in (("LR", "lr"), ("RF", "rf"), ("XGBoost", "xgb"), ("MLP", "mlp")):
+        out[f"fit_{k}"] = f"{d.loc[m, 'fit_seconds_mean']:.2f}"
+        out[f"pred_{k}"] = f"{d.loc[m, 'predict_ms_per_1000']:.1f}"
+        out[f"size_{k}"] = f0(d.loc[m, "size"])
+    out["fit_ratio"] = f"{d.loc['MLP', 'fit_seconds_mean'] / d.loc['LR', 'fit_seconds_mean']:.0f}"
+    return out
 
 
 # ---------------------------------------------------------------- tables
@@ -87,30 +99,35 @@ def c(*keys):
 
 
 def t_related():
-    h = ["Study", "Data", "Inputs", "Method", "Outcome", "Reported result"]
+    h = ["Study", "Data", "Inputs", "Method", "Outcome", "Reported result", "Limitation for the present question"]
     r = [
         [c("yu2010"), "NHANES 1999–2004", "Family history, age, race/ethnicity, weight, height, waist, BMI, hypertension", "SVM",
-         "Diagnosed or undiagnosed diabetes; undiagnosed diabetes or prediabetes", "AUC 0.835; 0.732"],
+         "Diagnosed or undiagnosed diabetes; undiagnosed diabetes or prediabetes", "AUC 0.835; 0.732", "No wearable signal"],
         [c("bang2009"), "NHANES 1999–2004; validated in NHANES 2005–2006, ARIC, CHS", "Age, sex, family history, hypertension, obesity, physical activity",
-         "Logistic regression score", "Undiagnosed diabetes (FPG ≥ 126 mg/dL)", "Self-assessment point score"],
+         "Logistic regression score", "Undiagnosed diabetes (FPG ≥ 126 mg/dL)", "Self-assessment point score", "Self-reported activity, no device"],
         [c("dinh2019"), "NHANES, all variables", "Survey and laboratory variables", "LR, SVM, RF, gradient boosting, weighted ensemble",
-         "Diabetes, prediabetes, cardiovascular disease", "Ensemble compared with single models"],
+         "Diabetes, prediabetes, cardiovascular disease", "Ensemble compared with single models", "Laboratory inputs; no wearable signal"],
         [c("zou2018"), "Hospital examinations, Luzhou, China", "14 examination attributes", "Decision tree, RF, neural network", "Diabetes",
-         "Accuracy 0.8084 (RF)"],
+         "Accuracy 0.8084 (RF)", "Single centre; accuracy only"],
         [c("joshi2021"), "Pima Indian women", "Glucose, pregnancies, BMI, pedigree function, age", "LR, decision tree", "Type 2 diabetes",
-         "Accuracy 78.26 %"],
+         "Accuracy 78.26 %", "Small benchmark; glucose is an input"],
+        [c("salem2022"), "Pima Indians Diabetes Dataset", "Clinical attributes after outlier rejection, imputation, standardization, feature selection",
+         "Tuned fuzzy KNN with uncertainty membership (grid search)", "Diabetes", "Accuracy 90.63 %; AUC 94.13 %", "Small benchmark; no wearable signal"],
+        [c("elhasnony2022"), "Heart disease dataset", "Clinical attributes", "Multi-label active learning, 5 selection strategies, label ranking",
+         "Heart disease", "Accuracy and F-score with and without optimization", "Clinical inputs; no wearable signal"],
         [c("avram2020"), "Smartphone PPG, 53,870 adults + 2 validation cohorts", "PPG waveform; + age, sex, race, BMI", "Deep neural network",
-         "Prevalent diabetes", "AUC 0.766; 0.830 with demographics and BMI"],
+         "Prevalent diabetes", "AUC 0.766; 0.830 with demographics and BMI", "Gain over demographics not tested"],
         [c("ballinger2018"), "Wearable heart rate, 57,675 person-weeks", "Heart rate and step sequences", "Semi-supervised LSTM",
-         "Diabetes; high cholesterol; high blood pressure", "AUC 0.845; 0.744; 0.809"],
+         "Diabetes; high cholesterol; high blood pressure", "AUC 0.845; 0.744; 0.809", "Contribution of demographics not isolated"],
         [c("dunn2021"), "Consumer wearables", "Heart rate, skin temperature, electrodermal activity, movement", "RF, Lasso",
-         "Clinical laboratory values", "Lower error than clinic vital signs"],
+         "Clinical laboratory values", "Lower error than clinic vital signs", "Continuous values, not screening outcomes"],
         [c("smirnova2020"), "NHANES 2003–2006, 50–85 y, hip accelerometer", "33 predictors incl. 20 activity measures", "Logistic regression",
-         "5-year mortality", "AUC 0.771 (activity count alone); 0.838 (multivariable)"],
+         "5-year mortality", "AUC 0.771 (activity count alone); 0.838 (multivariable)", "Older adults; hip-worn device"],
         ["This study", "NHANES 2013–2014, 20–79 y, wrist accelerometer; 3,088 adults", "Age, sex, BMI, waist, wrist activity and sleep, one-day diet",
-         "LR, RF, XGBoost, MLP on a feature ladder", "8 check-up outcomes and death", "Paired ΔAUC of the wrist; screening yield"],
+         "LR, RF, XGBoost, MLP on a feature ladder", "8 check-up outcomes and death", "Paired ΔAUC of the wrist; screening yield",
+         "Cross-sectional; one wear week; unweighted"],
     ]
-    return h, r, [10, 16, 22, 15, 19, 18]
+    return h, r, [9, 13, 17, 14, 14, 15, 18]
 
 
 def t_sources():
@@ -310,6 +327,40 @@ def t_generalization():
     return h, r, [30, 15, 19, 19, 17]
 
 
+def t_preprocessing():
+    d = pd.read_csv(TAB / "T_preprocessing.csv")
+    def sg(v):
+        t = f"{v:+.3f}"
+        return "0.000" if t in ("+0.000", "-0.000") else t.replace("-", "−")
+    def delta(x):
+        return f"{sg(x.delta)} [{sg(x.delta_low)}, {sg(x.delta_high)}]"
+    h = ["Outcome", "Model", "Median + indicator (paper)", "Δ without indicator", "Δ without standardization", "Complete cases only (n)"]
+    r = []
+    for (o, m), g in d.groupby(["outcome", "model"], sort=False):
+        g = g.set_index("preprocessing")
+        base = g.loc["Median + missing indicator (paper)"]; cc = g.loc["Complete cases only"]
+        ns = g.loc["Median + indicator, no standardization"] if "Median + indicator, no standardization" in g.index else None
+        r.append([o, m, f"{base.auc:.3f} ({base.auc_low:.3f}–{base.auc_high:.3f})", delta(g.loc["Median, no indicator"]),
+                  delta(ns) if ns is not None else "not applicable", f"{cc.auc:.3f} ({int(cc.n):,})"])
+    return h, r, [20, 9, 18, 18, 18, 17]
+
+
+def t_lrscaling():
+    d = pd.read_csv(TAB / "T_lr_scaling.csv")
+    h = ["Logistic regression setup", "Out-of-fold ROC-AUC", "Solver iterations per fold"]
+    r = [[x.setup, f"{x.oof_roc_auc:.3f}", f"{int(x.iterations_min):,}" if x.iterations_min == x.iterations_max
+          else f"{int(x.iterations_min):,}–{int(x.iterations_max):,}"] for _, x in d.iterrows()]
+    return h, r, [58, 20, 22]
+
+
+def t_compute():
+    d = pd.read_csv(TAB / "T_compute.csv")
+    h = ["Model", "Fit time per fold (s, mean ± SD)", "Prediction time (ms per 1,000 people)", "Fitted model size"]
+    r = [[x.model, f"{x.fit_seconds_mean:.3f} ± {x.fit_seconds_sd:.3f}", f"{x.predict_ms_per_1000:.1f}", f"{int(x.size):,} {x.size_unit}"]
+         for _, x in d.iterrows()]
+    return h, r, [18, 28, 28, 26]
+
+
 def t_adds():
     d = pd.read_csv(TAB / "T_watch_adds.csv")
     verdict = {"no": "not shown", "gain": "gain shown", "loss": "loss shown"}
@@ -395,13 +446,13 @@ def runs(text):
 
 def eq_runs(text):
     out = []
-    for p in re.split(r"(\^[^\s×)\]]+|_[A-Za-z]+)", text):
+    for p in re.split(r"(\^\{[^}]*\}|_\{[^}]*\}|\^[^\s×)\]]+|_[A-Za-z]+)", text):   # ^{..} and _{..} take several characters
         if not p:
             continue
         if p.startswith("^"):
-            out.append({"t": p[1:], "sup": True, "i": False})
+            out.append({"t": p[1:].strip("{}") if p.startswith("^{") else p[1:], "sup": True, "i": False})
         elif p.startswith("_"):
-            out.append({"t": p[1:], "sub": True})
+            out.append({"t": p[2:-1] if p.startswith("_{") else p[1:], "sub": True})
         else:
             out.append({"t": p})
     return out

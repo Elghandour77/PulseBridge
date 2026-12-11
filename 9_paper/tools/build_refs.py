@@ -32,6 +32,10 @@ DOI_FIX = {
     "akhlaghi2021": "10.1109/mcse.2021.3072860",
     "efron1993": "10.1007/978-1-4899-4541-9",
     "goldberger2000": "10.1161/01.cir.101.23.e215",
+    "salem2022": "10.3390/app12030950",
+    "elhasnony2022": "10.3390/s22031184",
+    "shams2021": "10.1016/j.compbiomed.2021.104606",
+    "singh2020": "10.3390/jimaging6060052",
 }
 
 # References without a usable DOI, written by hand from the publication itself

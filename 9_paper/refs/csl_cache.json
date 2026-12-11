@@ -68800,5 +68800,3133 @@
     "label": "Copyright"
    }
   ]
+ },
+ "10.3390/app12030950": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     9,
+     1
+    ]
+   ],
+   "date-time": "2026-09-01T02:16:13Z",
+   "timestamp": 1788228973737,
+   "version": "build-2803163510"
+  },
+  "reference-count": 57,
+  "publisher": "MDPI AG",
+  "issue": "3",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2022,
+       1,
+       18
+      ]
+     ],
+     "date-time": "2022-01-18T00:00:00Z",
+     "timestamp": 1642464000000
+    },
+    "content-version": "vor",
+    "delay-in-days": 0,
+    "URL": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "abstract": "<jats:p>Diabetes, a metabolic disease in which the blood glucose level rises over time, is one of the most common chronic diseases at present. It is critical to accurately predict and classify diabetes to reduce the severity of the disease and treat it early. One of the difficulties that researchers face is that diabetes datasets are limited and contain outliers and missing data. Additionally, there is a trade-off between classification accuracy and operational law for detecting diabetes. In this paper, an algorithm for diabetes classification is proposed for pregnant women using the Pima Indians Diabetes Dataset (PIDD). First, a preprocessing step in the proposed algorithm includes outlier rejection, imputing missing values, the standardization process, and feature selection of the attributes, which enhance the dataset’s quality. Second, the classifier uses the fuzzy KNN method and modifies the membership function based on the uncertainty theory. Third, a grid search method is applied to achieve the best values for tuning the fuzzy KNN method based on uncertainty membership, as there are hyperparameters that affect the performance of the proposed classifier. In turn, the proposed tuned fuzzy KNN based on uncertainty classifiers (TFKNN) deals with the belief degree, handles membership functions and operation law, and avoids making the wrong categorization. The proposed algorithm performs better than other classifiers that have been trained and evaluated, including KNN, fuzzy KNN, naïve Bayes (NB), and decision tree (DT). The results of different classifiers in an ensemble could significantly improve classification precision. The TFKNN has time complexity O(kn2d), and space complexity O(n2d). The TFKNN model has high performance and outperformed the others in all tests in terms of accuracy, specificity, precision, and average AUC, with values of 90.63, 85.00, 93.18, and 94.13, respectively. Additionally, results of empirical analysis of TFKNN compared to fuzzy KNN, KNN, NB, and DT demonstrate the global superiority of TFKNN in precision, accuracy, and specificity.</jats:p>",
+  "DOI": "10.3390/app12030950",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2022,
+     1,
+     18
+    ]
+   ],
+   "date-time": "2022-01-18T08:09:20Z",
+   "timestamp": 1642493360000
+  },
+  "page": "950",
+  "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 60,
+  "title": "Fine-Tuning Fuzzy KNN Classifier Based on Uncertainty Membership for the Medical Diagnosis of Diabetes",
+  "prefix": "10.3390",
+  "volume": "12",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-8714-567X",
+    "authenticated-orcid": false,
+    "given": "Hanaa",
+    "family": "Salem",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Faculty of Engineering, Delta University for Science and Technology, Gamasa 35712, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-3021-5902",
+    "authenticated-orcid": false,
+    "given": "Mahmoud Y.",
+    "family": "Shams",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Faculty of Artificial Intelligence, Kafrelsheikh University, Kafrelsheikh 33511, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5409-1305",
+    "authenticated-orcid": false,
+    "given": "Omar M.",
+    "family": "Elzeki",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Faculty of Computers and Information, Mansoura University, Mansoura 35516, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-2390-5665",
+    "authenticated-orcid": false,
+    "given": "Mohamed",
+    "family": "Abd Elfattah",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Computer Science Department, Misr Higher Institute for Commerce and Computers, Mansoura 35511, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jehad",
+    "family": "F. Al-Amri",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Information Technology, College of Computers and Information Technology, Taif University, P. O. Box 11099, Taif 21944, Saudi Arabia"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Shaima",
+    "family": "Elnazer",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Information Technology, College of Computers and Information Technology, Taif University, P. O. Box 11099, Taif 21944, Saudi Arabia"
+     },
+     {
+      "name": "Nile Higher Institute for Engineering and Technology, Mansoura 35524, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "1968",
+  "published-online": {
+   "date-parts": [
+    [
+     2022,
+     1,
+     18
+    ]
+   ]
+  },
+  "reference": [
+   {
+    "key": "ref_1",
+    "doi-asserted-by": "crossref",
+    "first-page": "108802",
+    "DOI": "10.1016/j.biopha.2019.108802",
+    "article-title": "Role of cadmium and arsenic as endocrine disruptors in the metabolism of carbohydrates: Inserting the association into perspectives",
+    "volume": "114",
+    "author": "Sabir",
+    "year": "2019",
+    "journal-title": "Biomed. Pharm."
+   },
+   {
+    "key": "ref_2",
+    "doi-asserted-by": "crossref",
+    "first-page": "1278",
+    "DOI": "10.2337/diacare.23.9.1278",
+    "article-title": "Diabetes trends in the US: 1990–1998",
+    "volume": "23",
+    "author": "Mokdad",
+    "year": "2000",
+    "journal-title": "Diabetes Care"
+   },
+   {
+    "key": "ref_3",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Yan, K., and Lu, H. (2018, January 19–21). An extended genetic algorithm based gene selection framework for cancer diagnosis. Proceedings of the 2018 9th International Conference on Information Technology in Medicine and Education (ITME), Hangzhou, China.",
+    "DOI": "10.1109/ITME.2018.00021"
+   },
+   {
+    "key": "ref_4",
+    "doi-asserted-by": "crossref",
+    "first-page": "444",
+    "DOI": "10.4239/wjd.v5.i4.444",
+    "article-title": "Type 2 diabetes and cardiovascular disease: Have all risk factors the same strength?",
+    "volume": "5",
+    "year": "2014",
+    "journal-title": "World J. Diabetes"
+   },
+   {
+    "key": "ref_5",
+    "unstructured": "Chaki, J., Ganesh, S.T., Cidham, S., and Theertan, S.A. (2020). Machine learning and artificial intelligence based Diabetes Mellitus detection and self-management: A systematic review. J. King Saud Univ.-Comput. Inf. Sci."
+   },
+   {
+    "key": "ref_6",
+    "doi-asserted-by": "crossref",
+    "first-page": "7463",
+    "DOI": "10.1016/j.eswa.2008.09.015",
+    "article-title": "Classification based on fuzzy robust PCA algorithms and similarity classifier",
+    "volume": "36",
+    "author": "Luukka",
+    "year": "2009",
+    "journal-title": "Expert Syst. Appl."
+   },
+   {
+    "key": "ref_7",
+    "doi-asserted-by": "crossref",
+    "first-page": "230",
+    "DOI": "10.1515/phys-2020-0159",
+    "article-title": "Joint use of eddy current imaging and fuzzy similarities to assess the integrity of steel plates",
+    "volume": "18",
+    "author": "Versaci",
+    "year": "2020",
+    "journal-title": "Open Phys."
+   },
+   {
+    "key": "ref_8",
+    "doi-asserted-by": "crossref",
+    "first-page": "12",
+    "DOI": "10.1016/j.ceh.2020.11.001",
+    "article-title": "Comparative anatomization of data mining and fuzzy logic techniques used in diabetes prognosis",
+    "volume": "4",
+    "author": "Thakkar",
+    "year": "2021",
+    "journal-title": "Clin. eHealth"
+   },
+   {
+    "key": "ref_9",
+    "first-page": "1",
+    "article-title": "Smart city lifestyle sensing, big data, geo-analytics and intelligence for smarter public health decision-making in overweight, obesity and type 2 diabetes prevention: The research we should be doing",
+    "volume": "20",
+    "author": "Boulos",
+    "year": "2021",
+    "journal-title": "Int. J. Health Geogr."
+   },
+   {
+    "key": "ref_10",
+    "doi-asserted-by": "crossref",
+    "first-page": "102873",
+    "DOI": "10.1016/j.jnca.2020.102873",
+    "article-title": "IoT-based telemedicine for disease prevention and health promotion: State-of-the-Art",
+    "volume": "173",
+    "author": "Albahri",
+    "year": "2021",
+    "journal-title": "J. Netw. Comput. Appl."
+   },
+   {
+    "key": "ref_11",
+    "doi-asserted-by": "crossref",
+    "first-page": "1",
+    "DOI": "10.1016/j.atherosclerosissup.2014.04.001",
+    "article-title": "The use of statins in people at risk of developing diabetes mellitus: Evidence and guidance for clinical practice",
+    "volume": "15",
+    "author": "Sattar",
+    "year": "2014",
+    "journal-title": "Atheroscler. Suppl."
+   },
+   {
+    "key": "ref_12",
+    "doi-asserted-by": "crossref",
+    "first-page": "e000438",
+    "DOI": "10.1136/bmjdrc-2017-000438",
+    "article-title": "Statin use and risk of developing diabetes: Results from the Diabetes Prevention Program",
+    "volume": "5",
+    "author": "Crandall",
+    "year": "2017",
+    "journal-title": "BMJ Open Diabetes Res. Care"
+   },
+   {
+    "key": "ref_13",
+    "doi-asserted-by": "crossref",
+    "first-page": "1",
+    "DOI": "10.1038/s41572-019-0098-8",
+    "article-title": "Gestational diabetes mellitus",
+    "volume": "5",
+    "author": "McIntyre",
+    "year": "2019",
+    "journal-title": "Nat. Rev. Dis. Primer"
+   },
+   {
+    "key": "ref_14",
+    "doi-asserted-by": "crossref",
+    "first-page": "S88",
+    "DOI": "10.2337/diacare.27.2007.S88",
+    "article-title": "Gestational diabetes mellitus",
+    "volume": "27",
+    "author": "Association",
+    "year": "2004",
+    "journal-title": "Diabetes Care"
+   },
+   {
+    "key": "ref_15",
+    "doi-asserted-by": "crossref",
+    "first-page": "271",
+    "DOI": "10.1016/j.diabres.2018.02.023",
+    "article-title": "IDF Diabetes Atlas: Global estimates of diabetes prevalence for 2017 and projections for 2045",
+    "volume": "138",
+    "author": "Cho",
+    "year": "2018",
+    "journal-title": "Diabetes Res. Clin. Pract."
+   },
+   {
+    "key": "ref_16",
+    "unstructured": "World Health Organization (2018). Continuity and Coordination of Care: A Practice Brief to Support Implementation of the WHO Framework on Integrated People-Centred Health Services, World Health Organization."
+   },
+   {
+    "key": "ref_17",
+    "unstructured": "Yager, R.R., and Zadeh, L.A. (2012). An Introduction to Fuzzy Logic Applications in Intelligent Systems, Springer Science & Business Media."
+   },
+   {
+    "key": "ref_18",
+    "doi-asserted-by": "crossref",
+    "first-page": "107423",
+    "DOI": "10.1016/j.asoc.2021.107423",
+    "article-title": "An integrated multi-node Hadoop framework to predict high-risk factors of Diabetes Mellitus using a Multilevel MapReduce based Fuzzy Classifier (MMR-FC) and Modified DBSCAN algorithm",
+    "volume": "108",
+    "author": "Ramsingh",
+    "year": "2021",
+    "journal-title": "Appl. Soft Comput."
+   },
+   {
+    "key": "ref_19",
+    "doi-asserted-by": "crossref",
+    "first-page": "104",
+    "DOI": "10.1016/j.csbj.2016.12.005",
+    "article-title": "Machine Learning and Data Mining Methods in Diabetes Research",
+    "volume": "15",
+    "author": "Kavakiotis",
+    "year": "2017",
+    "journal-title": "Comput. Struct. Biotechnol. J."
+   },
+   {
+    "key": "ref_20",
+    "doi-asserted-by": "crossref",
+    "first-page": "121",
+    "DOI": "10.1016/j.cmpb.2018.01.004",
+    "article-title": "Machine learning techniques for medical diagnosis of diabetes using iris images",
+    "volume": "157",
+    "author": "Samant",
+    "year": "2018",
+    "journal-title": "Comput. Methods Programs Biomed."
+   },
+   {
+    "key": "ref_21",
+    "unstructured": "Ganesh, P.S., and Sripriya, P. (2019, January 25–26). A comparative review of prediction methods for pima indians diabetes dataset. Proceedings of the International Conference on Computational Vision and Bio Inspired Computing, Coimbatore, India."
+   },
+   {
+    "key": "ref_22",
+    "doi-asserted-by": "crossref",
+    "first-page": "179",
+    "DOI": "10.1016/j.artmed.2015.08.003",
+    "article-title": "A fuzzy-ontology-oriented case-based reasoning framework for semantic diabetes diagnosis",
+    "volume": "65",
+    "author": "Elmogy",
+    "year": "2015",
+    "journal-title": "Artif. Intell. Med."
+   },
+   {
+    "key": "ref_23",
+    "doi-asserted-by": "crossref",
+    "first-page": "1578",
+    "DOI": "10.1016/j.procs.2018.05.122",
+    "article-title": "Prediction of diabetes using classification algorithms",
+    "volume": "132",
+    "author": "Sisodia",
+    "year": "2018",
+    "journal-title": "Procedia Comput. Sci."
+   },
+   {
+    "key": "ref_24",
+    "doi-asserted-by": "crossref",
+    "first-page": "15",
+    "DOI": "10.5121/ijsc.2011.2202",
+    "article-title": "Application of Genetic Algorithm Optimized Neural Network Connection Weights for Medical Diagnosis of PIMA Indians Diabetes",
+    "volume": "2",
+    "author": "Karegowda",
+    "year": "2011",
+    "journal-title": "Int. J. Soft Comput."
+   },
+   {
+    "key": "ref_25",
+    "first-page": "973",
+    "article-title": "Sequential Minimal Optimization for Predicting Diabetes at its Early Stage",
+    "volume": "8",
+    "author": "Khanwalkar",
+    "year": "2020",
+    "journal-title": "J. Crit. Rev."
+   },
+   {
+    "key": "ref_26",
+    "first-page": "3074",
+    "article-title": "Prediction of Diabetes in Females of Pima Indian Heritage: A Complete Supervised Learning Approach",
+    "volume": "12",
+    "author": "Bhoi",
+    "year": "2021",
+    "journal-title": "Turk. J. Comput. Math. Educ. TURCOMAT"
+   },
+   {
+    "key": "ref_27",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Benbelkacem, S., and Atmani, B. (2019, January 3–4). Random forests for diabetes diagnosis. Proceedings of the 2019 International Conference on Computer and Information Sciences (ICCIS), Aljouf, Saudi Arabia.",
+    "DOI": "10.1109/ICCISci.2019.8716405"
+   },
+   {
+    "key": "ref_28",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Meng, Y., Lu, H., Yan, K., and Ye, M. (2017, January 22–23). Hybrid Adaboost based on Genetic Algorithm for Gene Expression Data Classification. Proceedings of the 12th Chinese Conference on Computer Supported Cooperative Work and Social Computing, Chongqing, China.",
+    "DOI": "10.1145/3127404.3127466"
+   },
+   {
+    "key": "ref_29",
+    "doi-asserted-by": "crossref",
+    "first-page": "45",
+    "DOI": "10.1049/htl2.12010",
+    "article-title": "A remote healthcare monitoring framework for diabetes prediction using machine learning",
+    "volume": "8",
+    "author": "Ramesh",
+    "year": "2021",
+    "journal-title": "Healthc. Technol. Lett."
+   },
+   {
+    "key": "ref_30",
+    "doi-asserted-by": "crossref",
+    "first-page": "012006",
+    "DOI": "10.1088/1742-6596/1821/1/012006",
+    "article-title": "Feature optimization using Backward Elimination and Support Vector Machines (SVM) algorithm for diabetes classification",
+    "volume": "1821",
+    "author": "Maulidina",
+    "year": "2021",
+    "journal-title": "J. Phys. Conf. Ser."
+   },
+   {
+    "key": "ref_31",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Hrimov, A., Meniailov, I., Chumachenko, D., Bazilevych, K., and Chumachenko, T. (2020, January 28–30). Classification of Diabetes Disease Using Logistic Regression Method. Proceedings of the Conference on Integrated Computer Technologies in Mechanical Engineering–Synergetic Engineering, Kharkiv, Ukraine.",
+    "DOI": "10.1007/978-3-030-66717-7_13"
+   },
+   {
+    "key": "ref_32",
+    "doi-asserted-by": "crossref",
+    "first-page": "1",
+    "DOI": "10.1016/j.ins.2014.08.056",
+    "article-title": "An improved early detection method of type-2 diabetes mellitus using multiple classifier system",
+    "volume": "292",
+    "author": "Zhu",
+    "year": "2015",
+    "journal-title": "Inf. Sci."
+   },
+   {
+    "key": "ref_33",
+    "doi-asserted-by": "crossref",
+    "first-page": "105968",
+    "DOI": "10.1016/j.cmpb.2021.105968",
+    "article-title": "Diabetes detection using deep learning techniques with oversampling and feature augmentation",
+    "volume": "202",
+    "author": "Benavides",
+    "year": "2021",
+    "journal-title": "Comput. Methods Programs Biomed."
+   },
+   {
+    "key": "ref_34",
+    "doi-asserted-by": "crossref",
+    "first-page": "391",
+    "DOI": "10.1007/s40200-020-00520-5",
+    "article-title": "Deep learning approach for diabetes prediction using PIMA Indian dataset",
+    "volume": "19",
+    "author": "Naz",
+    "year": "2020",
+    "journal-title": "J. Diabetes Metab. Disord."
+   },
+   {
+    "key": "ref_35",
+    "first-page": "1929",
+    "article-title": "Dropout: A simple way to prevent neural networks from overfitting",
+    "volume": "15",
+    "author": "Srivastava",
+    "year": "2014",
+    "journal-title": "J. Mach. Learn. Res."
+   },
+   {
+    "key": "ref_36",
+    "first-page": "21",
+    "article-title": "Diabetes Prediction: A Deep Learning Approach",
+    "volume": "11",
+    "author": "Ayon",
+    "year": "2019",
+    "journal-title": "Int. J. Inf. Eng. Electron. Bus."
+   },
+   {
+    "key": "ref_37",
+    "unstructured": "Xie, J., Girshick, R., and Farhadi, A. (2016, January 20–22). Unsupervised deep embedding for clustering analysis. Proceedings of the International Conference on Machine Learning (PMLR), New York, NY, USA."
+   },
+   {
+    "key": "ref_38",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Laaksonen, J., and Oja, E. (1996, January 3–6). Classification with learning k-nearest neighbors. Proceedings of the International Conference on Neural Networks (ICNN’96), Washington, DC, USA.",
+    "DOI": "10.1109/ICNN.1996.549118"
+   },
+   {
+    "key": "ref_39",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Andoni, A., and Indyk, P. (2006, January 21–24). Near-optimal hashing algorithms for approximate nearest neighbor in high dimensions. Proceedings of the 2006 47th Annual IEEE Symposium on Foundations of Computer Science (FOCS’06), Berkeley, CA, USA.",
+    "DOI": "10.1109/FOCS.2006.49"
+   },
+   {
+    "key": "ref_40",
+    "doi-asserted-by": "crossref",
+    "first-page": "2351",
+    "DOI": "10.1016/j.patcog.2010.01.003",
+    "article-title": "Fast exact k nearest neighbors search using an orthogonal search tree",
+    "volume": "43",
+    "author": "Liaw",
+    "year": "2010",
+    "journal-title": "Pattern Recognit."
+   },
+   {
+    "key": "ref_41",
+    "doi-asserted-by": "crossref",
+    "first-page": "73",
+    "DOI": "10.1016/j.ins.2011.09.027",
+    "article-title": "Enhancing evolutionary instance selection algorithms by means of fuzzy rough set based feature selection",
+    "volume": "186",
+    "author": "Derrac",
+    "year": "2012",
+    "journal-title": "Inf. Sci."
+   },
+   {
+    "key": "ref_42",
+    "doi-asserted-by": "crossref",
+    "first-page": "417",
+    "DOI": "10.1109/TPAMI.2011.142",
+    "article-title": "Prototype Selection for Nearest Neighbor Classification: Taxonomy and Empirical Study",
+    "volume": "34",
+    "author": "Garcia",
+    "year": "2012",
+    "journal-title": "IEEE Trans. Pattern Anal. Mach. Intell."
+   },
+   {
+    "key": "ref_43",
+    "doi-asserted-by": "crossref",
+    "first-page": "012047",
+    "DOI": "10.1088/1742-6596/978/1/012047",
+    "article-title": "Improving the accuracy of k-nearest neighbor using local mean based and distance weight",
+    "volume": "978",
+    "author": "Syaliman",
+    "year": "2018",
+    "journal-title": "J. Phys. Conf. Ser."
+   },
+   {
+    "key": "ref_44",
+    "first-page": "90",
+    "article-title": "A method to improve the accuracy of k-nearest neighbor algorithm",
+    "volume": "8",
+    "author": "Kuhkan",
+    "year": "2016",
+    "journal-title": "Int. J. Comput. Eng. Inf. Technol."
+   },
+   {
+    "key": "ref_45",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Bahanshal, S., and Kim, B. (2020, January 1–4). Hybrid Fuzzy Weighted K-Nearest Neighbor to Predict Hospital Readmission for Diabetic Patients. Proceedings of the 2020 IEEE Symposium Series on Computational Intelligence (SSCI), Canberra, Australia.",
+    "DOI": "10.1109/SSCI47803.2020.9308286"
+   },
+   {
+    "key": "ref_46",
+    "doi-asserted-by": "crossref",
+    "first-page": "780",
+    "DOI": "10.1080/03772063.2018.1462109",
+    "article-title": "An Improved Fuzzy K-Nearest Neighbor Algorithm for Imbalanced Data using Adaptive Approach",
+    "volume": "65",
+    "author": "Patel",
+    "year": "2018",
+    "journal-title": "IETE J. Res."
+   },
+   {
+    "key": "ref_47",
+    "doi-asserted-by": "crossref",
+    "first-page": "98",
+    "DOI": "10.1016/j.ins.2013.10.038",
+    "article-title": "Fuzzy nearest neighbor algorithms: Taxonomy, experimental analysis and prospects",
+    "volume": "260",
+    "author": "Derrac",
+    "year": "2014",
+    "journal-title": "Inf. Sci."
+   },
+   {
+    "key": "ref_48",
+    "doi-asserted-by": "crossref",
+    "first-page": "287",
+    "DOI": "10.1016/0167-8655(83)90064-8",
+    "article-title": "A learning scheme for a fuzzy k-NN rule",
+    "volume": "1",
+    "year": "1983",
+    "journal-title": "Pattern Recognit. Lett."
+   },
+   {
+    "key": "ref_49",
+    "doi-asserted-by": "crossref",
+    "first-page": "580",
+    "DOI": "10.1109/TSMC.1985.6313426",
+    "article-title": "A fuzzy K-nearest neighbor algorithm",
+    "volume": "SMC-15",
+    "author": "Keller",
+    "year": "1985",
+    "journal-title": "IEEE Trans. Syst. Man Cybern."
+   },
+   {
+    "key": "ref_50",
+    "doi-asserted-by": "crossref",
+    "first-page": "101815",
+    "DOI": "10.1016/j.artmed.2020.101815",
+    "article-title": "Efficient treatment of outliers and class imbalance for diabetes prediction",
+    "volume": "104",
+    "author": "Nnamoko",
+    "year": "2020",
+    "journal-title": "Artif. Intell. Med."
+   },
+   {
+    "key": "ref_51",
+    "doi-asserted-by": "crossref",
+    "first-page": "58",
+    "DOI": "10.21500/20112084.844",
+    "article-title": "Outliers detection and treatment: A review",
+    "volume": "3",
+    "author": "Cousineau",
+    "year": "2010",
+    "journal-title": "Int. J. Psychol. Res."
+   },
+   {
+    "key": "ref_52",
+    "first-page": "3",
+    "article-title": "A Review of Feature Selection and Its Methods",
+    "volume": "19",
+    "author": "Venkatesh",
+    "year": "2019",
+    "journal-title": "Cybern. Inf. Technol."
+   },
+   {
+    "key": "ref_53",
+    "doi-asserted-by": "crossref",
+    "first-page": "76516",
+    "DOI": "10.1109/ACCESS.2020.2989857",
+    "article-title": "Diabetes Prediction Using Ensembling of Different Machine Learning Classifiers",
+    "volume": "8",
+    "author": "Hasan",
+    "year": "2020",
+    "journal-title": "IEEE Access"
+   },
+   {
+    "key": "ref_54",
+    "doi-asserted-by": "crossref",
+    "first-page": "2841",
+    "DOI": "10.1007/s10916-011-9762-6",
+    "article-title": "Design ensemble machine learning model for breast cancer diagnosis",
+    "volume": "36",
+    "author": "Hsieh",
+    "year": "2012",
+    "journal-title": "J. Med. Syst."
+   },
+   {
+    "key": "ref_55",
+    "doi-asserted-by": "crossref",
+    "first-page": "25",
+    "DOI": "10.1016/j.jbi.2018.08.006",
+    "article-title": "Skin lesion classification with ensembles of deep convolutional neural networks",
+    "volume": "86",
+    "author": "Harangi",
+    "year": "2018",
+    "journal-title": "J. Biomed. Inform."
+   },
+   {
+    "key": "ref_56",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Yan, K., and Lu, H. (2019). Evaluating ensemble learning impact on gene selection for automated cancer diagnosis. Precision Health and Medicine, Springer.",
+    "DOI": "10.1007/978-3-030-24409-5_18"
+   },
+   {
+    "key": "ref_57",
+    "doi-asserted-by": "crossref",
+    "first-page": "1828",
+    "DOI": "10.1016/j.csda.2010.11.018",
+    "article-title": "An experimental comparison of cross-validation techniques for estimating the area under the ROC curve",
+    "volume": "55",
+    "author": "Airola",
+    "year": "2011",
+    "journal-title": "Comput. Stat. Data Anal."
+   }
+  ],
+  "container-title": "Applied Sciences",
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://www.mdpi.com/2076-3417/12/3/950/pdf",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2025,
+     10,
+     10
+    ]
+   ],
+   "date-time": "2025-10-10T22:03:21Z",
+   "timestamp": 1760133801000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://www.mdpi.com/2076-3417/12/3/950"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     1,
+     18
+    ]
+   ]
+  },
+  "references-count": 57,
+  "journal-issue": {
+   "issue": "3",
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      2
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "app12030950"
+  ],
+  "URL": "http://dx.doi.org/10.3390/app12030950",
+  "relation": {},
+  "ISSN": [
+   "2076-3417"
+  ],
+  "subject": [],
+  "container-title-short": "Applied Sciences",
+  "published": {
+   "date-parts": [
+    [
+     2022,
+     1,
+     18
+    ]
+   ]
+  }
+ },
+ "10.3390/s22031184": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     11
+    ]
+   ],
+   "date-time": "2026-12-11T18:36:25Z",
+   "timestamp": 1797014185218,
+   "version": "4.11.3"
+  },
+  "reference-count": 45,
+  "publisher": "MDPI AG",
+  "issue": "3",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2022,
+       2,
+       4
+      ]
+     ],
+     "date-time": "2022-02-04T00:00:00Z",
+     "timestamp": 1643932800000
+    },
+    "content-version": "vor",
+    "delay-in-days": 0,
+    "URL": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "abstract": "<jats:p>The rapid growth and adaptation of medical information to identify significant health trends and help with timely preventive care have been recent hallmarks of the modern healthcare data system. Heart disease is the deadliest condition in the developed world. Cardiovascular disease and its complications, including dementia, can be averted with early detection. Further research in this area is needed to prevent strokes and heart attacks. An optimal machine learning model can help achieve this goal with a wealth of healthcare data on heart disease. Heart disease can be predicted and diagnosed using machine-learning-based systems. Active learning (AL) methods improve classification quality by incorporating user–expert feedback with sparsely labelled data. In this paper, five (MMC, Random, Adaptive, QUIRE, and AUDI) selection strategies for multi-label active learning were applied and used for reducing labelling costs by iteratively selecting the most relevant data to query their labels. The selection methods with a label ranking classifier have hyperparameters optimized by a grid search to implement predictive modelling in each scenario for the heart disease dataset. Experimental evaluation includes accuracy and F-score with/without hyperparameter optimization. Results show that the generalization of the learning model beyond the existing data for the optimized label ranking model uses the selection method versus others due to accuracy. However, the selection method was highlighted in regards to the F-score using optimized settings.</jats:p>",
+  "DOI": "10.3390/s22031184",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2022,
+     2,
+     6
+    ]
+   ],
+   "date-time": "2022-02-06T20:40:18Z",
+   "timestamp": 1644180018000
+  },
+  "page": "1184",
+  "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 149,
+  "title": "Multi-Label Active Learning-Based Machine Learning Model for Heart Disease Prediction",
+  "prefix": "10.3390",
+  "volume": "22",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-9489-3449",
+    "authenticated-orcid": false,
+    "given": "Ibrahim M.",
+    "family": "El-Hasnony",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Faculty of Computers and Information Sciences, Mansoura University, Mansoura 35516, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5409-1305",
+    "authenticated-orcid": false,
+    "given": "Omar M.",
+    "family": "Elzeki",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Faculty of Computers and Information Sciences, Mansoura University, Mansoura 35516, Egypt"
+     },
+     {
+      "name": "Faculty of Computer Science, New Mansoura University, Gamasa 35712, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Ali",
+    "family": "Alshehri",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Department of Computer Science, University of Tabuk, Tabuk 71491, Saudi Arabia"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-8714-567X",
+    "authenticated-orcid": false,
+    "given": "Hanaa",
+    "family": "Salem",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Faculty of Engineering, Delta University for Science and Technology, Gamasa 35712, Egypt"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "1968",
+  "published-online": {
+   "date-parts": [
+    [
+     2022,
+     2,
+     4
+    ]
+   ]
+  },
+  "reference": [
+   {
+    "key": "ref_1",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Becker, D.K. (2017, January 11–14). Predicting outcomes for big data projects: Big Data Project Dynamics (BDPD): Research in progress. Proceedings of the 2017 IEEE International Conference on Big Data (Big Data), Boston, MA, USA.",
+    "DOI": "10.1109/BigData.2017.8258186"
+   },
+   {
+    "key": "ref_2",
+    "doi-asserted-by": "crossref",
+    "first-page": "103627",
+    "DOI": "10.1016/j.jbi.2020.103627",
+    "article-title": "A review on deep learning approaches in healthcare systems: Taxonomies, challenges, and open issues",
+    "volume": "113",
+    "author": "Shamshirband",
+    "year": "2021",
+    "journal-title": "J. Biomed. Inform."
+   },
+   {
+    "key": "ref_3",
+    "doi-asserted-by": "crossref",
+    "first-page": "102078",
+    "DOI": "10.1016/j.ijinfomgt.2020.102078",
+    "article-title": "Big data management in healthcare: Adoption challenges and implications",
+    "volume": "53",
+    "author": "Chen",
+    "year": "2020",
+    "journal-title": "Int. J. Inf. Manag."
+   },
+   {
+    "key": "ref_4",
+    "unstructured": "Tang, Y.-P., Li, G.-X., and Huang, S.-J. (2019). ALiPy: Active learning in python. arXiv."
+   },
+   {
+    "key": "ref_5",
+    "unstructured": "Settles, B. (2021, December 10). Active Learning Literature Survey. Available online: https://minds.wisconsin.edu/handle/1793/60660."
+   },
+   {
+    "key": "ref_6",
+    "doi-asserted-by": "crossref",
+    "first-page": "714",
+    "DOI": "10.1016/j.future.2019.09.056",
+    "article-title": "Heart disease identification from patients’ social posts, machine learning solution on Spark",
+    "volume": "111",
+    "author": "Ahmed",
+    "year": "2020",
+    "journal-title": "Future Gener. Comput. Syst."
+   },
+   {
+    "key": "ref_7",
+    "doi-asserted-by": "crossref",
+    "first-page": "76",
+    "DOI": "10.1016/j.future.2018.09.031",
+    "article-title": "Recurrent convolutional neural network based multimodal disease risk prediction",
+    "volume": "92",
+    "author": "Hao",
+    "year": "2018",
+    "journal-title": "Futur. Gener. Comput. Syst."
+   },
+   {
+    "key": "ref_8",
+    "doi-asserted-by": "crossref",
+    "first-page": "208",
+    "DOI": "10.1016/j.inffus.2020.06.008",
+    "article-title": "A smart healthcare monitoring system for heart disease prediction based on ensemble deep learning and feature fusion",
+    "volume": "63",
+    "author": "Ali",
+    "year": "2020",
+    "journal-title": "Inf. Fusion"
+   },
+   {
+    "key": "ref_9",
+    "doi-asserted-by": "crossref",
+    "first-page": "146",
+    "DOI": "10.1016/j.eswa.2018.04.023",
+    "article-title": "A hybrid model based on modular neural networks and fuzzy systems for classification of blood pressure and hypertension risk diagnosis",
+    "volume": "107",
+    "author": "Melin",
+    "year": "2018",
+    "journal-title": "Expert Syst. Appl."
+   },
+   {
+    "key": "ref_10",
+    "doi-asserted-by": "crossref",
+    "first-page": "S203",
+    "DOI": "10.1016/j.jbi.2015.08.003",
+    "article-title": "Coronary artery disease risk assessment from unstructured electronic health records using text mining",
+    "volume": "58",
+    "author": "Jonnagaddala",
+    "year": "2015",
+    "journal-title": "J. Biomed. Inform."
+   },
+   {
+    "key": "ref_11",
+    "doi-asserted-by": "crossref",
+    "first-page": "222",
+    "DOI": "10.1016/j.compeleceng.2017.09.001",
+    "article-title": "A novel three-tier Internet of Things architecture with machine learning algorithm for early detection of heart diseases",
+    "volume": "65",
+    "author": "Kumar",
+    "year": "2018",
+    "journal-title": "Comput. Electr. Eng."
+   },
+   {
+    "key": "ref_12",
+    "doi-asserted-by": "crossref",
+    "first-page": "4",
+    "DOI": "10.1109/JBHI.2016.2636665",
+    "article-title": "Deep Learning for Health Informatics",
+    "volume": "21",
+    "author": "Ravi",
+    "year": "2016",
+    "journal-title": "IEEE J. Biomed. Health Inform."
+   },
+   {
+    "key": "ref_13",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Salem, H., Attiya, G., and El-Fishawy, N. (2016, January 23–25). Intelligent decision support system for breast cancer diagnosis by gene expression profiles. Proceedings of the 2016 33rd National Radio Science Conference (NRSC), Alexandria, Egypt.",
+    "DOI": "10.1109/NRSC.2016.7450870"
+   },
+   {
+    "key": "ref_14",
+    "doi-asserted-by": "crossref",
+    "first-page": "993",
+    "DOI": "10.1007/s10044-021-00958-0",
+    "article-title": "Coronavirus disease 2019 (COVID-19): Survival analysis using deep learning and Cox regression model",
+    "volume": "24",
+    "author": "Atlam",
+    "year": "2021",
+    "journal-title": "Pattern Anal. Appl."
+   },
+   {
+    "key": "ref_15",
+    "doi-asserted-by": "crossref",
+    "first-page": "e364",
+    "DOI": "10.7717/peerj-cs.364",
+    "article-title": "A novel perceptual two layer image fusion using deep learning for imbalanced COVID-19 dataset",
+    "volume": "7",
+    "author": "Elzeki",
+    "year": "2021",
+    "journal-title": "PeerJ Comput. Sci."
+   },
+   {
+    "key": "ref_16",
+    "first-page": "1638",
+    "article-title": "Predicting the Risk of Heart Disease Using Advanced Machine Learning Approach",
+    "volume": "7",
+    "author": "Waigi",
+    "year": "2020",
+    "journal-title": "Eur. J. Mol. Clin. Med."
+   },
+   {
+    "key": "ref_17",
+    "doi-asserted-by": "crossref",
+    "first-page": "e8",
+    "DOI": "10.1016/j.pedn.2019.09.021",
+    "article-title": "Empowering Young Persons with Congenital Heart Disease: Using Intervention Mapping to Develop a Transition Program—The STEPSTONES Project",
+    "volume": "50",
+    "author": "Mora",
+    "year": "2020",
+    "journal-title": "J. Pediatr. Nurs."
+   },
+   {
+    "key": "ref_18",
+    "doi-asserted-by": "crossref",
+    "first-page": "187",
+    "DOI": "10.1016/j.neucom.2020.07.056",
+    "article-title": "An end-to-end multi-level wavelet convolutional neural networks for heart diseases diagnosis",
+    "volume": "417",
+    "author": "Khalil",
+    "year": "2020",
+    "journal-title": "Neurocomputing"
+   },
+   {
+    "key": "ref_19",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Chowdhury, M.E., Khandakar, A., Alzoubi, K., Mansoor, S., Tahir, A.M., Reaz, M.B.I., and Al-Emadi, N. (2019). Real-Time Smart-Digital Stethoscope System for Heart Diseases Monitoring. Sensors, 19.",
+    "DOI": "10.3390/s19122781"
+   },
+   {
+    "key": "ref_20",
+    "first-page": "242",
+    "article-title": "Heart disease prediction and classification using machine learning algorithms optimized by particle swarm optimization and ant colony optimization",
+    "volume": "12",
+    "author": "Khourdifi",
+    "year": "2019",
+    "journal-title": "Int. J. Intell. Eng. Syst."
+   },
+   {
+    "key": "ref_21",
+    "doi-asserted-by": "crossref",
+    "first-page": "100203",
+    "DOI": "10.1016/j.imu.2019.100203",
+    "article-title": "Improving the accuracy of prediction of heart disease risk based on ensemble classification techniques",
+    "volume": "16",
+    "author": "Latha",
+    "year": "2019",
+    "journal-title": "Inform. Med. Unlocked"
+   },
+   {
+    "key": "ref_22",
+    "doi-asserted-by": "crossref",
+    "first-page": "107562",
+    "DOI": "10.1109/ACCESS.2020.3001149",
+    "article-title": "Heart Disease Identification Method Using Machine Learning Classification in E-Healthcare",
+    "volume": "8",
+    "author": "Li",
+    "year": "2020",
+    "journal-title": "IEEE Access"
+   },
+   {
+    "key": "ref_23",
+    "unstructured": "Dheeru, D., and Taniskidou, E.K. (2021, December 01). {UCI} Machine Learning Repository.2017. Available online: https://archive.ics.uci.edu/ml/datasets/Heart+Disease."
+   },
+   {
+    "key": "ref_24",
+    "doi-asserted-by": "crossref",
+    "first-page": "414",
+    "DOI": "10.7763/IJMLC.2015.V5.544",
+    "article-title": "Comparative Study of Classification Techniques (SVM, Logistic Regression and Neural Networks) to Predict the Prevalence of Heart Disease",
+    "volume": "5",
+    "author": "Khanna",
+    "year": "2015",
+    "journal-title": "Int. J. Mach. Learn. Comput."
+   },
+   {
+    "key": "ref_25",
+    "first-page": "103",
+    "article-title": "Prediction of angiographic disease status using rule based data mining techniques",
+    "volume": "8",
+    "author": "Khan",
+    "year": "2016",
+    "journal-title": "Biol. Forum Int. J."
+   },
+   {
+    "key": "ref_26",
+    "unstructured": "Acharya, A. (2021, December 05). Comparative study of machine learning algorithms for heart disease prediction. Available online: https://www.theseus.fi/handle/10024/124622."
+   },
+   {
+    "key": "ref_27",
+    "unstructured": "Sarangam Kodati, D.R.V. Analysis of heart disease using in data mining tools Orange and Weka. Glob. J. Comput. Sci. Technol., Available online: https://computerresearch.org/index.php/computer/article/view/1663."
+   },
+   {
+    "key": "ref_28",
+    "first-page": "887",
+    "article-title": "Prediction of heart diseases using data mining and machine learning algorithms and tools",
+    "volume": "3",
+    "author": "Kumar",
+    "year": "2018",
+    "journal-title": "Int. J. Sci. Res. Comput. Sci. Eng. Inf. Technol."
+   },
+   {
+    "key": "ref_29",
+    "doi-asserted-by": "crossref",
+    "first-page": "1137",
+    "DOI": "10.1007/s12553-020-00438-1",
+    "article-title": "Heart disease classification using data mining tools and machine learning techniques",
+    "volume": "10",
+    "author": "Tougui",
+    "year": "2020",
+    "journal-title": "Health Technol."
+   },
+   {
+    "key": "ref_30",
+    "doi-asserted-by": "crossref",
+    "first-page": "1496",
+    "DOI": "10.1007/s10618-020-00704-w",
+    "article-title": "Active learning for hierarchical multi-label classification",
+    "volume": "34",
+    "author": "Nakano",
+    "year": "2020",
+    "journal-title": "Data Min. Knowl. Discov."
+   },
+   {
+    "key": "ref_31",
+    "doi-asserted-by": "crossref",
+    "first-page": "64114",
+    "DOI": "10.1103/PhysRevB.99.064114",
+    "article-title": "Accelerating crystal structure prediction by machine-learning interatomic potentials with active learning",
+    "volume": "99",
+    "author": "Podryabinkin",
+    "year": "2019",
+    "journal-title": "Phys. Rev. B"
+   },
+   {
+    "key": "ref_32",
+    "doi-asserted-by": "crossref",
+    "first-page": "025002",
+    "DOI": "10.1088/2632-2153/abc9fe",
+    "article-title": "The MLIP package: Moment tensor potentials with MPI and active learning",
+    "volume": "2",
+    "author": "Novikov",
+    "year": "2020",
+    "journal-title": "Mach. Learn. Sci. Technol."
+   },
+   {
+    "key": "ref_33",
+    "doi-asserted-by": "crossref",
+    "first-page": "82305",
+    "DOI": "10.1115/1.4050489",
+    "article-title": "An Automated Machine Learning-Genetic Algorithm Framework With Active Learning for Design Optimization",
+    "volume": "143",
+    "author": "Owoyele",
+    "year": "2021",
+    "journal-title": "J. Energy Resour. Technol."
+   },
+   {
+    "key": "ref_34",
+    "doi-asserted-by": "crossref",
+    "first-page": "241733",
+    "DOI": "10.1063/1.5023802",
+    "article-title": "Less is more: Sampling chemical space with active learning",
+    "volume": "148",
+    "author": "Smith",
+    "year": "2018",
+    "journal-title": "J. Chem. Phys."
+   },
+   {
+    "key": "ref_35",
+    "unstructured": "Konyushkova, K., Sznitman, R., and Fua, P. (2017). Learning active learning from data. arXiv."
+   },
+   {
+    "key": "ref_36",
+    "unstructured": "Gal, Y., Islam, R., and Ghahramani, Z. (2017, January 6–11). Deep bayesian active learning with image data. Proceedings of the 34th International Conference on Machine Learning, PMLR, Sydney, NSW, Australia."
+   },
+   {
+    "key": "ref_37",
+    "doi-asserted-by": "crossref",
+    "first-page": "93",
+    "DOI": "10.1007/s10916-020-01562-1",
+    "article-title": "AI-Driven Tools for Coronavirus Outbreak: Need of Active Learning and Cross-Population Train/Test Models on Multitudinal/Multimodal Data",
+    "volume": "44",
+    "author": "Santosh",
+    "year": "2020",
+    "journal-title": "J. Med Syst."
+   },
+   {
+    "key": "ref_38",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Pace, D.F., Dalca, A.V., Geva, T., Powell, A.J., Moghari, M.H., and Golland, P. (2015, January 5–9). Interactive whole-heart segmentation in congenital heart disease. Proceedings of the International Conference on Medical Image Computing and Computer-Assisted Intervention, Munich, Germany.",
+    "DOI": "10.1007/978-3-319-24574-4_10"
+   },
+   {
+    "key": "ref_39",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Ghosh, P., Azam, S., Karim, A., Jonkman, M., and Hasan, M.D.Z. (2021, January 27–29). Use of Efficient Machine Learning Techniques in the Identification of Patients with Heart Diseases. Proceedings of the 2021 the 5th International Conference on Information System and Data Mining, Silicon Valley, CA, USA.",
+    "DOI": "10.1145/3471287.3471297"
+   },
+   {
+    "key": "ref_40",
+    "doi-asserted-by": "crossref",
+    "first-page": "149",
+    "DOI": "10.1093/cid/cix731",
+    "article-title": "Machine Learning for Healthcare: On the Verge of a Major Shift in Healthcare Epidemiology",
+    "volume": "66",
+    "author": "Wiens",
+    "year": "2018",
+    "journal-title": "Clin. Infect. Dis."
+   },
+   {
+    "key": "ref_41",
+    "doi-asserted-by": "crossref",
+    "first-page": "3073",
+    "DOI": "10.1039/C8CS00921J",
+    "article-title": "X-ray-activated nanosystems for theranostic applications",
+    "volume": "48",
+    "author": "Chen",
+    "year": "2019",
+    "journal-title": "Chem. Soc. Rev."
+   },
+   {
+    "key": "ref_42",
+    "doi-asserted-by": "crossref",
+    "first-page": "494",
+    "DOI": "10.1016/j.neucom.2017.08.001",
+    "article-title": "Effective active learning strategy for multi-label learning",
+    "volume": "273",
+    "author": "Reyes",
+    "year": "2018",
+    "journal-title": "Neurocomputing"
+   },
+   {
+    "key": "ref_43",
+    "unstructured": "Yan, Y., Rosales, R., Fung, G., and Dy, J.G. (2011–2, January 28). Active learning from crowds. Proceedings of the ICML’11: Proceedings of the 28th International Conference on International Conference on Machine Learning, Bellevue, WA, USA."
+   },
+   {
+    "key": "ref_44",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Huang, S.-J., and Zhou, Z.-H. (2013, January 7–10). Active query driven by uncertainty and diversity for incremental multi-label learning. Proceedings of the 2013 IEEE 13th International Conference on Data Mining, Dallas, TX, USA.",
+    "DOI": "10.1109/ICDM.2013.74"
+   },
+   {
+    "key": "ref_45",
+    "first-page": "20",
+    "article-title": "A New Hybrid Genetic and Information Gain Algorithm for Imputing Missing Values in Cancer Genes Datasets",
+    "volume": "11",
+    "author": "Elzeki",
+    "year": "2019",
+    "journal-title": "Int. J. Intell. Syst. Appl."
+   }
+  ],
+  "container-title": "Sensors",
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://www.mdpi.com/1424-8220/22/3/1184/pdf",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2025,
+     10,
+     10
+    ]
+   ],
+   "date-time": "2025-10-10T22:13:59Z",
+   "timestamp": 1760134439000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://www.mdpi.com/1424-8220/22/3/1184"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     2,
+     4
+    ]
+   ]
+  },
+  "references-count": 45,
+  "journal-issue": {
+   "issue": "3",
+   "published-online": {
+    "date-parts": [
+     [
+      2022,
+      2
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "s22031184"
+  ],
+  "URL": "http://dx.doi.org/10.3390/s22031184",
+  "relation": {},
+  "ISSN": [
+   "1424-8220"
+  ],
+  "subject": [],
+  "container-title-short": "Sensors",
+  "published": {
+   "date-parts": [
+    [
+     2022,
+     2,
+     4
+    ]
+   ]
+  }
+ },
+ "10.1016/j.compbiomed.2021.104606": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     10,
+     30
+    ]
+   ],
+   "date-time": "2026-10-30T18:47:34Z",
+   "timestamp": 1793386054883,
+   "version": "4.5.0"
+  },
+  "reference-count": 68,
+  "publisher": "Elsevier BV",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       8,
+       1
+      ]
+     ],
+     "date-time": "2021-08-01T00:00:00Z",
+     "timestamp": 1627776000000
+    },
+    "content-version": "tdm",
+    "delay-in-days": 0,
+    "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+   },
+   {
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       8,
+       1
+      ]
+     ],
+     "date-time": "2021-08-01T00:00:00Z",
+     "timestamp": 1627776000000
+    },
+    "content-version": "tdm",
+    "delay-in-days": 0,
+    "URL": "https://www.elsevier.com/legal/tdmrep-license"
+   },
+   {
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       8,
+       1
+      ]
+     ],
+     "date-time": "2021-08-01T00:00:00Z",
+     "timestamp": 1627776000000
+    },
+    "content-version": "stm-asf",
+    "delay-in-days": 0,
+    "URL": "https://doi.org/10.15223/policy-017"
+   },
+   {
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       8,
+       1
+      ]
+     ],
+     "date-time": "2021-08-01T00:00:00Z",
+     "timestamp": 1627776000000
+    },
+    "content-version": "stm-asf",
+    "delay-in-days": 0,
+    "URL": "https://doi.org/10.15223/policy-037"
+   },
+   {
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       8,
+       1
+      ]
+     ],
+     "date-time": "2021-08-01T00:00:00Z",
+     "timestamp": 1627776000000
+    },
+    "content-version": "stm-asf",
+    "delay-in-days": 0,
+    "URL": "https://doi.org/10.15223/policy-012"
+   },
+   {
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       8,
+       1
+      ]
+     ],
+     "date-time": "2021-08-01T00:00:00Z",
+     "timestamp": 1627776000000
+    },
+    "content-version": "stm-asf",
+    "delay-in-days": 0,
+    "URL": "https://doi.org/10.15223/policy-029"
+   },
+   {
+    "start": {
+     "date-parts": [
+      [
+       2021,
+       8,
+       1
+      ]
+     ],
+     "date-time": "2021-08-01T00:00:00Z",
+     "timestamp": 1627776000000
+    },
+    "content-version": "stm-asf",
+    "delay-in-days": 0,
+    "URL": "https://doi.org/10.15223/policy-004"
+   }
+  ],
+  "content-domain": {
+   "domain": [
+    "clinicalkey.com",
+    "clinicalkey.com.au",
+    "clinicalkey.es",
+    "clinicalkey.fr",
+    "clinicalkey.jp",
+    "elsevier.com",
+    "sciencedirect.com"
+   ],
+   "crossmark-restriction": true
+  },
+  "published-print": {
+   "date-parts": [
+    [
+     2021,
+     8
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.compbiomed.2021.104606",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2021,
+     6,
+     30
+    ]
+   ],
+   "date-time": "2021-06-30T01:36:00Z",
+   "timestamp": 1625016960000
+  },
+  "page": "104606",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 38,
+  "special_numbering": "C",
+  "title": "HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic",
+  "prefix": "10.1016",
+  "volume": "135",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0003-3021-5902",
+    "authenticated-orcid": false,
+    "given": "Mahmoud Y.",
+    "family": "Shams",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5409-1305",
+    "authenticated-orcid": false,
+    "given": "Omar M.",
+    "family": "Elzeki",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Lobna M.",
+    "family": "Abouelmagd",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Aboul Ella",
+    "family": "Hassanien",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-2390-5665",
+    "authenticated-orcid": false,
+    "given": "Mohamed Abd",
+    "family": "Elfattah",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Hanaa",
+    "family": "Salem",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "78",
+  "reference": [
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib1",
+    "doi-asserted-by": "crossref",
+    "first-page": "104145",
+    "DOI": "10.1016/j.foodqual.2020.104145",
+    "article-title": "Food & meal decision making in lockdown: how and who has Covid-19 affected?",
+    "volume": "89",
+    "author": "Snuggs",
+    "year": "2021",
+    "journal-title": "Food Qual. Prefer."
+   },
+   {
+    "issue": "4",
+    "key": "10.1016/j.compbiomed.2021.104606_bib2",
+    "doi-asserted-by": "crossref",
+    "first-page": "523",
+    "DOI": "10.3390/foods9040523",
+    "article-title": "The food systems in the era of the coronavirus (COVID-19) pandemic crisis",
+    "volume": "9",
+    "author": "Galanakis",
+    "year": "2020",
+    "journal-title": "Foods"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib3",
+    "doi-asserted-by": "crossref",
+    "first-page": "293",
+    "DOI": "10.1016/j.tifs.2020.06.008",
+    "article-title": "Safety of foods, food supply chain and environment within the COVID-19 pandemic",
+    "volume": "102",
+    "author": "Rizou",
+    "year": "2020",
+    "journal-title": "Trends Food Sci. Technol."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib4",
+    "first-page": "105068",
+    "volume": "vol. 135",
+    "author": "Mishra",
+    "year": "2020"
+   },
+   {
+    "issue": "6503",
+    "key": "10.1016/j.compbiomed.2021.104606_bib5",
+    "doi-asserted-by": "crossref",
+    "DOI": "10.1126/science.abc4765",
+    "article-title": "COVID-19 risks to global food security",
+    "volume": "369",
+    "author": "Laborde",
+    "year": "2020",
+    "journal-title": "Science"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib6",
+    "doi-asserted-by": "crossref",
+    "first-page": "104007",
+    "DOI": "10.1016/j.micpro.2021.104007",
+    "article-title": "“Intelligent diagnosis of Alzheimer's disease based on internet of things monitoring system and deep learning classification method",
+    "volume": "83",
+    "author": "Zhou",
+    "year": "2021",
+    "journal-title": "Microprocess. Microsyst."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib7",
+    "series-title": "“",
+    "first-page": "1",
+    "article-title": "An automatic detection system of diabetic retinopathy using a hybrid inductive machine learning algorithm",
+    "author": "Mahmoud",
+    "year": "2021"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib8",
+    "doi-asserted-by": "crossref",
+    "unstructured": "O. M. Elzeki, M. Abd Elfattah, H. Salem, A. E. Hassanien, and M. Shams, “A novel perceptual two layer image fusion using deep learning for imbalanced COVID-19 dataset,” PeerJ Computer Science, vol. 7, 2021.",
+    "DOI": "10.7717/peerj-cs.364"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib9",
+    "doi-asserted-by": "crossref",
+    "first-page": "e358",
+    "DOI": "10.7717/peerj-cs.358",
+    "article-title": "COVID-19: a new deep learning computer-aided model for classification",
+    "volume": "7",
+    "author": "Elzeki",
+    "year": "2021",
+    "journal-title": "PeerJ Computer Science"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib10",
+    "article-title": "Building resilience against COVID-19 pandemic using artificial intelligence",
+    "volume": "1",
+    "author": "Abir",
+    "year": "2020",
+    "journal-title": "Machine Learn. IoT: A Survey of Recent Progress,” IoT"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib11",
+    "doi-asserted-by": "crossref",
+    "first-page": "102589",
+    "DOI": "10.1016/j.scs.2020.102589",
+    "article-title": "Deep learning and medical image processing for coronavirus (COVID-19) pandemic: a survey",
+    "volume": "65",
+    "author": "Bhattacharya",
+    "year": "2021",
+    "journal-title": "Sustain. Cities Soc."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib12",
+    "series-title": "In Big Data Analytics and Artificial Intelligence against COVID-19: Innovation Vision and Approach",
+    "first-page": "147",
+    "article-title": "Why are generative adversarial networks vital for deep neural networks? A case study on COVID-19 chest X-ray images",
+    "author": "Shams",
+    "year": "2020"
+   },
+   {
+    "issue": "3",
+    "key": "10.1016/j.compbiomed.2021.104606_bib13",
+    "doi-asserted-by": "crossref",
+    "DOI": "10.3390/ijerph18031117",
+    "article-title": "Machine and deep learning towards COVID-19 diagnosis and treatment: survey, challenges, and future directions",
+    "volume": "18",
+    "author": "Alafif",
+    "year": "2021",
+    "journal-title": "Int. J. Environ. Res. Publ. Health"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib14",
+    "series-title": "“A Food Recommendation System Based on BMI, BMR, K-NN Algorithm, and a BPNN,” in Machine Learning for Predictive Analysis",
+    "first-page": "107",
+    "author": "Gopalakrishnan",
+    "year": "2021"
+   },
+   {
+    "issue": "5",
+    "key": "10.1016/j.compbiomed.2021.104606_bib15",
+    "doi-asserted-by": "crossref",
+    "first-page": "1466",
+    "DOI": "10.3390/nu12051466",
+    "article-title": "COVID-19: the inflammation link and the role of nutrition in potential mitigation",
+    "volume": "12",
+    "author": "Zabetakis",
+    "year": "2020",
+    "journal-title": "Nutrients"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib16",
+    "doi-asserted-by": "crossref",
+    "first-page": "105052",
+    "DOI": "10.1016/j.resconrec.2020.105052",
+    "article-title": "Challenges, opportunities, and innovations for effective solid waste management during and post COVID-19 pandemic",
+    "volume": "162",
+    "author": "Sharma",
+    "year": "2020",
+    "journal-title": "Resour. Conserv. Recycl."
+   },
+   {
+    "issue": "4",
+    "key": "10.1016/j.compbiomed.2021.104606_bib17",
+    "doi-asserted-by": "crossref",
+    "first-page": "495",
+    "DOI": "10.1007/s11154-020-09569-2",
+    "article-title": "Endocrine and metabolic aspects of the COVID-19 pandemic",
+    "volume": "21",
+    "author": "Marazuela",
+    "year": "2020",
+    "journal-title": "Rev. Endocr. Metab. Disord."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib18",
+    "first-page": "1",
+    "article-title": "Patients with severe obesity during the COVID-19 pandemic: how to maintain an adequate multidisciplinary nutritional rehabilitation program?",
+    "author": "De Amicis",
+    "year": "2021",
+    "journal-title": "Obes. Facts"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib19",
+    "doi-asserted-by": "crossref",
+    "first-page": "122574",
+    "DOI": "10.1016/j.jclepro.2020.122574",
+    "article-title": "Artificial intelligence in the design of transition to sustainable food systems",
+    "author": "Camaréna",
+    "year": "2020",
+    "journal-title": "J. Clean. Prod."
+   },
+   {
+    "issue": "2",
+    "key": "10.1016/j.compbiomed.2021.104606_bib20",
+    "doi-asserted-by": "crossref",
+    "DOI": "10.3390/nu13020300",
+    "article-title": "Patterns of Change in dietary habits and physical activity during lockdown in Spain due to the COVID-19 pandemic",
+    "volume": "13",
+    "author": "Pérez-Rodrigo",
+    "year": "2021",
+    "journal-title": "Nutrients"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib21",
+    "doi-asserted-by": "crossref",
+    "first-page": "105005",
+    "DOI": "10.1016/j.appet.2020.105005",
+    "article-title": "“Food choice motives and the nutritional quality of diet during the COVID-19 lockdown in France",
+    "volume": "vol. 157",
+    "author": "Marty",
+    "year": "2021",
+    "journal-title": "Appetite"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib22",
+    "doi-asserted-by": "crossref",
+    "first-page": "107920",
+    "DOI": "10.1016/j.foodcont.2021.107920",
+    "article-title": "Food safety and evaluation of intention to practice safe eating out measures during COVID-19: cross sectional study in Indonesia and Malaysia",
+    "volume": "125",
+    "author": "Soon",
+    "year": "2021",
+    "journal-title": "Food Contr."
+   },
+   {
+    "issue": "1",
+    "key": "10.1016/j.compbiomed.2021.104606_bib23",
+    "doi-asserted-by": "crossref",
+    "DOI": "10.3390/foods10010169",
+    "article-title": "Changes in the food-related behaviour of Italian consumers during the COVID-19 pandemic",
+    "volume": "10",
+    "author": "Fanelli",
+    "year": "2021",
+    "journal-title": "Foods"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib24",
+    "doi-asserted-by": "crossref",
+    "first-page": "448",
+    "DOI": "10.1016/j.procs.2020.06.113",
+    "article-title": "Machine learning based approach on food recognition and nutrition estimation",
+    "volume": "174",
+    "author": "Shen",
+    "year": "2020",
+    "journal-title": "Procedia Comput. Sci."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib25",
+    "first-page": "39",
+    "article-title": "Evaluation of optimization techniques in predicting optimum moisture content reduction in drying potato slices",
+    "volume": "4",
+    "author": "Onu",
+    "year": "2020",
+    "journal-title": "Artif. Intell. Agric."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib26",
+    "series-title": "“Interactive Machine Learning for Applications in Food Science,” in Human and Machine Learning",
+    "first-page": "459",
+    "author": "Tonda",
+    "year": "2018"
+   },
+   {
+    "issue": "6",
+    "key": "10.1016/j.compbiomed.2021.104606_bib27",
+    "article-title": "Automated sorting and grading of vegetables using image processing",
+    "volume": "5",
+    "author": "Usha",
+    "year": "2017",
+    "journal-title": "Int. J. Eng. Res. Gen. Sci."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib28",
+    "first-page": "3699",
+    "article-title": "“Development of classification system of rice disease using artificial intelligence,” in 2018",
+    "author": "Kodama",
+    "year": "2018",
+    "journal-title": "IEEE Int. Conf. Syst. Man Cybern."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib29",
+    "series-title": "“Artificial Intelligence in Potato Leaf Disease Classification: A Deep Learning Approach,” in Machine Learning and Big Data Analytics Paradigms: Analysis, Applications and Challenges",
+    "first-page": "63",
+    "author": "Khalifa",
+    "year": "2021"
+   },
+   {
+    "issue": "1",
+    "key": "10.1016/j.compbiomed.2021.104606_bib30",
+    "article-title": "Identification of apple leaf diseases based on deep convolutional neural networks",
+    "volume": "10",
+    "author": "Liu",
+    "year": "2018",
+    "journal-title": "Symmetry"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib31",
+    "doi-asserted-by": "crossref",
+    "first-page": "117115",
+    "DOI": "10.1109/ACCESS.2019.2936536",
+    "article-title": "Date fruit classification for robotic harvesting in a natural environment using deep learning",
+    "volume": "7",
+    "author": "Altaheri",
+    "year": "2019",
+    "journal-title": "IEEE Access"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib32",
+    "doi-asserted-by": "crossref",
+    "first-page": "133",
+    "DOI": "10.1016/j.postharvbio.2019.04.003",
+    "article-title": "Image-based deep learning automated sorting of date fruit",
+    "volume": "153",
+    "author": "Nasiri",
+    "year": "2019",
+    "journal-title": "Postharvest Biol. Technol."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib33",
+    "doi-asserted-by": "crossref",
+    "first-page": "106454",
+    "DOI": "10.1016/j.compeleceng.2019.106454",
+    "article-title": "Detection of apple defect using laser-induced light backscattering imaging and convolutional neural network",
+    "volume": "81",
+    "author": "Wu",
+    "year": "2020",
+    "journal-title": "Comput. Electr. Eng."
+   },
+   {
+    "issue": "6301",
+    "key": "10.1016/j.compbiomed.2021.104606_bib34",
+    "doi-asserted-by": "crossref",
+    "DOI": "10.1126/science.aaf7894",
+    "article-title": "Combining satellite imagery and machine learning to predict poverty",
+    "volume": "353",
+    "author": "Jean",
+    "year": "2016",
+    "journal-title": "Science"
+   },
+   {
+    "issue": "46",
+    "key": "10.1016/j.compbiomed.2021.104606_bib35",
+    "doi-asserted-by": "crossref",
+    "DOI": "10.1073/pnas.1700319114",
+    "article-title": "Combining disparate data sources for improved poverty prediction and mapping",
+    "volume": "114",
+    "author": "Pokhriyal",
+    "year": "2017",
+    "journal-title": "Proc. Natl. Acad. Sci. Unit. States Am."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib36",
+    "doi-asserted-by": "crossref",
+    "first-page": "106859",
+    "DOI": "10.1016/j.ecolecon.2020.106859",
+    "article-title": "Food access in crisis: food security and COVID-19",
+    "volume": "180",
+    "author": "O'Hara",
+    "year": "2021",
+    "journal-title": "Ecol. Econ."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib37",
+    "series-title": "Healthcare",
+    "first-page": "371",
+    "article-title": "Evaluation of country dietary habits using machine learning techniques in relation to deaths from COVID-19",
+    "volume": "8",
+    "author": "García-Ordás",
+    "year": "2020"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib38",
+    "doi-asserted-by": "crossref",
+    "first-page": "105951",
+    "DOI": "10.1016/j.cmpb.2021.105951",
+    "article-title": "Prediction of death status on the course of treatment in SARS-COV-2 patients with deep learning and machine learning methods",
+    "volume": "201",
+    "author": "Kivrak",
+    "year": "2021",
+    "journal-title": "Comput. Methods Progr. Biomed."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib39",
+    "first-page": "64",
+    "article-title": "“Impact of COVID-19 pandemic on diet prediction and patient health based on support vector machine,” in advanced machine learning Technologies and applications",
+    "volume": "2021",
+    "author": "Shams",
+    "year": "2021",
+    "journal-title": "Proceedings of AMLTA"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib40",
+    "doi-asserted-by": "crossref",
+    "first-page": "110613",
+    "DOI": "10.1016/j.nut.2019.110613",
+    "article-title": "Nutritional status change and activities of daily living in elderly pneumonia patients admitted to acute care hospital: a retrospective cohort study from the Japan Rehabilitation Nutrition Database",
+    "volume": "71",
+    "author": "Uno",
+    "year": "2020",
+    "journal-title": "Nutrition"
+   },
+   {
+    "issue": "1",
+    "key": "10.1016/j.compbiomed.2021.104606_bib41",
+    "doi-asserted-by": "crossref",
+    "first-page": "32",
+    "DOI": "10.1002/jpen.1953",
+    "article-title": "“Evaluation of nutrition risk and its association with mortality risk in severely and critically ill COVID‐19 patients",
+    "volume": "45",
+    "author": "Zhao",
+    "year": "2021",
+    "journal-title": "J. Parenter. Enteral Nutr."
+   },
+   {
+    "issue": "4",
+    "key": "10.1016/j.compbiomed.2021.104606_bib42",
+    "doi-asserted-by": "crossref",
+    "first-page": "2154",
+    "DOI": "10.1016/j.clnu.2020.09.040",
+    "article-title": "Nutritional risk and therapy for severe and critical COVID-19 patients: a multicenter retrospective observational study",
+    "volume": "40",
+    "author": "Li",
+    "year": "2021",
+    "journal-title": "Clin. Nutr."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib43",
+    "doi-asserted-by": "crossref",
+    "first-page": "105405",
+    "DOI": "10.1016/j.worlddev.2021.105405",
+    "article-title": "COVID-19 and small enterprises in the food supply chain: early impacts and implications for longer-term food system resilience in low-and middle-income countries",
+    "volume": "141",
+    "author": "Nordhagen",
+    "year": "2021",
+    "journal-title": "World Dev."
+   },
+   {
+    "issue": "1",
+    "key": "10.1016/j.compbiomed.2021.104606_bib44",
+    "doi-asserted-by": "crossref",
+    "first-page": "16",
+    "DOI": "10.1186/s13601-020-00323-0",
+    "article-title": "“Is diet partly responsible for differences in COVID‐19 death rates between and within countries?",
+    "volume": "10",
+    "author": "Bousquet",
+    "year": "2020",
+    "journal-title": "Clin. Transl. Allergy"
+   },
+   {
+    "issue": "3",
+    "key": "10.1016/j.compbiomed.2021.104606_bib45",
+    "doi-asserted-by": "crossref",
+    "first-page": "735",
+    "DOI": "10.1111/all.14549",
+    "article-title": "“Cabbage and fermented vegetables: from death rate heterogeneity in countries to candidates for mitigation strategies of severe COVID‐19",
+    "volume": "76",
+    "author": "Bousquet",
+    "year": "2021",
+    "journal-title": "Allergy"
+   },
+   {
+    "issue": "3",
+    "key": "10.1016/j.compbiomed.2021.104606_bib46",
+    "doi-asserted-by": "crossref",
+    "first-page": "197",
+    "DOI": "10.1504/IJAPR.2016.079733",
+    "article-title": "Principal component analysis-a tutorial",
+    "volume": "3",
+    "author": "Tharwat",
+    "year": "2016",
+    "journal-title": "Int. J. Appl. Pattern Recogn."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib47",
+    "series-title": "In International Conference on Computer Analysis of Images and Patterns",
+    "first-page": "410",
+    "article-title": "PCA enhanced training data for adaboost",
+    "author": "Ehlers",
+    "year": "2011"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib48",
+    "doi-asserted-by": "crossref",
+    "first-page": "189",
+    "DOI": "10.1016/j.jbi.2018.07.014",
+    "article-title": "Relief-based feature selection: introduction and review",
+    "volume": "85",
+    "author": "Urbanowicz",
+    "year": "2018",
+    "journal-title": "J. Biomed. Inf."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib49",
+    "series-title": "Aaai",
+    "first-page": "129",
+    "article-title": "The feature selection problem: traditional methods and a new algorithm",
+    "volume": "2",
+    "author": "Kira",
+    "year": "1992"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib50",
+    "series-title": "In Machine learning Proceedings",
+    "first-page": "249",
+    "article-title": "A practical approach to feature selection",
+    "author": "Kira",
+    "year": "1992"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib51",
+    "series-title": "“Estimating Attributes: Analysis and Extensions of RELIEF,” in European Conference on Machine Learning",
+    "first-page": "171",
+    "author": "Kononenko",
+    "year": "1994"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib52",
+    "series-title": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+    "first-page": "2367",
+    "article-title": "Deepview: view synthesis with learned gradient descent",
+    "author": "Flynn",
+    "year": "2019"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib53",
+    "series-title": "In Proceedings of the 17th ACM SIGKDD International Conference on Knowledge discovery and Data Mining",
+    "first-page": "69",
+    "article-title": "Large-scale matrix factorization with distributed stochastic gradient descent",
+    "author": "Gemulla",
+    "year": "2011"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib54",
+    "series-title": "Simple Linear Regression",
+    "author": "Altman",
+    "year": "2015"
+   },
+   {
+    "issue": "4",
+    "key": "10.1016/j.compbiomed.2021.104606_bib55",
+    "doi-asserted-by": "crossref",
+    "first-page": "737",
+    "DOI": "10.1007/s40745-019-00209-4",
+    "article-title": "On regularisation methods for analysis of high dimensional data",
+    "volume": "6",
+    "author": "Sirimongkolkasem",
+    "year": "2019",
+    "journal-title": "Ann. Data Sci."
+   },
+   {
+    "issue": "2",
+    "key": "10.1016/j.compbiomed.2021.104606_bib56",
+    "doi-asserted-by": "crossref",
+    "first-page": "301",
+    "DOI": "10.1111/j.1467-9868.2005.00503.x",
+    "article-title": "Regularization and variable selection via the elastic net",
+    "volume": "67",
+    "author": "Zou",
+    "year": "2005",
+    "journal-title": "J. Roy. Stat. Soc. B"
+   },
+   {
+    "issue": "1",
+    "key": "10.1016/j.compbiomed.2021.104606_bib57",
+    "doi-asserted-by": "crossref",
+    "first-page": "253",
+    "DOI": "10.1023/A:1013912006537",
+    "article-title": "“Logistic regression, AdaBoost and bregman distances",
+    "volume": "48",
+    "author": "Collins",
+    "year": "2002",
+    "journal-title": "Machine Learning"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib58",
+    "series-title": "Graphicon",
+    "first-page": "987",
+    "article-title": "Modest AdaBoost-teaching AdaBoost to generalize better",
+    "volume": "12",
+    "author": "Vezhnevets",
+    "year": "2005"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib59",
+    "series-title": "Noise reduction in Speech Processing",
+    "first-page": "1",
+    "article-title": "Pearson correlation coefficient",
+    "author": "Benesty",
+    "year": "2009"
+   },
+   {
+    "issue": "8",
+    "key": "10.1016/j.compbiomed.2021.104606_bib60",
+    "doi-asserted-by": "crossref",
+    "first-page": "733",
+    "DOI": "10.1002/cyto.a.20896",
+    "article-title": "“Quantifying colocalization by correlation: the Pearson correlation coefficient is superior to the Mander's overlap coefficient",
+    "volume": "77",
+    "author": "Adler",
+    "year": "2010",
+    "journal-title": "Cytometry"
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib61",
+    "doi-asserted-by": "crossref",
+    "first-page": "31",
+    "DOI": "10.17562/PB-53-3",
+    "article-title": "Data reduction and regression using principal component analysis in qualitative spatial reasoning and health informatics",
+    "volume": "53",
+    "author": "Sabharwal",
+    "year": "2016",
+    "journal-title": "Polibits"
+   },
+   {
+    "issue": "2065",
+    "key": "10.1016/j.compbiomed.2021.104606_bib62",
+    "first-page": "20150202",
+    "article-title": "Principal component analysis: a review and recent developments",
+    "volume": "374",
+    "author": "Jolliffe",
+    "year": "2016",
+    "journal-title": "Phil. Trans. Math. Phys. Eng. Sci."
+   },
+   {
+    "issue": "4",
+    "key": "10.1016/j.compbiomed.2021.104606_bib63",
+    "doi-asserted-by": "crossref",
+    "first-page": "433",
+    "DOI": "10.1002/wics.101",
+    "article-title": "Principal component analysis",
+    "volume": "2",
+    "author": "Abdi",
+    "year": "2010",
+    "journal-title": "Wiley interdisciplinary reviews: Comput. Stat."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib64",
+    "doi-asserted-by": "crossref",
+    "first-page": "295",
+    "DOI": "10.1016/j.neucom.2020.07.061",
+    "article-title": "On hyperparameter optimization of machine learning algorithms: theory and practice",
+    "volume": "415",
+    "author": "Yang",
+    "year": "2020",
+    "journal-title": "Neurocomputing"
+   },
+   {
+    "issue": "7",
+    "key": "10.1016/j.compbiomed.2021.104606_bib65",
+    "doi-asserted-by": "crossref",
+    "first-page": "427",
+    "DOI": "10.3390/brainsci10070427",
+    "article-title": "State-of-the-Art CNN optimizer for brain tumor segmentation in magnetic resonance images",
+    "volume": "10",
+    "author": "Yaqub",
+    "year": "2020",
+    "journal-title": "Brain Sci."
+   },
+   {
+    "issue": "1",
+    "key": "10.1016/j.compbiomed.2021.104606_bib66",
+    "doi-asserted-by": "crossref",
+    "first-page": "88",
+    "DOI": "10.46405/ejms.v2i1.49",
+    "article-title": "Choice of food: a preventive measure during Covid-19 outbreak",
+    "volume": "2",
+    "author": "Bhatta",
+    "year": "2020",
+    "journal-title": "Europasian J. Med. Sci."
+   },
+   {
+    "key": "10.1016/j.compbiomed.2021.104606_bib67",
+    "doi-asserted-by": "crossref",
+    "DOI": "10.1016/j.metabol.2020.154407",
+    "article-title": "Mediterranean diet as a nutritional approach for COVID-19",
+    "volume": "114",
+    "author": "Angelidi",
+    "year": "2021",
+    "journal-title": "Metab., Clin. Exp."
+   },
+   {
+    "issue": "1",
+    "key": "10.1016/j.compbiomed.2021.104606_bib68",
+    "doi-asserted-by": "crossref",
+    "first-page": "13",
+    "DOI": "10.1002/jpen.2036",
+    "article-title": "“Clinical nutrition research and the COVID‐19 pandemic: a scoping review of the ASPEN COVID‐19 task force on nutrition research",
+    "volume": "45",
+    "author": "Mechanick",
+    "year": "2021",
+    "journal-title": "J. Parenter. Enteral Nutr."
+   }
+  ],
+  "container-title": "Computers in Biology and Medicine",
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://api.elsevier.com/content/article/PII:S0010482521004005?httpAccept=text/xml",
+    "content-type": "text/xml",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   },
+   {
+    "URL": "https://api.elsevier.com/content/article/PII:S0010482521004005?httpAccept=text/plain",
+    "content-type": "text/plain",
+    "content-version": "vor",
+    "intended-application": "text-mining"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2026,
+     10,
+     6
+    ]
+   ],
+   "date-time": "2026-10-06T21:08:30Z",
+   "timestamp": 1791320910000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0010482521004005"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     8
+    ]
+   ]
+  },
+  "references-count": 68,
+  "alternative-id": [
+   "S0010482521004005"
+  ],
+  "URL": "http://dx.doi.org/10.1016/j.compbiomed.2021.104606",
+  "relation": {},
+  "ISSN": [
+   "0010-4825"
+  ],
+  "subject": [],
+  "container-title-short": "Computers in Biology and Medicine",
+  "published": {
+   "date-parts": [
+    [
+     2021,
+     8
+    ]
+   ]
+  },
+  "assertion": [
+   {
+    "value": "Elsevier",
+    "name": "publisher",
+    "label": "This article is maintained by"
+   },
+   {
+    "value": "HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic",
+    "name": "articletitle",
+    "label": "Article Title"
+   },
+   {
+    "value": "Computers in Biology and Medicine",
+    "name": "journaltitle",
+    "label": "Journal Title"
+   },
+   {
+    "value": "https://doi.org/10.1016/j.compbiomed.2021.104606",
+    "name": "articlelink",
+    "label": "CrossRef DOI link to publisher maintained version"
+   },
+   {
+    "value": "article",
+    "name": "content_type",
+    "label": "Content Type"
+   },
+   {
+    "value": "© 2021 Elsevier Ltd. All rights reserved.",
+    "name": "copyright",
+    "label": "Copyright"
+   }
+  ],
+  "article-number": "104606"
+ },
+ "10.3390/jimaging6060052": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     11
+    ]
+   ],
+   "date-time": "2026-12-11T03:04:46Z",
+   "timestamp": 1796958286699,
+   "version": "4.11.3"
+  },
+  "reference-count": 73,
+  "publisher": "MDPI AG",
+  "issue": "6",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2020,
+       6,
+       20
+      ]
+     ],
+     "date-time": "2020-06-20T00:00:00Z",
+     "timestamp": 1592611200000
+    },
+    "content-version": "vor",
+    "delay-in-days": 0,
+    "URL": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "content-domain": {
+   "domain": [],
+   "crossmark-restriction": false
+  },
+  "abstract": "<jats:p>Deep learning methods have been very effective for a variety of medical diagnostic tasks and have even outperformed human experts on some of those. However, the black-box nature of the algorithms has restricted their clinical use. Recent explainability studies aim to show the features that influence the decision of a model the most. The majority of literature reviews of this area have focused on taxonomy, ethics, and the need for explanations. A review of the current applications of explainable deep learning for different medical imaging tasks is presented here. The various approaches, challenges for clinical deployment, and the areas requiring further research are discussed here from a practical standpoint of a deep learning researcher designing a system for the clinical end-users.</jats:p>",
+  "DOI": "10.3390/jimaging6060052",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2020,
+     6,
+     22
+    ]
+   ],
+   "date-time": "2020-06-22T06:46:12Z",
+   "timestamp": 1592808372000
+  },
+  "page": "52",
+  "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 656,
+  "title": "Explainable Deep Learning Models in Medical Image Analysis",
+  "prefix": "10.3390",
+  "volume": "6",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0003-3874-9570",
+    "authenticated-orcid": false,
+    "given": "Amitojdeep",
+    "family": "Singh",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Theoretical and Experimental Epistemology Laboratory, School of Optometry and Vision Science, University of Waterloo, Waterloo, ON N2L 3G1, Canada"
+     },
+     {
+      "name": "Department of Systems Design Engineering, University of Waterloo, Waterloo, ON N2L 3G1, Canada"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Sourya",
+    "family": "Sengupta",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Theoretical and Experimental Epistemology Laboratory, School of Optometry and Vision Science, University of Waterloo, Waterloo, ON N2L 3G1, Canada"
+     },
+     {
+      "name": "Department of Systems Design Engineering, University of Waterloo, Waterloo, ON N2L 3G1, Canada"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3473-1245",
+    "authenticated-orcid": false,
+    "given": "Vasudevan",
+    "family": "Lakshminarayanan",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Theoretical and Experimental Epistemology Laboratory, School of Optometry and Vision Science, University of Waterloo, Waterloo, ON N2L 3G1, Canada"
+     },
+     {
+      "name": "Department of Systems Design Engineering, University of Waterloo, Waterloo, ON N2L 3G1, Canada"
+     }
+    ],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "1968",
+  "published-online": {
+   "date-parts": [
+    [
+     2020,
+     6,
+     20
+    ]
+   ]
+  },
+  "reference": [
+   {
+    "key": "ref_1",
+    "doi-asserted-by": "crossref",
+    "first-page": "220",
+    "DOI": "10.3389/fnagi.2019.00220",
+    "article-title": "Deep learning in Alzheimer’s disease: Diagnostic classification and prognostic prediction using neuroimaging data",
+    "volume": "11",
+    "author": "Jo",
+    "year": "2019",
+    "journal-title": "Front. Aging Neurosci."
+   },
+   {
+    "key": "ref_2",
+    "first-page": "2015",
+    "article-title": "Computer-aided classification of lung nodules on computed tomography images via deep learning technique",
+    "volume": "8",
+    "author": "Hua",
+    "year": "2015",
+    "journal-title": "OncoTargets Ther."
+   },
+   {
+    "key": "ref_3",
+    "doi-asserted-by": "crossref",
+    "first-page": "101758",
+    "DOI": "10.1016/j.artmed.2019.101758",
+    "article-title": "Ophthalmic diagnosis using deep learning with fundus images–A critical review",
+    "volume": "102",
+    "author": "Sengupta",
+    "year": "2020",
+    "journal-title": "Artif. Intell. Med."
+   },
+   {
+    "key": "ref_4",
+    "unstructured": "El-Baz, A.S. (2020). Recent Advances in Deep Learning Applications for Retinal Diagnosis using OCT. State of the Art in Neural Networks, Elsevier. in press."
+   },
+   {
+    "key": "ref_5",
+    "unstructured": "Holzinger, A., Biemann, C., Pattichis, C.S., and Kell, D.B. (2017). What do we need to build explainable AI systems for the medical domain?. arXiv."
+   },
+   {
+    "key": "ref_6",
+    "unstructured": "Stano, M., Benesova, W., and Martak, L.S. (2019, January 16–18). Explainable 3D Convolutional Neural Network Using GMM Encoding. Proceedings of the Twelfth International Conference on Machine Vision, Amsterdam, The Netherlands."
+   },
+   {
+    "key": "ref_7",
+    "doi-asserted-by": "crossref",
+    "first-page": "2649",
+    "DOI": "10.1109/TBME.2018.2813015",
+    "article-title": "Uncertainty-aware organ classification for surgical data science applications in laparoscopy",
+    "volume": "65",
+    "author": "Moccia",
+    "year": "2018",
+    "journal-title": "IEEE Trans. Biomed. Eng."
+   },
+   {
+    "key": "ref_8",
+    "doi-asserted-by": "crossref",
+    "first-page": "997",
+    "DOI": "10.1007/s11548-019-01939-9",
+    "article-title": "Uncertainty-aware performance assessment of optical imaging modalities with invertible neural networks",
+    "volume": "14",
+    "author": "Adler",
+    "year": "2019",
+    "journal-title": "Int. J. Comput. Assist. Radiol. Surg."
+   },
+   {
+    "key": "ref_9",
+    "unstructured": "Meyes, R., de Puiseau, C.W., Posada-Moreno, A., and Meisen, T. (2020). Under the Hood of Neural Networks: Characterizing Learned Representations by Functional Neuron Populations and Network Ablations. arXiv."
+   },
+   {
+    "key": "ref_10",
+    "doi-asserted-by": "crossref",
+    "first-page": "82",
+    "DOI": "10.1016/j.inffus.2019.12.012",
+    "article-title": "Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI",
+    "volume": "58",
+    "author": "Arrieta",
+    "year": "2020",
+    "journal-title": "Inf. Fusion"
+   },
+   {
+    "key": "ref_11",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Stiglic, G., Kocbek, P., Fijacko, N., Zitnik, M., Verbert, K., and Cilar, L. (2020). Interpretability of machine learning based prediction models in healthcare. arXiv.",
+    "DOI": "10.1002/widm.1379"
+   },
+   {
+    "key": "ref_12",
+    "unstructured": "Arya, V., Bellamy, R.K., Chen, P.Y., Dhurandhar, A., Hind, M., Hoffman, S.C., Houde, S., Liao, Q.V., Luss, R., and Mojsilović, A. (2019). One explanation does not fit all: A toolkit and taxonomy of ai explainability techniques. arXiv."
+   },
+   {
+    "key": "ref_13",
+    "unstructured": "Ying, Z., Bourgeois, D., You, J., Zitnik, M., and Leskovec, J. (2019, January 8–14). Gnnexplainer: Generating Explanations for Graph Neural Networks. Proceedings of the Advances in Neural Information Processing Systems 32, Vancouver, BC, Canada."
+   },
+   {
+    "key": "ref_14",
+    "doi-asserted-by": "crossref",
+    "first-page": "37",
+    "DOI": "10.1016/0169-7439(87)80084-9",
+    "article-title": "Principal component analysis",
+    "volume": "2",
+    "author": "Wold",
+    "year": "1987",
+    "journal-title": "Chemom. Intell. Lab. Syst."
+   },
+   {
+    "key": "ref_15",
+    "first-page": "2579",
+    "article-title": "Visualizing data using t-SNE",
+    "volume": "9",
+    "author": "Maaten",
+    "year": "2008",
+    "journal-title": "J. Mach. Learn. Res."
+   },
+   {
+    "key": "ref_16",
+    "doi-asserted-by": "crossref",
+    "first-page": "660",
+    "DOI": "10.1109/21.97458",
+    "article-title": "A survey of decision tree classifier methodology",
+    "volume": "21",
+    "author": "Safavian",
+    "year": "1991",
+    "journal-title": "IEEE Trans. Syst. Man Cybern."
+   },
+   {
+    "key": "ref_17",
+    "doi-asserted-by": "crossref",
+    "first-page": "211",
+    "DOI": "10.1016/j.patcog.2016.11.008",
+    "article-title": "Explaining nonlinear classification decisions with deep taylor decomposition",
+    "volume": "65",
+    "author": "Montavon",
+    "year": "2017",
+    "journal-title": "Pattern Recognit."
+   },
+   {
+    "key": "ref_18",
+    "unstructured": "Ancona, M., Ceolini, E., Öztireli, C., and Gross, M. (2017). Towards better understanding of gradient-based attribution methods for deep neural networks. arXiv."
+   },
+   {
+    "key": "ref_19",
+    "first-page": "1",
+    "article-title": "iNNvestigate neural networks",
+    "volume": "20",
+    "author": "Alber",
+    "year": "2019",
+    "journal-title": "J. Mach. Learn. Res."
+   },
+   {
+    "key": "ref_20",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Zeiler, M.D., and Fergus, R. (2014, January 6–12). Visualizing and Understanding Convolutional Networks. Proceedings of the European Conference on Computer Vision, Zurich, Switzerland.",
+    "DOI": "10.1007/978-3-319-10590-1_53"
+   },
+   {
+    "key": "ref_21",
+    "unstructured": "Goodfellow, I.J., Shlens, J., and Szegedy, C. (2014). Explaining and harnessing adversarial examples. arXiv."
+   },
+   {
+    "key": "ref_22",
+    "doi-asserted-by": "crossref",
+    "first-page": "319",
+    "DOI": "10.1002/asmb.446",
+    "article-title": "Analysis of regression in game theory approach",
+    "volume": "17",
+    "author": "Lipovetsky",
+    "year": "2001",
+    "journal-title": "Appl. Stoch. Model. Bus. Ind."
+   },
+   {
+    "key": "ref_23",
+    "unstructured": "Simonyan, K., Vedaldi, A., and Zisserman, A. (2013). Deep inside convolutional networks: Visualising image classification models and saliency maps. arXiv."
+   },
+   {
+    "key": "ref_24",
+    "unstructured": "Springenberg, J.T., Dosovitskiy, A., Brox, T., and Riedmiller, M. (2014). Striving for simplicity: The all convolutional net. arXiv."
+   },
+   {
+    "key": "ref_25",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Bach, S., Binder, A., Montavon, G., Klauschen, F., Müller, K.R., and Samek, W. (2015). On pixel-wise explanations for non-linear classifier decisions by layer-wise relevance propagation. PLoS ONE, 10.",
+    "DOI": "10.1371/journal.pone.0130140"
+   },
+   {
+    "key": "ref_26",
+    "unstructured": "Shrikumar, A., Greenside, P., Shcherbina, A., and Kundaje, A. (2016). Not just a black box: Learning important features through propagating activation differences. arXiv."
+   },
+   {
+    "key": "ref_27",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Selvaraju, R.R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., and Batra, D. (2017, January 22–29). Grad-Cam: Visual Explanations from Deep Networks via Gradient-Based Localization. Proceedings of the IEEE International Conference on Computer Vision, Venice, Italy.",
+    "DOI": "10.1109/ICCV.2017.74"
+   },
+   {
+    "key": "ref_28",
+    "unstructured": "Sundararajan, M., Taly, A., and Yan, Q. (2017, January 6–11). Axiomatic Attribution for Deep Networks. Proceedings of the 34th International Conference on Machine Learning, Sydney, Australia."
+   },
+   {
+    "key": "ref_29",
+    "unstructured": "Kindermans, P.J., Schütt, K.T., Alber, M., Müller, K.R., Erhan, D., Kim, B., and Dähne, S. (2017). Learning how to explain neural networks: Patternnet and patternattribution. arXiv."
+   },
+   {
+    "key": "ref_30",
+    "unstructured": "Shrikumar, A., Greenside, P., and Kundaje, A. (2017, January 6–11). Learning Important Features through Propagating Activation Differences. Proceedings of the 34th International Conference on Machine Learning, Sydney, Australia."
+   },
+   {
+    "key": "ref_31",
+    "unstructured": "Smilkov, D., Thorat, N., Kim, B., Viégas, F., and Wattenberg, M. (2017). Smoothgrad: Removing noise by adding noise. arXiv."
+   },
+   {
+    "key": "ref_32",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Chen, H., Lundberg, S., and Lee, S.I. (2019). Explaining Models by Propagating Shapley Values of Local Components. arXiv.",
+    "DOI": "10.1007/978-3-030-53352-6_24"
+   },
+   {
+    "key": "ref_33",
+    "unstructured": "Yosinski, J., Clune, J., Bengio, Y., and Lipson, H. (2014, January 8–13). How Transferable Are Features in Deep Neural Networks?. Proceedings of the Advances in Neural Information Processing Systems, Montreal, QC, USA."
+   },
+   {
+    "key": "ref_34",
+    "first-page": "111390U",
+    "article-title": "Glaucoma diagnosis using transfer learning methods",
+    "volume": "Volume 11139",
+    "author": "Singh",
+    "year": "2019",
+    "journal-title": "Proceedings of the Applications of Machine Learning"
+   },
+   {
+    "key": "ref_35",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Deng, J., Dong, W., Socher, R., Li, L.J., Li, K., and Fei-Fei, L. (2009, January 20–25). Imagenet: A Large-Scale Hierarchical Image Database. Proceedings of the 2009 IEEE Conference on Computer Vision and Pattern Recognition, Miami, FL, USA.",
+    "DOI": "10.1109/CVPR.2009.5206848"
+   },
+   {
+    "key": "ref_36",
+    "unstructured": "Suzuki, K. (2019). Testing the Robustness of Attribution Methods for Convolutional Neural Networks in MRI-Based Alzheimer’s Disease Classification. Interpretability of Machine Intelligence in Medical Image Computing and Multimodal Learning for Clinical Decision Support, ML-CDS 2019, IMIMIC 2019, Springer. Lecture Notes in Computer Science."
+   },
+   {
+    "key": "ref_37",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Pereira, S., Meier, R., Alves, V., Reyes, M., and Silva, C.A. (2018). Automatic brain tumor grading from MRI data using convolutional neural networks and quality assessment. Understanding and Interpreting Machine Learning in Medical Image Computing Applications, Springer.",
+    "DOI": "10.1007/978-3-030-02628-8_12"
+   },
+   {
+    "key": "ref_38",
+    "doi-asserted-by": "crossref",
+    "first-page": "552",
+    "DOI": "10.1016/j.ophtha.2018.11.016",
+    "article-title": "Using a deep learning algorithm and integrated gradients explanation to assist grading for diabetic retinopathy",
+    "volume": "126",
+    "author": "Sayres",
+    "year": "2019",
+    "journal-title": "Ophthalmology"
+   },
+   {
+    "key": "ref_39",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Yang, H.L., Kim, J.J., Kim, J.H., Kang, Y.K., Park, D.H., Park, H.S., Kim, H.K., and Kim, M.S. (2019). Weakly supervised lesion localization for age-related macular degeneration detection using optical coherence tomography images. PLoS ONE, 14.",
+    "DOI": "10.1371/journal.pone.0215076"
+   },
+   {
+    "key": "ref_40",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Singh, A., Sengupta, S., and Lakshminarayanan, V. (2020). Interpretation of deep learning using attributions: Application to ophthalmic diagnosis. Proceedings of the Applications of Machine Learning, International Society for Optics and Photonics (SPIE). in press.",
+    "DOI": "10.1117/12.2568631"
+   },
+   {
+    "key": "ref_41",
+    "first-page": "113140Z",
+    "article-title": "Explainable AI for medical imaging: Deep-learning CNN ensemble for classification of estrogen receptor status from breast MRI",
+    "volume": "Volume 11314",
+    "author": "Papanastasopoulos",
+    "year": "2020",
+    "journal-title": "Proceedings of the SPIE Medical Imaging 2020: Computer-Aided Diagnosis"
+   },
+   {
+    "key": "ref_42",
+    "unstructured": "Lévy, D., and Jain, A. (2016). Breast mass classification from mammograms using deep convolutional neural networks. arXiv."
+   },
+   {
+    "key": "ref_43",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Szegedy, C., Liu, W., Jia, Y., Sermanet, P., Reed, S., Anguelov, D., Erhan, D., Vanhoucke, V., and Rabinovich, A. (2015, January 7–12). Going Deeper with Convolutions. Proceedings of the 2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Boston, MA, USA.",
+    "DOI": "10.1109/CVPR.2015.7298594"
+   },
+   {
+    "key": "ref_44",
+    "unstructured": "Krizhevsky, A., Sutskever, I., and Hinton, G.E. (2012, January 3–6). Imagenet Classification with Deep Convolutional Neural Networks. Proceedings of the Advances in Neural Information Processing Systems, Lake Tahoe, NV, USA."
+   },
+   {
+    "key": "ref_45",
+    "unstructured": "Mordvintsev, A., Olah, C., and Tyka, M. (2020, May 23). Inceptionism: Going Deeper into Neural Networks. Google AI Blog. Available online: https://ai.googleblog.com/2015/06/inceptionism-going-deeper-into-neural.html."
+   },
+   {
+    "key": "ref_46",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Couteaux, V., Nempont, O., Pizaine, G., and Bloch, I. (2019). Towards Interpretability of Segmentation Networks by Analyzing DeepDreams. Interpretability of Machine Intelligence in Medical Image Computing and Multimodal Learning for Clinical Decision Support, Springer.",
+    "DOI": "10.1007/978-3-030-33850-3_7"
+   },
+   {
+    "key": "ref_47",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Wang, L., and Wong, A. (2020). COVID-Net: A tailored deep convolutional neural network design for detection of COVID-19 cases from chest radiography images. arXiv.",
+    "DOI": "10.1038/s41598-020-76550-z"
+   },
+   {
+    "key": "ref_48",
+    "unstructured": "Lin, Z.Q., Shafiee, M.J., Bochkarev, S., Jules, M.S., Wang, X.Y., and Wong, A. (2019). Explaining with Impact: A Machine-centric Strategy to Quantify the Performance of Explainability Algorithms. arXiv."
+   },
+   {
+    "key": "ref_49",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Young, K., Booth, G., Simpson, B., Dutton, R., and Shrapnel, S. (2019). Deep neural network or dermatologist?. Interpretability of Machine Intelligence in Medical Image Computing and Multimodal Learning for Clinical Decision Support, Springer.",
+    "DOI": "10.1007/978-3-030-33850-3_6"
+   },
+   {
+    "key": "ref_50",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Van Molle, P., De Strooper, M., Verbelen, T., Vankeirsbilck, B., Simoens, P., and Dhoedt, B. (2018). Visualizing convolutional neural networks to improve decision support for skin lesion classification. Understanding and Interpreting Machine Learning in Medical Image Computing Applications, Springer.",
+    "DOI": "10.1007/978-3-030-02628-8_13"
+   },
+   {
+    "key": "ref_51",
+    "doi-asserted-by": "crossref",
+    "first-page": "101619",
+    "DOI": "10.1016/j.media.2019.101619",
+    "article-title": "Uncertainty and interpretability in convolutional neural networks for semantic segmentation of colorectal polyps",
+    "volume": "60",
+    "author": "Kampffmeyer",
+    "year": "2020",
+    "journal-title": "Med. Image Anal."
+   },
+   {
+    "key": "ref_52",
+    "doi-asserted-by": "crossref",
+    "first-page": "034502",
+    "DOI": "10.1117/1.JMI.4.3.034502",
+    "article-title": "Confident texture-based laryngeal tissue classification for early stage diagnosis support",
+    "volume": "4",
+    "author": "Moccia",
+    "year": "2017",
+    "journal-title": "J. Med. Imaging"
+   },
+   {
+    "key": "ref_53",
+    "doi-asserted-by": "crossref",
+    "first-page": "749",
+    "DOI": "10.1038/s41551-018-0304-0",
+    "article-title": "Explainable machine-learning predictions for the prevention of hypoxaemia during surgery",
+    "volume": "2",
+    "author": "Lundberg",
+    "year": "2018",
+    "journal-title": "Nat. Biomed. Eng."
+   },
+   {
+    "key": "ref_54",
+    "unstructured": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.N., Kaiser, Ł., and Polosukhin, I. (2017, January 4–9). Attention Is All You Need. Proceedings of the Advances in Neural Information Processing Systems, Long Beach, CA, USA."
+   },
+   {
+    "key": "ref_55",
+    "first-page": "112320K",
+    "article-title": "Classification of brain lesions from MRI images using a novel neural network",
+    "volume": "Volume 11232",
+    "author": "Bamba",
+    "year": "2020",
+    "journal-title": "Multimodal Biomedical Imaging XV"
+   },
+   {
+    "key": "ref_56",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Zhang, Z., Xie, Y., Xing, F., McGough, M., and Yang, L. (2017, January 21–26). Mdnet: A Semantically and Visually Interpretable Medical Image Diagnosis Network. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, Honolulu, HI, USA.",
+    "DOI": "10.1109/CVPR.2017.378"
+   },
+   {
+    "key": "ref_57",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Sun, J., Darbeha, F., Zaidi, M., and Wang, B. (2020). SAUNet: Shape Attentive U-Net for Interpretable Medical Image Segmentation. arXiv.",
+    "DOI": "10.1007/978-3-030-59719-1_77"
+   },
+   {
+    "key": "ref_58",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Ronneberger, O., Fischer, P., and Brox, T. (2015, January 5–9). U-Net: Convolutional Networks for Biomedical Image Segmentation. Proceedings of the International Conference on Medical Image Computing and Computer-Assisted Intervention, Munich, Germany.",
+    "DOI": "10.1007/978-3-319-24574-4_28"
+   },
+   {
+    "key": "ref_59",
+    "unstructured": "Kim, B., Wattenberg, M., Gilmer, J., Cai, C., Wexler, J., Viegas, F., and Sayres, R. (2017). Interpretability beyond feature attribution: Quantitative testing with concept activation vectors (tcav). arXiv."
+   },
+   {
+    "key": "ref_60",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Graziani, M., Andrearczyk, V., and Müller, H. (2018). Regression concept vectors for bidirectional explanations in histopathology. Understanding and Interpreting Machine Learning in Medical Image Computing Applications, Springer.",
+    "DOI": "10.1007/978-3-030-02628-8_14"
+   },
+   {
+    "key": "ref_61",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Yeche, H., Harrison, J., and Berthier, T. (2019). UBS: A Dimension-Agnostic Metric for Concept Vector Interpretability Applied to Radiomics. Interpretability of Machine Intelligence in Medical Image Computing and Multimodal Learning for Clinical Decision Support, Springer.",
+    "DOI": "10.1007/978-3-030-33850-3_2"
+   },
+   {
+    "key": "ref_62",
+    "unstructured": "Iandola, F.N., Han, S., Moskewicz, M.W., Ashraf, K., Dally, W.J., and Keutzer, K. (2016). SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and <0.5 MB model size. arXiv."
+   },
+   {
+    "key": "ref_63",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Pisov, M., Goncharov, M., Kurochkina, N., Morozov, S., Gombolevsky, V., Chernina, V., Vladzymyrskyy, A., Zamyatina, K., Cheskova, A., and Pronin, I. (2019). Incorporating Task-Specific Structural Knowledge into CNNs for Brain Midline Shift Detection. Interpretability of Machine Intelligence in Medical Image Computing and Multimodal Learning for Clinical Decision Support, Springer.",
+    "DOI": "10.1007/978-3-030-33850-3_4"
+   },
+   {
+    "key": "ref_64",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Zhu, P., and Ogino, M. (2019). Guideline-Based Additive Explanation for Computer-Aided Diagnosis of Lung Nodules. Interpretability of Machine Intelligence in Medical Image Computing and Multimodal Learning for Clinical Decision Support, Springer.",
+    "DOI": "10.1007/978-3-030-33850-3_5"
+   },
+   {
+    "key": "ref_65",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Codella, N.C., Lin, C.C., Halpern, A., Hind, M., Feris, R., and Smith, J.R. (2018). Collaborative Human-AI (CHAI): Evidence-based interpretable melanoma classification in dermoscopic images. Understanding and Interpreting Machine Learning in Medical Image Computing Applications, Springer.",
+    "DOI": "10.1007/978-3-030-02628-8_11"
+   },
+   {
+    "key": "ref_66",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Silva, W., Fernandes, K., Cardoso, M.J., and Cardoso, J.S. (2018). Towards complementary explanations using deep neural networks. Understanding and Interpreting Machine Learning in Medical Image Computing Applications, Springer.",
+    "DOI": "10.1007/978-3-030-02628-8_15"
+   },
+   {
+    "key": "ref_67",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Lee, H., Kim, S.T., and Ro, Y.M. (2019). Generation of Multimodal Justification Using Visual Word Constraint Model for Explainable Computer-Aided Diagnosis. Interpretability of Machine Intelligence in Medical Image Computing and Multimodal Learning for Clinical Decision Support, Springer.",
+    "DOI": "10.1007/978-3-030-33850-3_3"
+   },
+   {
+    "key": "ref_68",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Biffi, C., Cerrolaza, J.J., Tarroni, G., Bai, W., De Marvao, A., Oktay, O., Ledig, C., Le Folgoc, L., Kamnitsas, K., and Doumou, G. (2020). Explainable Anatomical Shape Analysis through Deep Hierarchical Generative Models. IEEE Trans. Med. Imaging.",
+    "DOI": "10.1109/TMI.2020.2964499"
+   },
+   {
+    "key": "ref_69",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Eslami, T., Raiker, J.S., and Saeed, F. (2020). Explainable and Scalable Machine-Learning Algorithms for Detection of Autism Spectrum Disorder using fMRI Data. arXiv.",
+    "DOI": "10.1016/B978-0-12-822822-7.00004-1"
+   },
+   {
+    "key": "ref_70",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Sha, Y., and Wang, M.D. (2017, January 20–23). Interpretable Predictions of Clinical Outcomes with an Attention-Based Recurrent Neural Network. Proceedings of the 8th ACM International Conference on Bioinformatics, Computational Biology, and Health Informatics, Boston, MA, USA.",
+    "DOI": "10.1145/3107411.3107445"
+   },
+   {
+    "key": "ref_71",
+    "doi-asserted-by": "crossref",
+    "unstructured": "Kaur, H., Nori, H., Jenkins, S., Caruana, R., Wallach, H., and Wortman Vaughan, J. (2020, January 25–30). Interpreting Interpretability: Understanding Data Scientists’ Use of Interpretability Tools for Machine Learning. Proceedings of the CHI Conference on Human Factors in Computing Systems, Honolulu, HI, USA.",
+    "DOI": "10.1145/3313831.3376219"
+   },
+   {
+    "key": "ref_72",
+    "doi-asserted-by": "crossref",
+    "first-page": "1",
+    "DOI": "10.1038/s41746-017-0015-z",
+    "article-title": "Advanced machine learning in action: Identification of intracranial hemorrhage on computed tomography scans of the head with clinical workflow integration",
+    "volume": "1",
+    "author": "Arbabshirani",
+    "year": "2018",
+    "journal-title": "NPJ Digit. Med."
+   },
+   {
+    "key": "ref_73",
+    "doi-asserted-by": "crossref",
+    "first-page": "701",
+    "DOI": "10.1007/s10792-016-0329-x",
+    "article-title": "Agreement among ophthalmologists in marking the optic disc and optic cup in fundus images",
+    "volume": "37",
+    "author": "Almazroa",
+    "year": "2017",
+    "journal-title": "Int. Ophthalmol."
+   }
+  ],
+  "container-title": "Journal of Imaging",
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "https://www.mdpi.com/2313-433X/6/6/52/pdf",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2025,
+     10,
+     11
+    ]
+   ],
+   "date-time": "2025-10-11T09:41:15Z",
+   "timestamp": 1760175675000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://www.mdpi.com/2313-433X/6/6/52"
+   }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     6,
+     20
+    ]
+   ]
+  },
+  "references-count": 73,
+  "journal-issue": {
+   "issue": "6",
+   "published-online": {
+    "date-parts": [
+     [
+      2020,
+      6
+     ]
+    ]
+   }
+  },
+  "alternative-id": [
+   "jimaging6060052"
+  ],
+  "URL": "http://dx.doi.org/10.3390/jimaging6060052",
+  "relation": {},
+  "ISSN": [
+   "2313-433X"
+  ],
+  "subject": [],
+  "container-title-short": "J. Imaging",
+  "published": {
+   "date-parts": [
+    [
+     2020,
+     6,
+     20
+    ]
+   ]
+  }
  }
 }

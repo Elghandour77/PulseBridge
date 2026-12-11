@@ -1484,6 +1484,140 @@
  },
  {
   "type": "article-journal",
+  "title": "Fine-Tuning Fuzzy KNN Classifier Based on Uncertainty Membership for the Medical Diagnosis of Diabetes",
+  "author": [
+   {
+    "family": "Salem",
+    "given": "Hanaa"
+   },
+   {
+    "family": "Shams",
+    "given": "Mahmoud Y."
+   },
+   {
+    "family": "Elzeki",
+    "given": "Omar M."
+   },
+   {
+    "family": "Abd Elfattah",
+    "given": "Mohamed"
+   },
+   {
+    "family": "F. Al-Amri",
+    "given": "Jehad"
+   },
+   {
+    "family": "Elnazer",
+    "given": "Shaima"
+   }
+  ],
+  "container-title": "Applied Sciences",
+  "volume": "12",
+  "issue": "3",
+  "page": "950",
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     1,
+     18
+    ]
+   ]
+  },
+  "DOI": "10.3390/app12030950",
+  "URL": "http://dx.doi.org/10.3390/app12030950",
+  "publisher": "MDPI AG",
+  "id": "salem2022",
+  "citation-key": "salem2022"
+ },
+ {
+  "type": "article-journal",
+  "title": "Multi-Label Active Learning-Based Machine Learning Model for Heart Disease Prediction",
+  "author": [
+   {
+    "family": "El-Hasnony",
+    "given": "Ibrahim M."
+   },
+   {
+    "family": "Elzeki",
+    "given": "Omar M."
+   },
+   {
+    "family": "Alshehri",
+    "given": "Ali"
+   },
+   {
+    "family": "Salem",
+    "given": "Hanaa"
+   }
+  ],
+  "container-title": "Sensors",
+  "volume": "22",
+  "issue": "3",
+  "page": "1184",
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     2,
+     4
+    ]
+   ]
+  },
+  "DOI": "10.3390/s22031184",
+  "URL": "http://dx.doi.org/10.3390/s22031184",
+  "publisher": "MDPI AG",
+  "id": "elhasnony2022",
+  "citation-key": "elhasnony2022"
+ },
+ {
+  "type": "article-journal",
+  "title": "HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic",
+  "author": [
+   {
+    "family": "Shams",
+    "given": "Mahmoud Y."
+   },
+   {
+    "family": "Elzeki",
+    "given": "Omar M."
+   },
+   {
+    "family": "Abouelmagd",
+    "given": "Lobna M."
+   },
+   {
+    "family": "Hassanien",
+    "given": "Aboul Ella"
+   },
+   {
+    "family": "Elfattah",
+    "given": "Mohamed Abd"
+   },
+   {
+    "family": "Salem",
+    "given": "Hanaa"
+   }
+  ],
+  "container-title": "Computers in Biology and Medicine",
+  "volume": "135",
+  "page": "104606",
+  "article-number": "104606",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.compbiomed.2021.104606",
+  "URL": "http://dx.doi.org/10.1016/j.compbiomed.2021.104606",
+  "publisher": "Elsevier BV",
+  "id": "shams2021",
+  "citation-key": "shams2021"
+ },
+ {
+  "type": "article-journal",
   "title": "A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models",
   "author": [
    {
@@ -2777,6 +2911,42 @@
   "publisher": "Springer Science and Business Media LLC",
   "id": "rudin2019",
   "citation-key": "rudin2019"
+ },
+ {
+  "type": "article-journal",
+  "title": "Explainable Deep Learning Models in Medical Image Analysis",
+  "author": [
+   {
+    "family": "Singh",
+    "given": "Amitojdeep"
+   },
+   {
+    "family": "Sengupta",
+    "given": "Sourya"
+   },
+   {
+    "family": "Lakshminarayanan",
+    "given": "Vasudevan"
+   }
+  ],
+  "container-title": "Journal of Imaging",
+  "volume": "6",
+  "issue": "6",
+  "page": "52",
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     6,
+     20
+    ]
+   ]
+  },
+  "DOI": "10.3390/jimaging6060052",
+  "URL": "http://dx.doi.org/10.3390/jimaging6060052",
+  "publisher": "MDPI AG",
+  "id": "singh2020",
+  "citation-key": "singh2020"
  },
  {
   "type": "paper-conference",
@@ -4953,61 +5123,6 @@
  },
  {
   "type": "article-journal",
-  "title": "Random Forests",
-  "author": [
-   {
-    "family": "Breiman",
-    "given": "Leo"
-   }
-  ],
-  "container-title": "Machine Learning",
-  "volume": "45",
-  "issue": "1",
-  "page": "5-32",
-  "issued": {
-   "date-parts": [
-    [
-     2001
-    ]
-   ]
-  },
-  "DOI": "10.1023/a:1010933404324",
-  "URL": "http://dx.doi.org/10.1023/a:1010933404324",
-  "publisher": "Springer Science and Business Media LLC",
-  "id": "breiman2001",
-  "citation-key": "breiman2001"
- },
- {
-  "type": "paper-conference",
-  "title": "XGBoost: A Scalable Tree Boosting System",
-  "author": [
-   {
-    "family": "Chen",
-    "given": "Tianqi"
-   },
-   {
-    "family": "Guestrin",
-    "given": "Carlos"
-   }
-  ],
-  "container-title": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
-  "page": "785-794",
-  "issued": {
-   "date-parts": [
-    [
-     2016
-    ]
-   ]
-  },
-  "DOI": "10.1145/2939672.2939785",
-  "URL": "http://dx.doi.org/10.1145/2939672.2939785",
-  "publisher": "ACM",
-  "event": "KDD '16: The 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
-  "id": "chen2016",
-  "citation-key": "chen2016"
- },
- {
-  "type": "article-journal",
   "title": "Scikit-learn: Machine learning in Python",
   "author": [
    {
@@ -5089,6 +5204,61 @@
   "URL": "https://jmlr.org/papers/v12/pedregosa11a.html",
   "id": "pedregosa2011",
   "citation-key": "pedregosa2011"
+ },
+ {
+  "type": "article-journal",
+  "title": "Random Forests",
+  "author": [
+   {
+    "family": "Breiman",
+    "given": "Leo"
+   }
+  ],
+  "container-title": "Machine Learning",
+  "volume": "45",
+  "issue": "1",
+  "page": "5-32",
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "DOI": "10.1023/a:1010933404324",
+  "URL": "http://dx.doi.org/10.1023/a:1010933404324",
+  "publisher": "Springer Science and Business Media LLC",
+  "id": "breiman2001",
+  "citation-key": "breiman2001"
+ },
+ {
+  "type": "paper-conference",
+  "title": "XGBoost: A Scalable Tree Boosting System",
+  "author": [
+   {
+    "family": "Chen",
+    "given": "Tianqi"
+   },
+   {
+    "family": "Guestrin",
+    "given": "Carlos"
+   }
+  ],
+  "container-title": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+  "page": "785-794",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "DOI": "10.1145/2939672.2939785",
+  "URL": "http://dx.doi.org/10.1145/2939672.2939785",
+  "publisher": "ACM",
+  "event": "KDD '16: The 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+  "id": "chen2016",
+  "citation-key": "chen2016"
  },
  {
   "type": "book",

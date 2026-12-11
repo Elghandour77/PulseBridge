@@ -538,6 +538,60 @@ ID  - dinh2019
 ER  - 
 
 TY  - JOUR
+AU  - Salem, Hanaa
+AU  - Shams, Mahmoud Y.
+AU  - Elzeki, Omar M.
+AU  - Abd Elfattah, Mohamed
+AU  - F. Al-Amri, Jehad
+AU  - Elnazer, Shaima
+TI  - Fine-Tuning Fuzzy KNN Classifier Based on Uncertainty Membership for the Medical Diagnosis of Diabetes
+JO  - Applied Sciences
+PY  - 2022
+VL  - 12
+IS  - 3
+DO  - 10.3390/app12030950
+UR  - http://dx.doi.org/10.3390/app12030950
+PB  - MDPI AG
+SP  - 950
+ID  - salem2022
+ER  - 
+
+TY  - JOUR
+AU  - El-Hasnony, Ibrahim M.
+AU  - Elzeki, Omar M.
+AU  - Alshehri, Ali
+AU  - Salem, Hanaa
+TI  - Multi-Label Active Learning-Based Machine Learning Model for Heart Disease Prediction
+JO  - Sensors
+PY  - 2022
+VL  - 22
+IS  - 3
+DO  - 10.3390/s22031184
+UR  - http://dx.doi.org/10.3390/s22031184
+PB  - MDPI AG
+SP  - 1184
+ID  - elhasnony2022
+ER  - 
+
+TY  - JOUR
+AU  - Shams, Mahmoud Y.
+AU  - Elzeki, Omar M.
+AU  - Abouelmagd, Lobna M.
+AU  - Hassanien, Aboul Ella
+AU  - Elfattah, Mohamed Abd
+AU  - Salem, Hanaa
+TI  - HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic
+JO  - Computers in Biology and Medicine
+PY  - 2021
+VL  - 135
+DO  - 10.1016/j.compbiomed.2021.104606
+UR  - http://dx.doi.org/10.1016/j.compbiomed.2021.104606
+PB  - Elsevier BV
+SP  - 104606
+ID  - shams2021
+ER  - 
+
+TY  - JOUR
 AU  - Christodoulou, Evangelia
 AU  - Ma, Jie
 AU  - Collins, Gary S.
@@ -1067,6 +1121,22 @@ PB  - Springer Science and Business Media LLC
 SP  - 206
 EP  - 215
 ID  - rudin2019
+ER  - 
+
+TY  - JOUR
+AU  - Singh, Amitojdeep
+AU  - Sengupta, Sourya
+AU  - Lakshminarayanan, Vasudevan
+TI  - Explainable Deep Learning Models in Medical Image Analysis
+JO  - Journal of Imaging
+PY  - 2020
+VL  - 6
+IS  - 6
+DO  - 10.3390/jimaging6060052
+UR  - http://dx.doi.org/10.3390/jimaging6060052
+PB  - MDPI AG
+SP  - 52
+ID  - singh2020
 ER  - 
 
 TY  - CONF
@@ -1899,6 +1969,33 @@ ID  - mifflin1990
 ER  - 
 
 TY  - JOUR
+AU  - Pedregosa, Fabian
+AU  - Varoquaux, Gaël
+AU  - Gramfort, Alexandre
+AU  - Michel, Vincent
+AU  - Thirion, Bertrand
+AU  - Grisel, Olivier
+AU  - Blondel, Mathieu
+AU  - Prettenhofer, Peter
+AU  - Weiss, Ron
+AU  - Dubourg, Vincent
+AU  - Vanderplas, Jake
+AU  - Passos, Alexandre
+AU  - Cournapeau, David
+AU  - Brucher, Matthieu
+AU  - Perrot, Matthieu
+AU  - Duchesnay, Édouard
+TI  - Scikit-learn: Machine learning in Python
+JO  - Journal of Machine Learning Research
+PY  - 2011
+VL  - 12
+UR  - https://jmlr.org/papers/v12/pedregosa11a.html
+SP  - 2825
+EP  - 2830
+ID  - pedregosa2011
+ER  - 
+
+TY  - JOUR
 AU  - Breiman, Leo
 TI  - Random Forests
 JO  - Machine Learning
@@ -1925,33 +2022,6 @@ PB  - ACM
 SP  - 785
 EP  - 794
 ID  - chen2016
-ER  - 
-
-TY  - JOUR
-AU  - Pedregosa, Fabian
-AU  - Varoquaux, Gaël
-AU  - Gramfort, Alexandre
-AU  - Michel, Vincent
-AU  - Thirion, Bertrand
-AU  - Grisel, Olivier
-AU  - Blondel, Mathieu
-AU  - Prettenhofer, Peter
-AU  - Weiss, Ron
-AU  - Dubourg, Vincent
-AU  - Vanderplas, Jake
-AU  - Passos, Alexandre
-AU  - Cournapeau, David
-AU  - Brucher, Matthieu
-AU  - Perrot, Matthieu
-AU  - Duchesnay, Édouard
-TI  - Scikit-learn: Machine learning in Python
-JO  - Journal of Machine Learning Research
-PY  - 2011
-VL  - 12
-UR  - https://jmlr.org/papers/v12/pedregosa11a.html
-SP  - 2825
-EP  - 2830
-ID  - pedregosa2011
 ER  - 
 
 TY  - BOOK
