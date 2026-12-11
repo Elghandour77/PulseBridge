@@ -1,0 +1,9 @@
+target,n,positives,negatives,prevalence_pct,imbalance_ratio,entropy_bits
+Diabetes-range HbA1c,3006,296,2710,9.847,9.155,0.464
+High total cholesterol,2981,342,2639,11.473,7.716,0.514
+Low HDL cholesterol,2981,928,2053,31.13,2.212,0.895
+Stage 2 blood pressure,3015,470,2545,15.589,5.415,0.624
+Sign of CKD,2988,447,2541,14.96,5.685,0.609
+Anemia,3006,301,2705,10.013,8.987,0.469
+Metabolic syndrome,1918,556,1362,28.989,2.45,0.869
+All-cause death by 2019,3082,145,2937,4.705,20.255,0.274

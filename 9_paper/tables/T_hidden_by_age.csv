@@ -1,0 +1,5 @@
+age_group,sex,sugar_tested,hidden_high_sugar,hidden_sugar_pct,cholesterol_tested,hidden_high_cholesterol,hidden_cholesterol_pct,bp_measured,hidden_high_bp,hidden_bp_pct,kidney_tested,hidden_kidney_disease,hidden_kidney_pct
+20-39,all,1815,13,0.7,1802,91,5.0,1822,45,2.5,1784,122,6.8
+40-59,all,1860,57,3.1,1840,114,6.2,1853,106,5.7,1836,214,11.7
+60-79,all,1398,64,4.6,1381,53,3.8,1395,118,8.5,1377,348,25.3
+all ages,all,5073,134,2.6,5023,258,5.1,5070,269,5.3,4997,684,13.7

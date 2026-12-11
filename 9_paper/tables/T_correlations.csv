@@ -1,0 +1,49 @@
+target,feature,label,pearson_r,spearman_rho,mutual_information
+Diabetes-range HbA1c,age,Age (y),0.2303,0.2312,0.0331
+Diabetes-range HbA1c,male,Male sex,0.0376,0.0376,0.0007
+Diabetes-range HbA1c,bmi,BMI (kg/m²),0.1711,0.1768,0.0203
+Diabetes-range HbA1c,waist_cm,Waist (cm),0.2275,0.2236,0.0188
+Diabetes-range HbA1c,avg_steps,Mean daily steps,-0.1178,-0.12,0.0113
+Diabetes-range HbA1c,avg_sleep_hours,Mean sleep (h),0.031,0.0274,0.0037
+Diabetes-range HbA1c,steps_sd,SD of daily steps,-0.0939,-0.1077,0.0025
+Diabetes-range HbA1c,weekend_ratio,Weekend/weekday steps,-0.0142,-0.0242,0.0037
+Diabetes-range HbA1c,min_steps,"Steps, quietest day",-0.0903,-0.0931,0.0048
+Diabetes-range HbA1c,kcal_eaten,Energy intake (kcal),-0.0627,-0.0805,0.0063
+Diabetes-range HbA1c,sodium_mg,Sodium (mg),-0.0156,-0.0324,0.0108
+Diabetes-range HbA1c,fiber_per_1000kcal,Fiber (g/1000 kcal),0.0396,0.0377,0.0
+Diabetes-range HbA1c,sat_fat_pct,Saturated fat (% kcal),-0.004,-0.0068,0.0
+Diabetes-range HbA1c,sugar_g,Total sugars (g),-0.0932,-0.1194,0.0108
+Diabetes-range HbA1c,carbs_pct,Carbohydrate (% kcal),-0.0157,-0.0139,0.0
+Diabetes-range HbA1c,protein_pct,Protein (% kcal),0.0407,0.0481,0.0057
+Metabolic syndrome,age,Age (y),0.2411,0.2444,0.0402
+Metabolic syndrome,male,Male sex,-0.0565,-0.0565,0.0016
+Metabolic syndrome,bmi,BMI (kg/m²),0.4949,0.5164,0.1635
+Metabolic syndrome,waist_cm,Waist (cm),0.554,0.5643,0.1901
+Metabolic syndrome,avg_steps,Mean daily steps,-0.1996,-0.1997,0.0328
+Metabolic syndrome,avg_sleep_hours,Mean sleep (h),0.0512,0.0285,0.0067
+Metabolic syndrome,steps_sd,SD of daily steps,-0.1598,-0.1779,0.0058
+Metabolic syndrome,weekend_ratio,Weekend/weekday steps,-0.0733,-0.0682,0.0
+Metabolic syndrome,min_steps,"Steps, quietest day",-0.1556,-0.155,0.0177
+Metabolic syndrome,kcal_eaten,Energy intake (kcal),-0.0662,-0.0793,0.0
+Metabolic syndrome,sodium_mg,Sodium (mg),-0.0258,-0.0388,0.0121
+Metabolic syndrome,fiber_per_1000kcal,Fiber (g/1000 kcal),-0.0426,-0.0678,0.0
+Metabolic syndrome,sat_fat_pct,Saturated fat (% kcal),-0.0056,-0.0075,0.0008
+Metabolic syndrome,sugar_g,Total sugars (g),-0.032,-0.0407,0.0005
+Metabolic syndrome,carbs_pct,Carbohydrate (% kcal),0.0207,0.0176,0.0076
+Metabolic syndrome,protein_pct,Protein (% kcal),0.0087,0.0323,0.0125
+Sign of CKD,age,Age (y),0.2524,0.2499,0.0369
+Sign of CKD,male,Male sex,-0.0352,-0.0352,0.0006
+Sign of CKD,bmi,BMI (kg/m²),0.0904,0.0919,0.013
+Sign of CKD,waist_cm,Waist (cm),0.1288,0.1234,0.0085
+Sign of CKD,avg_steps,Mean daily steps,-0.179,-0.1812,0.0324
+Sign of CKD,avg_sleep_hours,Mean sleep (h),0.0825,0.0669,0.0047
+Sign of CKD,steps_sd,SD of daily steps,-0.1356,-0.1545,0.0125
+Sign of CKD,weekend_ratio,Weekend/weekday steps,-0.0535,-0.0554,0.0001
+Sign of CKD,min_steps,"Steps, quietest day",-0.1449,-0.1579,0.0145
+Sign of CKD,kcal_eaten,Energy intake (kcal),-0.1035,-0.1157,0.0142
+Sign of CKD,sodium_mg,Sodium (mg),-0.0828,-0.0944,0.016
+Sign of CKD,fiber_per_1000kcal,Fiber (g/1000 kcal),-0.0171,-0.0141,0.0
+Sign of CKD,sat_fat_pct,Saturated fat (% kcal),0.0235,0.0264,0.0
+Sign of CKD,sugar_g,Total sugars (g),-0.0857,-0.0864,0.0174
+Sign of CKD,carbs_pct,Carbohydrate (% kcal),-0.0136,-0.0027,0.0
+Sign of CKD,protein_pct,Protein (% kcal),0.0076,0.0127,0.0

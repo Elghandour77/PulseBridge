@@ -1,0 +1,74 @@
+[
+ {
+  "key": "sakib2022",
+  "title": "A Novel Approach on Machine Learning based Data Warehousing for Intelligent Healthcare Services",
+  "year": 2022,
+  "author": "Sakib",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "wang2015prov",
+  "title": "Big data provenance: Challenges, state of the art and opportunities",
+  "year": 2015,
+  "author": "Wang",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "tang2019sac",
+  "title": "SAC: A System for Big Data Lineage Tracking",
+  "year": 2019,
+  "author": "Tang",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "akhlaghi2021",
+  "title": "Toward Long-Term and Archivable Reproducibility",
+  "year": 2021,
+  "author": "Akhlaghi",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "breiman2001",
+  "title": "Random Forests",
+  "year": 2001,
+  "author": "Breiman",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "grundy2005",
+  "title": "Diagnosis and Management of the Metabolic Syndrome: An American Heart Association/National Heart, Lung, and Blood Institute Scientific Statement",
+  "year": 2005,
+  "author": "Grundy",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "whelton2018",
+  "title": "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines",
+  "year": 2017,
+  "author": "Whelton",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "kdigo2013",
+  "title": "Chapter 1: Definition and classification of CKD",
+  "year": 2012,
+  "author": "",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ },
+ {
+  "key": "koffman2024",
+  "title": "Minute level step counts and physical activity data from the National Health and Nutrition Examination Survey (NHANES) 2011-2014",
+  "year": 2025,
+  "author": "Koffman",
+  "verified": false,
+  "why": "error HTTP Error 429: Too Many Requests"
+ }
+]

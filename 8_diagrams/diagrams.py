@@ -40,7 +40,7 @@ def arrow(ax, a, b, color=MUTED, style="-|>", rad=0.0, lw=1.4):
 def save(fig, name):
     OUT.mkdir(exist_ok=True)
     for ext in ("png", "svg"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=170, bbox_inches="tight", facecolor="white")
+        fig.savefig(OUT / f"{name}.{ext}", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"wrote diagrams/{name}.png and .svg")
 

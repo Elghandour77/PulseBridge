@@ -1,0 +1,20 @@
+[
+ {"key": "andreuperez2015", "title": "From Wearable Sensors to Smart Implants--Toward Pervasive and Personalized Healthcare", "year": 2015, "author": "Andreu"},
+ {"key": "li2019glucose", "title": "Convolutional Recurrent Neural Networks for Glucose Prediction", "year": 2019, "author": "Li"},
+ {"key": "ahmed2022", "title": "Prediction of Diabetes Empowered With Fused Machine Learning", "year": 2022, "author": "Ahmed"},
+ {"key": "chittora2021", "title": "Prediction of Chronic Kidney Disease - A Machine Learning Perspective", "year": 2021, "author": "Chittora"},
+ {"key": "khan2020ckd", "title": "An Empirical Evaluation of Machine Learning Techniques for Chronic Kidney Disease Prophecy", "year": 2020, "author": "Khan"},
+ {"key": "wang2019dmp", "title": "DMP_MI: An Effective Diabetes Mellitus Classification Algorithm on Imbalanced Data With Missing Values", "year": 2019, "author": "Wang"},
+ {"key": "ahmed2024", "title": "A Comparative Analysis of LIME and SHAP Interpreters With Explainable ML-Based Diabetes Predictions", "year": 2024, "author": "Ahmed"},
+ {"key": "ibrahim2020", "title": "Explainable Prediction of Acute Myocardial Infarction Using Machine Learning and Shapley Values", "year": 2020, "author": "Ibrahim"},
+ {"key": "elshawi2019", "title": "Interpretability in HealthCare A Comparative Study of Local Machine Learning Interpretability Techniques", "year": 2019, "author": "Shawi"},
+ {"key": "sakib2022", "title": "A Novel Approach on Machine Learning based Data Warehousing for Intelligent Healthcare Services", "year": 2022, "author": "Sakib"},
+ {"key": "wang2015prov", "title": "Big data provenance: Challenges, state of the art and opportunities", "year": 2015, "author": "Wang"},
+ {"key": "tang2019sac", "title": "SAC: A System for Big Data Lineage Tracking", "year": 2019, "author": "Tang"},
+ {"key": "akhlaghi2021", "title": "Toward Long-Term and Archivable Reproducibility", "year": 2021, "author": "Akhlaghi"},
+ {"key": "breiman2001", "title": "Random Forests", "year": 2001, "author": "Breiman"},
+ {"key": "grundy2005", "title": "Diagnosis and Management of the Metabolic Syndrome: An American Heart Association/National Heart, Lung, and Blood Institute Scientific Statement", "year": 2005, "author": "Grundy"},
+ {"key": "whelton2018", "title": "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines", "year": 2017, "author": "Whelton"},
+ {"key": "kdigo2013", "title": "Chapter 1: Definition and classification of CKD", "year": 2012, "author": ""},
+ {"key": "koffman2024", "title": "Minute level step counts and physical activity data from the National Health and Nutrition Examination Survey (NHANES) 2011-2014", "year": 2025, "author": "Koffman"}
+]

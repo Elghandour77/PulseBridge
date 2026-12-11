@@ -30,7 +30,7 @@ BLUE, ORANGE, GREEN, RED, GREY, AMBER = "#0A6CFF", "#F28C28", "#2E9E5B", "#D6454
 plt.rcParams.update({"figure.dpi": 110, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.alpha": 0.25,
                      "font.size": 10, "axes.titlesize": 12, "axes.titleweight": "bold"})
 def save(fig, name):
-    fig.tight_layout(); fig.savefig(OUT / name, dpi=150, bbox_inches="tight"); plt.show()'''
+    fig.tight_layout(); fig.savefig(OUT / name, dpi=300, bbox_inches="tight"); plt.show()'''
 
 # ------------------------------------------------------------------------------------------------ EDA
 EDA = [
@@ -386,7 +386,7 @@ save(fig, "ml_06_shap_global.png")
 who = "NHANES-73595"
 if who in set(d.person_id):
     i = int(d.index[d.person_id == who][0]); plt.figure(); shap.plots.waterfall(sv[i], max_display=10, show=False)
-    plt.title(f"{who}: why this risk"); plt.tight_layout(); plt.savefig(OUT / "ml_07_shap_person.png", dpi=150, bbox_inches="tight"); plt.show()
+    plt.title(f"{who}: why this risk"); plt.tight_layout(); plt.savefig(OUT / "ml_07_shap_person.png", dpi=300, bbox_inches="tight"); plt.show()
     print(f"{who}: HbA1c {d.loc[i, 'sugar_hba1c']} %, told diabetes: {d.loc[i, 'told_diabetes']}, risk {pipe.predict_proba(d.loc[[i], feats])[0, 1]:.2f} "
           "(this model learned from everyone, this person included: an explanation, not an independent score; the out-of-fold scores are above)")'''),
 ("md", r'''## 9. The model the app uses

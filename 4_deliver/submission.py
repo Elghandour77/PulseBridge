@@ -6,10 +6,13 @@
   04 Lineage               05 Gold feature description (and the Data Description file)
   06 Gold report (sources to Gold, semantic layer, joins, rules)           07 EDA
   08 Machine learning (training, evaluation)     09 Proposed diagram      10 App      11 Paper draft
+  12 Paper, latest version (docx, pdf)   13 PDFs of the cited papers   14 Zotero file of the references
+  15 Zip of the PNG figures   16 Excel, one sheet per table   17 Excel of the students (name, university e-mail, mobile)
+Items 12-16 come from 9_paper (build_paper.py, tools/build_refs.py); 13 from ../reference_pdfs; 17 from ../team (kept out of git).
 Run after "run_all.bat fresh" (it writes the layer backups, the reports, the notebooks). Pages are in English and Arabic.
 The raw files are copied byte for byte and their SHA-256 is checked against the extract manifest.
 """
-import argparse, csv, datetime as dt, hashlib, shutil, subprocess, sys
+import argparse, csv, datetime as dt, hashlib, json, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -38,7 +41,24 @@ ITEMS = [("00_Idea_and_Sources", "Idea, question and sources", "الفكرة و�
          ("08_Machine_Learning", "Machine learning: training models and evaluation results", "تعلم الآلة: تدريب الموديلات ونتايج التقييم"),
          ("09_Proposed_Diagram", "Proposed diagram", "الرسم المقترح للنظام"),
          ("10_App", "The app", "البرنامج"),
-         ("11_Paper_Draft", "Paper draft (kit for the paper)", "مسودة البحث (ملف الكتابة)")]
+         ("11_Paper_Draft", "Paper draft (kit for the paper)", "مسودة البحث (ملف الكتابة)"),
+         ("12_Paper_Latest", "The paper, latest version (Word and PDF)", "البحث في آخر تحديث (Word و PDF)"),
+         ("13_Reference_PDFs", "PDFs of the papers used in the references", "ملفات الأبحاث اللي في المراجع (PDF)"),
+         ("14_Zotero_References", "Zotero file of the references", "ملف Zotero للمراجع"),
+         ("15_Figures_PNG_Zip", "Zip of the PNG figures used in the paper", "ملف Zip فيه صور البحث PNG"),
+         ("16_Tables_Excel", "Excel file, one sheet per table of the paper", "ملف Excel فيه sheet لكل جدول في البحث"),
+         ("17_Students_Excel", "Excel file of the students: name, university e-mail, mobile", "ملف Excel بأسماء الطلاب والإيميل الجامعي والموبايل")]
+TEAM = PROJECT / "team" / "PulseBridge_Students.xlsx"
+REF_PDFS = PROJECT / "reference_pdfs"
+# the doctor's list of deliverables and the folder that holds each one
+CHECKLIST = [("Bronze", "01_Bronze"), ("Silver", "02_Silver"), ("Gold", "03_Gold"), ("Lineage", "04_Lineage"),
+             ("Gold feature description", "05_Gold_Feature_Description"),
+             ("Reports about Gold: sources to Gold, semantic layer, joins, rules", "06_Gold_Report"), ("EDA", "07_EDA"),
+             ("Machine learning, deep learning or AI model", "08_Machine_Learning"), ("Paper draft", "11_Paper_Draft"),
+             ("The paper, latest version", "12_Paper_Latest"), ("Folder of the papers used in the references", "13_Reference_PDFs"),
+             ("Zotero file of the references", "14_Zotero_References"), ("Zip of the PNG images of the paper", "15_Figures_PNG_Zip"),
+             ("Excel file with a sheet for each table of the paper", "16_Tables_Excel"),
+             ("Excel file of the students (first and last name in English, university e-mail, mobile)", "17_Students_Excel")]
 CDC_FILES = ["DEMO_H", "GHB_H", "GLU_H", "TCHOL_H", "HDL_H", "TRIGLY_H", "BIOPRO_H", "ALB_CR_H", "CBC_H", "BMX_H", "BPX_H",
              "DIQ_H", "BPQ_H", "KIQ_U_H", "DR1TOT_H", "PAXDAY_H"]
 RAW = [(f"cdc/{f}.XPT", "CDC") for f in CDC_FILES] + [
@@ -317,11 +337,62 @@ def main():
     if (PROJECT / "PAPER_KIT").exists():
         shutil.copytree(PROJECT / "PAPER_KIT", d["11_Paper_Draft"] / "PAPER_KIT")
 
+    # 12-17 the paper and its companion files
+    po, todo = WAREHOUSE / "9_paper", []
+    for f in ("PulseBridge_Manuscript.docx", "PulseBridge_Manuscript.pdf"):
+        if (po / "out" / f).exists():
+            copy(po / "out" / f, d["12_Paper_Latest"] / f)
+        else:
+            problems.append(f"9_paper/out/{f} is missing: run 9_paper/build_paper.py and 9_paper/make_pdf.ps1")
+    for f in ("manuscript.md", "build_paper.py", "build_docx.js", "make_pdf.ps1", "results.json"):
+        copy(po / f, d["12_Paper_Latest"] / "source" / f)
+    for f in sorted((po / "analysis").glob("*.py")):
+        copy(f, d["12_Paper_Latest"] / "source" / "analysis" / f.name)
+    refs = json.loads((po / "refs" / "ieee.json").read_text(encoding="utf8"))
+    csl = {c["id"]: c for c in json.loads((po / "refs" / "references.json").read_text(encoding="utf8"))}
+    ref_rows, have = [], 0
+    for key in sorted(refs, key=lambda k: refs[k]["n"]):
+        num, pdf = refs[key]["n"], REF_PDFS / f"{key}.pdf"
+        name = f"[{num:02d}] {key}.pdf"
+        if pdf.exists():
+            copy(pdf, d["13_Reference_PDFs"] / name); have += 1
+        ref_rows.append({"number": num, "key": key, "reference": refs[key]["text"], "doi": csl[key].get("DOI", ""),
+                         "pdf": name if pdf.exists() else "not included (paywalled or not a downloadable paper: open the DOI through the university library)"})
+    with open(d["13_Reference_PDFs"] / "Reference_List.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(ref_rows[0])); w.writeheader(); w.writerows(ref_rows)
+    if have < len(refs):
+        todo.append(f"13_Reference_PDFs: {have} of {len(refs)} PDFs included; the rest are listed in Reference_List.csv")
+    for ext in ("bib", "ris", "json"):
+        copy(po / "refs" / f"references.{ext}", d["14_Zotero_References"] / f"PulseBridge_References.{ext}")
+    (d["14_Zotero_References"] / "HOW_TO_IMPORT.txt").write_text(
+        f"{len(refs)} references of the paper, checked against doi.org (Crossref / DataCite) and numbered as in the paper.\n"
+        "Zotero: File > Import... > choose PulseBridge_References.ris (or .bib, or the CSL-JSON .json) > Import into a new collection.\n"
+        "Each item keeps its citation key (e.g. paluch2022), DOI and link.\n", encoding="utf-8")
+    copy(po / "out" / "PulseBridge_Figures_PNG.zip", d["15_Figures_PNG_Zip"] / "PulseBridge_Figures_PNG.zip")
+    copy(po / "out" / "PulseBridge_Tables.xlsx", d["16_Tables_Excel"] / "PulseBridge_Tables.xlsx")
+    if TEAM.exists():
+        copy(TEAM, d["17_Students_Excel"] / TEAM.name)
+        from openpyxl import load_workbook
+        ws = load_workbook(TEAM).active
+        if not any(ws.cell(r, 2).value for r in range(3, ws.max_row + 1)):
+            todo.append(f"17_Students_Excel: the names are not filled in yet ({TEAM})")
+    else:
+        problems.append(f"{TEAM} is missing: run 9_paper/build_paper.py once to create the template")
+    check = ["# PulseBridge: checklist of the deliverables", "", "| # | Deliverable | Folder | Status |", "|---|---|---|---|"]
+    for i, (what, k) in enumerate(CHECKLIST, 1):
+        files = [p for p in d[k].rglob("*") if p.is_file()]
+        late = [t for t in todo if t.startswith(k)]
+        check.append(f"| {i} | {what} | {k} | {'to finish: ' + late[0].split(': ', 1)[1] if late else (f'ready ({len(files)} files)' if files else 'EMPTY')} |")
+    check += ["", "Extra folders: 00 idea and sources, 09 proposed diagram, 10 the app.", f"Built {stamp}."]
+    (out / "CHECKLIST.md").write_text("\n".join(check) + "\n", encoding="utf-8")
+
     # START_HERE
     main_file = {"00_Idea_and_Sources": "Idea_and_Sources.html", "01_Bronze": "Bronze_Report.html", "02_Silver": "Silver_Report.html", "03_Gold": "README.txt",
                  "04_Lineage": "Lineage.html", "05_Gold_Feature_Description": "Gold_Feature_Description.html", "06_Gold_Report": "Gold_Report.html",
                  "07_EDA": "EDA_Report.html", "08_Machine_Learning": "models.html", "09_Proposed_Diagram": "01_proposed_system.png", "10_App": "PulseBridge.html",
-                 "11_Paper_Draft": "PAPER_KIT"}
+                 "11_Paper_Draft": "PAPER_KIT", "12_Paper_Latest": "PulseBridge_Manuscript.pdf", "13_Reference_PDFs": "Reference_List.csv",
+                 "14_Zotero_References": "HOW_TO_IMPORT.txt", "15_Figures_PNG_Zip": "PulseBridge_Figures_PNG.zip", "16_Tables_Excel": "PulseBridge_Tables.xlsx",
+                 "17_Students_Excel": "PulseBridge_Students.xlsx"}
     gates = db.one("SELECT SUM(IIF(layer = 'SILVER', 1, 0)) AS s, SUM(IIF(layer = 'SILVER' AND passed = 1, 1, 0)) AS s_ok, SUM(IIF(layer = 'GOLD', 1, 0)) AS g, "
                    "SUM(IIF(layer = 'GOLD' AND passed = 1, 1, 0)) AS g_ok FROM audit.quality_gate "
                    "WHERE batch_id IN (SELECT TOP (2) batch_id FROM audit.quality_gate GROUP BY batch_id ORDER BY MAX(gate_row) DESC)")
@@ -354,6 +425,9 @@ def main():
     if a.zip:
         z = shutil.make_archive(str(out.parent / "PulseBridge_Submission"), "zip", root_dir=out.parent, base_dir=out.name)
         print(f"zip: {z} ({Path(z).stat().st_size / 1048576:,.0f} MB)")
+    print((out / "CHECKLIST.md").read_text(encoding="utf-8"))
+    if todo:
+        print("TO FINISH:\n  " + "\n  ".join(todo))
     if problems:
         print("PROBLEMS:\n  " + "\n  ".join(problems))
         sys.exit(1)

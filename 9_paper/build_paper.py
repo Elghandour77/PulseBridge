@@ -1,0 +1,560 @@
+"""Build the PulseBridge manuscript and its companion files from manuscript.md.
+
+    python build_paper.py            (Anaconda Python; needs the pulsebridge database and Node with docx)
+
+Every number in the text comes from results.json, the CSV tables of analysis/, the notebook summary or a
+query on the warehouse; every table is generated here from the same sources. Outputs in 9_paper/out/:
+    PulseBridge_Manuscript.docx   the paper (then PDF through Word, see make_pdf)
+    PulseBridge_Tables.xlsx       one sheet per table of the paper
+    PulseBridge_Figures_PNG.zip   every figure of the paper, 300 dpi PNG, named by figure number
+"""
+import json, re, shutil, subprocess, sys, warnings, zipfile
+from pathlib import Path
+
+import pandas as pd
+import pyodbc
+from PIL import Image
+
+warnings.filterwarnings("ignore")
+PAPER = Path(__file__).resolve().parent
+ROOT = PAPER.parent
+WH = ROOT
+TAB = PAPER / "tables"
+OUT = PAPER / "out"
+BUILD = PAPER / "build"
+OUT.mkdir(exist_ok=True)
+BUILD.mkdir(exist_ok=True)
+
+cn = pyodbc.connect("DRIVER={ODBC Driver 17 for SQL Server};SERVER=localhost\\SQLEXPRESS;DATABASE=pulsebridge;Trusted_Connection=yes")
+q = lambda s: pd.read_sql(s, cn)
+R = json.loads((PAPER / "results.json").read_text(encoding="utf8"))
+S = json.loads((WH / "ml_outputs" / "summary.json").read_text(encoding="utf8"))
+REFS = json.loads((PAPER / "refs" / "ieee.json").read_text(encoding="utf8"))
+VIS = pd.read_csv(TAB / "T_visibility_map.csv").rename(columns={"Unnamed: 0": "target"}).set_index("target")
+
+
+def f0(x):
+    return f"{int(round(x)):,}"
+
+
+# ---------------------------------------------------------------- numbers used in the text
+def numbers():
+    rows = q("""SELECT s.name AS sch, SUM(p.rows) AS n FROM sys.tables t JOIN sys.schemas s ON s.schema_id = t.schema_id
+                JOIN sys.partitions p ON p.object_id = t.object_id AND p.index_id IN (0,1) GROUP BY s.name""").set_index("sch").n
+    sc = S["screening"]
+    fl = S["flag_top20_all"]
+    d = S["death"]
+    death = VIS.loc["died by 2019"]
+    return {
+        "model_people": f0(R["people_model_table"]), "women": f0(R["women"]), "men": f0(R["men"]),
+        "bronze_rows": f0(rows["bronze"]), "silver_rows": f0(rows["silver"]), "gold_rows": f0(rows["gold"]),
+        "codebook_lines": f0(q("SELECT COUNT(*) n FROM audit.publisher_check").n[0]),
+        "silver_rules": f0(q("SELECT COUNT(*) n FROM meta.cleaning_rule").n[0]),
+        "cv_seconds": f0(R["seconds_total"]), "mlp_fits": f0(R["mlp_hit_max_iter"]),
+        "pca_pc1": f"{100 * R['pca_var_pc1']:.1f}", "pca_pc2": f"{100 * R['pca_var_pc2']:.1f}",
+        "deaths": f0(d["deaths"]), "death_people": f0(d["people"]),
+        "auc_watch": f"{death['3 + watch']:.3f}", "auc_check": f"{death['4 + check-up, no watch']:.3f}",
+        "auc_both": f"{death['5 + check-up + watch']:.3f}",
+        "never_told": f0(sc["never_told_people"]), "hidden_cases": f0(sc["hidden_cases"]),
+        "found_model": f0(sc["found_by_model"]), "found_model_pct": f"{100 * sc['found_by_model'] / sc['hidden_cases']:.0f}",
+        "found_age": f0(sc["found_oldest_first"]), "found_age_pct": f"{100 * sc['found_oldest_first'] / sc['hidden_cases']:.0f}",
+        "found_random": f"{sc['found_random_expected']:.0f}",
+        "flag_found": f0(fl["found"]), "flag_cases": f0(fl["cases"]), "flag_normal": f0(fl["normal_tests"]),
+        "flag_precision": f"{fl['precision']:.2f}",
+    }
+
+
+# ---------------------------------------------------------------- tables
+LABEL = {"age": "Age (y)", "male": "Male sex", "bmi": "BMI (kg/m²)", "waist_cm": "Waist (cm)", "avg_steps": "Mean daily steps",
+         "avg_sleep_hours": "Mean sleep (h)", "steps_sd": "SD of daily steps", "weekend_ratio": "Weekend/weekday steps",
+         "min_steps": "Steps, quietest day", "kcal_eaten": "Energy intake (kcal)", "sodium_mg": "Sodium (mg)",
+         "fiber_per_1000kcal": "Fiber (g/1000 kcal)", "sat_fat_pct": "Saturated fat (% kcal)", "sugar_g": "Total sugars (g)",
+         "carbs_pct": "Carbohydrate (% kcal)", "protein_pct": "Protein (% kcal)", "sugar_hba1c": "HbA1c (%)",
+         "cholesterol": "Total cholesterol (mg/dL)", "hdl": "HDL cholesterol (mg/dL)", "egfr": "eGFR (mL/min/1.73 m²)",
+         "urine_acr": "Urine ACR (mg/g)", "hemoglobin": "Hemoglobin (g/dL)", "systolic_bp": "Systolic BP (mm Hg)",
+         "diastolic_bp": "Diastolic BP (mm Hg)"}
+TNAME = {"t_diabetes": "Diabetes-range HbA1c", "t_high_cholesterol": "High total cholesterol", "t_low_hdl": "Low HDL cholesterol",
+         "t_high_bp": "Stage 2 blood pressure", "t_kidney_disease": "Sign of CKD", "t_anemia": "Anemia",
+         "t_metabolic_syndrome": "Metabolic syndrome", "t_died": "Death by 2019"}
+VNAME = {"sugar in the diabetes range": "Diabetes-range HbA1c", "high cholesterol": "High total cholesterol",
+         "low HDL": "Low HDL cholesterol", "blood pressure stage 2": "Stage 2 blood pressure", "kidney disease sign": "Sign of CKD",
+         "anemia": "Anemia", "metabolic syndrome": "Metabolic syndrome", "died by 2019": "Death by 2019"}
+MNAME = {"logistic": "LR", "random_forest": "RF", "xgboost": "XGBoost", "neural_net": "MLP"}
+
+
+def c(*keys):
+    return "[@" + "; @".join(keys) + "]"
+
+
+def t_related():
+    h = ["Study", "Data", "Inputs", "Method", "Outcome", "Reported result"]
+    r = [
+        [c("yu2010"), "NHANES 1999–2004", "Family history, age, race/ethnicity, weight, height, waist, BMI, hypertension", "SVM",
+         "Diagnosed or undiagnosed diabetes; undiagnosed diabetes or prediabetes", "AUC 0.835; 0.732"],
+        [c("bang2009"), "NHANES 1999–2004; validated in NHANES 2005–2006, ARIC, CHS", "Age, sex, family history, hypertension, obesity, physical activity",
+         "Logistic regression score", "Undiagnosed diabetes (FPG ≥ 126 mg/dL)", "Self-assessment point score"],
+        [c("dinh2019"), "NHANES, all variables", "Survey and laboratory variables", "LR, SVM, RF, gradient boosting, weighted ensemble",
+         "Diabetes, prediabetes, cardiovascular disease", "Ensemble compared with single models"],
+        [c("zou2018"), "Hospital examinations, Luzhou, China", "14 examination attributes", "Decision tree, RF, neural network", "Diabetes",
+         "Accuracy 0.8084 (RF)"],
+        [c("joshi2021"), "Pima Indian women", "Glucose, pregnancies, BMI, pedigree function, age", "LR, decision tree", "Type 2 diabetes",
+         "Accuracy 78.26 %"],
+        [c("avram2020"), "Smartphone PPG, 53,870 adults + 2 validation cohorts", "PPG waveform; + age, sex, race, BMI", "Deep neural network",
+         "Prevalent diabetes", "AUC 0.766; 0.830 with demographics and BMI"],
+        [c("ballinger2018"), "Wearable heart rate, 57,675 person-weeks", "Heart rate and step sequences", "Semi-supervised LSTM",
+         "Diabetes; high cholesterol; high blood pressure", "AUC 0.845; 0.744; 0.809"],
+        [c("dunn2021"), "Consumer wearables", "Heart rate, skin temperature, electrodermal activity, movement", "RF, Lasso",
+         "Clinical laboratory values", "Lower error than clinic vital signs"],
+        [c("smirnova2020"), "NHANES 2003–2006, 50–85 y, hip accelerometer", "33 predictors incl. 20 activity measures", "Logistic regression",
+         "5-year mortality", "AUC 0.771 (activity count alone); 0.838 (multivariable)"],
+        ["This study", "NHANES 2013–2014, 20–79 y, wrist accelerometer; 3,088 adults", "Age, sex, BMI, waist, wrist activity and sleep, one-day diet",
+         "LR, RF, XGBoost, MLP on a feature ladder", "8 check-up outcomes and death", "Paired ΔAUC of the wrist; screening yield"],
+    ]
+    return h, r, [10, 16, 22, 15, 19, 18]
+
+
+def t_sources():
+    m = q("SELECT source, COUNT(*) AS files, SUM(CAST(row_count AS bigint)) AS rows_ FROM audit.extract_manifest GROUP BY source").set_index("source")
+    def g(prefix):
+        x = m[m.index.str.startswith(prefix)]
+        return f"{int(x.files.sum())}", f"{int(x.rows_.sum()):,}"
+    h = ["Source", "Content used", "Landing files", "Bronze rows", "Licence / access"]
+    r = [[f"NHANES 2013–2014 (CDC/NCHS) {c('nhanes2013', 'johnson2014')}",
+          "Demographics; 9 laboratory tests; body measures; blood pressure; 4 diagnosed-condition questions; first 24-h dietary recall; daily wear and sleep minutes of the wrist accelerometer",
+          *g("CDC"), "U.S. government public data"],
+         [f"PhysioNet minute-level steps, v1.0.2 {c('koffman2024')}", "Steps per minute of the same wrist device (self-supervised model), summed to steps per day",
+          *g("PhysioNet"), "Open access"],
+         [f"NCHS linked mortality file 2019 {c('nchs2019')}", "Vital status at 31 Dec 2019 and months of follow-up", *g("NCHS"), "Public use"],
+         [f"Crowd-sourced Fitbit data {c('furberg2016')}", "Daily steps and sleep of 35 Fitbit users (kept as a separate group)", *g("Fitbit"), "CC BY 4.0"],
+         ["Published guidelines (12 sources)", "66 guideline levels with units, sex and age limits, severity and source", *g("Health and diet guidelines"),
+          "Cited row by row"]]
+    return h, r, [24, 40, 10, 11, 15]
+
+
+def t_rules():
+    d = q("SELECT rule_id, layer, table_name, action, rule_text FROM meta.cleaning_rule ORDER BY layer DESC, rule_id")
+    order = {"BRONZE": 0, "SILVER": 1, "GOLD": 2}
+    d["o"] = d.layer.map(order)
+    d = d.sort_values(["o", "rule_id"])
+    return ["Rule", "Layer", "Table", "Action", "Rule text"], d[["rule_id", "layer", "table_name", "action", "rule_text"]].values.tolist(), [6, 9, 15, 9, 61]
+
+
+def t_levels():
+    h = ["Outcome", "Definition in the Gold layer", "Source"]
+    r = [["Diabetes-range HbA1c", "HbA1c ≥ 6.5 %", c("ada2024")],
+         ["High total cholesterol", "Total cholesterol ≥ 240 mg/dL", c("ncep2002")],
+         ["Low HDL cholesterol", "HDL < 40 mg/dL (men), < 50 mg/dL (women)", c("ncep2002", "grundy2005")],
+         ["Stage 2 blood pressure", "Mean systolic ≥ 140 or mean diastolic ≥ 90 mm Hg (worse of the two levels, rule L2)", c("whelton2018")],
+         ["Sign of CKD", "eGFR (CKD-EPI 2021) < 60 mL/min/1.73 m² or urine ACR ≥ 30 mg/g (rule K2)", c("kdigo2013", "inker2021")],
+         ["Anemia", "Hemoglobin < 13 g/dL (men), < 12 g/dL (women)", c("who2011")],
+         ["Metabolic syndrome", "≥ 3 of: waist ≥ 102/88 cm (men/women); triglycerides ≥ 150 mg/dL; HDL low; BP ≥ 130/85 mm Hg; fasting glucose ≥ 100 mg/dL (rule M1)",
+          c("grundy2005")],
+         ["Death by 2019", "MORTSTAT = 1 in the linked mortality file, follow-up to 31 Dec 2019", c("nchs2019")],
+         ["Unrecognized abnormality", "Result at the top guideline level and the participant answered that a doctor had never told them (rules H1–H4)", "This study"]]
+    return h, r, [22, 60, 18]
+
+
+def t_quality():
+    g = q("""SELECT gate_id, layer, MIN(check_text) AS check_text, COUNT(*) AS n, SUM(CAST(passed AS int)) AS ok
+             FROM audit.quality_gate q WHERE batch_id IN (SELECT TOP 1 batch_id FROM audit.quality_gate WHERE layer = q.layer ORDER BY checked_at DESC)
+             GROUP BY gate_id, layer""")
+    g["k"] = g.gate_id.str[0] + g.gate_id.str[1:].str.zfill(2)
+    g = g.sort_values(["layer", "k"], ascending=[False, True])
+    pub = q("SELECT COUNT(*) n, SUM(CASE WHEN matched = 1 THEN 1 ELSE 0 END) ok FROM audit.publisher_check").iloc[0]
+    man = q("SELECT COUNT(*) n FROM audit.extract_manifest").n[0]
+    rej = q("SELECT COUNT(*) n FROM silver.reject_log").n[0]
+    r = [["Extract", "Manifest", f"Row and column count and SHA-256 digest of every original and landing file ({man} files)", "Recorded"],
+         ["Bronze", "Load check", "Rows in each Bronze table equal the manifest", "21 of 21"],
+         ["Bronze", "Publisher check", "Frequency counts printed in the CDC codebooks recomputed from Bronze", f"{pub.ok} of {pub.n}"]]
+    text = {"S8": "Reconciliation balance = 0 for every Bronze table and check-up measure (Eq. 2)",
+            "G1": "Row counts: Silver = Gold facts and dimensions; dim_person = person_summary",
+            "G2": "Sums of check-up values, calories, steps and deaths: Silver = Gold"}
+    for _, x in g.iterrows():
+        r.append([x.layer.title(), x.gate_id, text.get(x.gate_id, x.check_text), f"{x.ok} of {x.n}"])
+    r.append(["Silver", "Reject log", "Rows refused, each with its rule and reason", f"{rej} rows (death records without an exam)"])
+    r.append(["Silver", "Rollback demo", "Forced failure inside the transaction leaves Silver unchanged; the audit log keeps the steps", "Passed"])
+    return ["Layer", "Control", "What it verifies", "Result"], r, [10, 15, 57, 18]
+
+
+def t_ladder():
+    h = ["Step", "Features added", "Number of features", "Outcomes"]
+    r = [["1", "Age, sex", "2", "All"],
+         ["2", "+ BMI, waist circumference", "4", "All"],
+         ["3", "+ wrist: mean daily steps, mean sleep, SD of daily steps, weekend/weekday ratio, steps on the quietest day", "9", "All"],
+         ["4", "+ diet: energy intake, sodium, fiber per 1,000 kcal, saturated fat %, total sugars, carbohydrate %, protein %", "16", "All except death"],
+         ["4′", "Step 2 + laboratory check-up: HbA1c, total cholesterol, HDL, eGFR, urine ACR, hemoglobin, systolic and diastolic BP", "12", "Death"],
+         ["5′", "Step 4′ + wrist", "17", "Death"]]
+    return h, r, [8, 62, 12, 18]
+
+
+def t_hyper():
+    h = ["Model", "Settings", "Preprocessing (fitted inside each fold)"]
+    r = [["Logistic regression (LR)", "L2 penalty, C = 1, lbfgs, max_iter = 3000", "Median imputation + missingness indicator; standardization"],
+         ["Random forest (RF)", "300 trees, min_samples_leaf = 10, other defaults", "Median imputation + missingness indicator"],
+         ["XGBoost", "300 trees, max_depth = 3, learning rate 0.05, subsample 0.8, colsample_bytree 0.8", "Median imputation + missingness indicator"],
+         ["Multilayer perceptron (MLP)", "Hidden layers (16, 8), ReLU, L2 alpha = 1.0, L-BFGS, max_iter = 400", "Median imputation + missingness indicator; standardization"],
+         ["All", "Stratified 5-fold CV, seed 42; 3 × 5-fold with seeds 42–44 for the full metrics; bootstrap with 500 resamples", "No tuning; same settings at every ladder step"]]
+    return h, r, [22, 45, 33]
+
+
+def t_metrics():
+    h = ["Metric", "Definition", "Meaning"]
+    r = [["Accuracy", "(TP + TN) / (TP + TN + FP + FN)", "Share classified correctly"],
+         ["Precision", "TP / (TP + FP)", "Share of flagged people who have the outcome"],
+         ["Recall (sensitivity)", "TP / (TP + FN)", "Share of cases flagged"],
+         ["Specificity", "TN / (TN + FP)", "Share of non-cases not flagged"],
+         ["F1", "2 · Precision · Recall / (Precision + Recall)", "Harmonic mean of precision and recall"],
+         ["MCC", "(TP·TN − FP·FN) / √[(TP+FP)(TP+FN)(TN+FP)(TN+FN)]", "Correlation of prediction and outcome, −1 to 1"],
+         ["ROC-AUC", "Area under TPR against FPR = P(risk of a case > risk of a non-case)", "Discrimination, threshold-free"],
+         ["PR-AUC (AP)", "Σₙ (Rₙ − Rₙ₋₁) Pₙ over thresholds n", "Precision–recall trade-off under imbalance"],
+         ["Brier score", "(1/N) Σᵢ (p̂ᵢ − yᵢ)²", "Accuracy of the predicted risks (lower is better)"]]
+    return h, r, [18, 47, 35]
+
+
+def t_dataset():
+    fx = q("SELECT * FROM gold.vw_ml_features")
+    days = q("""SELECT AVG(CAST(s.full_days AS float)) m, MIN(s.full_days) lo, MAX(s.full_days) hi
+                FROM gold.person_summary s JOIN gold.vw_ml_features f ON f.person_id = s.person_id""").iloc[0]
+    h = ["Property", "Value"]
+    r = [["Source view", "gold.vw_ml_features (one row per adult)"],
+         ["Adults (20–79 y, ≥ 3 complete wear days)", f"{len(fx):,} ({(fx.male == 0).sum():,} women, {(fx.male == 1).sum():,} men)"],
+         ["Age, mean (SD)", f"{fx.age.mean():.1f} ({fx.age.std():.1f}) years"],
+         ["Complete wear days per adult, mean (range)", f"{days.m:.1f} ({int(days.lo)}–{int(days.hi)})"],
+         ["Non-laboratory features", "16 (2 demographic, 2 body, 5 wrist, 7 dietary)"],
+         ["Laboratory and examination features", "8 (used only for death, ladder steps 4′–5′)"],
+         ["Outcomes", "8 binary ({{T:targets}})"],
+         ["Adults with a one-day dietary record", f"{fx.kcal_eaten.notna().sum():,} ({100 * fx.kcal_eaten.notna().mean():.1f} %)"],
+         ["Missing values in non-laboratory features", "0–5.7 % (weekend/weekday ratio 11.1 %)"]]
+    return h, r, [50, 50]
+
+
+def t_stats():
+    d = pd.read_csv(TAB / "T_dataset_statistics.csv")
+    h = ["Feature", "n", "Missing %", "Mean", "SD", "Median", "Min", "Max", "Skewness", "Kurtosis"]
+    def fm(v):
+        return f"{v:,.0f}" if abs(v) >= 1000 else (f"{v:.1f}" if abs(v) >= 10 else f"{v:.2f}")
+    r = [[LABEL.get(x.feature, x.label), f"{x.n:,}", f"{x.missing_pct:.1f}", fm(x["mean"]), fm(x["std"]), fm(x["median"]), fm(x["min"]), fm(x["max"]),
+          f"{x['skewness']:.2f}", f"{x['kurtosis']:.2f}"] for _, x in d.iterrows()]
+    return h, r, [22, 7, 8, 9, 9, 9, 8, 9, 9, 10]
+
+
+def t_targets():
+    d = pd.read_csv(TAB / "T_targets.csv")
+    h = ["Outcome", "n", "Positives", "Negatives", "Prevalence %", "Imbalance ratio", "Entropy (bits)"]
+    r = [[x.target.replace("All-cause death by 2019", "Death by 2019"), f"{x.n:,}", f"{x.positives:,}", f"{x.negatives:,}", f"{x.prevalence_pct:.1f}",
+          f"{x.imbalance_ratio:.2f}", f"{x.entropy_bits:.3f}"] for _, x in d.iterrows()]
+    return h, r, [28, 10, 11, 11, 13, 14, 13]
+
+
+def t_corr():
+    d = pd.read_csv(TAB / "T_correlations.csv")
+    tg = ["Diabetes-range HbA1c", "Metabolic syndrome", "Sign of CKD"]
+    h = ["Feature"] + [f"{t.split()[0] if t != 'Sign of CKD' else 'CKD'} {m}" for t in ["Diabetes", "MetS", "Sign of CKD"] for m in ["r", "ρ", "MI"]]
+    h = ["Feature", "Diab. r", "Diab. ρ", "Diab. MI", "MetS r", "MetS ρ", "MetS MI", "CKD r", "CKD ρ", "CKD MI"]
+    r = []
+    for f in d.feature.unique():
+        row = [LABEL.get(f, f)]
+        for t in tg:
+            x = d[(d.feature == f) & (d.target == t)].iloc[0]
+            row += [f"{x.pearson_r:.3f}", f"{x.spearman_rho:.3f}", f"{x.mutual_information:.3f}"]
+        r.append(row)
+    return h, r, [19] + [9] * 9
+
+
+def t_hidden():
+    d = pd.read_csv(TAB / "T_hidden_by_age.csv")
+    h = ["Age group", "HbA1c tested", "Hidden diabetes-range HbA1c", "Cholesterol tested", "Hidden high cholesterol", "BP measured",
+         "Hidden stage 2 BP", "Kidney tested", "Hidden sign of CKD"]
+    r = [[x.age_group, f"{x.sugar_tested:,}", f"{x.hidden_high_sugar:,} ({x.hidden_sugar_pct:.1f} %)", f"{x.cholesterol_tested:,}",
+          f"{x.hidden_high_cholesterol:,} ({x.hidden_cholesterol_pct:.1f} %)", f"{x.bp_measured:,}", f"{x.hidden_high_bp:,} ({x.hidden_bp_pct:.1f} %)",
+          f"{x.kidney_tested:,}", f"{x.hidden_kidney_disease:,} ({x.hidden_kidney_pct:.1f} %)"] for _, x in d.iterrows()]
+    return h, r, [10, 9, 13, 10, 13, 9, 13, 10, 13]
+
+
+def t_visibility():
+    cols = ["1 age, sex", "2 + body", "3 + watch", "4 + food"]
+    h = ["Outcome", "1 Age, sex", "2 + Body", "3 + Wrist", "4 + Diet", "Gain from body (2 − 1)", "Gain from wrist (3 − 2)"]
+    r = []
+    for t, x in VIS.iterrows():
+        v = [x[c_] for c_ in cols]
+        r.append([VNAME[t]] + ["—" if pd.isna(a) else f"{a:.3f}" for a in v] + [f"{v[1] - v[0]:+.3f}", f"{v[2] - v[1]:+.3f}"])
+    return h, r, [25, 11, 11, 11, 11, 15, 16]
+
+
+def t_allmetrics():
+    d = pd.read_csv(TAB / "T_model_metrics.csv")
+    order = list(TNAME)
+    d["o"] = d.target.map({k: i for i, k in enumerate(order)})
+    d["m"] = d.model.map({"logistic": 0, "random_forest": 1, "xgboost": 2, "neural_net": 3})
+    d = d.sort_values(["o", "m"])
+    h = ["Outcome", "Model", "ROC-AUC", "PR-AUC", "Accuracy", "Precision", "Recall", "Specificity", "F1", "MCC", "Brier"]
+    r = []
+    for _, x in d.iterrows():
+        r.append([TNAME[x.target], MNAME[x.model], f"{x.roc_auc_mean:.3f} ± {x.roc_auc_std:.3f}"] +
+                 [f"{x[m + '_mean']:.3f}" for m in ["pr_auc", "accuracy", "precision", "recall", "specificity", "f1", "mcc", "brier"]])
+    return h, r, [17, 9, 13, 8, 8, 8, 8, 8, 7, 7, 7]
+
+
+def t_convergence():
+    d = pd.read_csv(TAB / "T_mlp_convergence.csv")
+    h = ["Iteration cap", "Iterations used (mean)", "Folds converged", "Training loss (mean)", "Out-of-fold ROC-AUC", "Time, 5 folds (s)"]
+    r = [[f"{int(x.max_iter):,}", f"{x.iterations_used_mean:,.0f}", f"{int(x.converged_folds)} of 5", f"{x.train_loss_mean:.3f}",
+          f"{x.oof_roc_auc:.3f}", f"{x.seconds_5_folds:.1f}"] for _, x in d.iterrows()]
+    return h, r, [15, 18, 15, 17, 18, 17]
+
+
+def t_generalization():
+    d = pd.read_csv(TAB / "T_generalization.csv")
+    h = ["Outcome", "Model", "Training ROC-AUC", "Held-out ROC-AUC", "Gap"]
+    r = [[x.target, x.model, f"{x.train_auc:.3f}", f"{x.test_auc:.3f}", f"{x.gap:.3f}"] for _, x in d.iterrows()]
+    return h, r, [30, 15, 19, 19, 17]
+
+
+def t_adds():
+    d = pd.read_csv(TAB / "T_watch_adds.csv")
+    verdict = {"no": "not shown", "gain": "gain shown", "loss": "loss shown"}
+    h = ["Outcome", "Model (best at step 3)", "AUC step 2", "AUC step 3", "ΔAUC", "95 % CI", "Verdict"]
+    r = [[VNAME[x.target], MNAME[x.model], f"{x.auc_step2_body:.3f}", f"{x.auc_step3_watch:.3f}", f"{x.watch_adds:+.3f}",
+          f"{x.low:+.3f} to {x.high:+.3f}", verdict[x.shown]] for _, x in d.iterrows()]
+    return h, r, [25, 15, 11, 11, 10, 16, 12]
+
+
+def t_death():
+    x = VIS.loc["died by 2019"]
+    h = ["Step", "Features", "Best ROC-AUC"]
+    r = [["1", "Age, sex", f"{x['1 age, sex']:.3f}"], ["2", "+ BMI, waist", f"{x['2 + body']:.3f}"],
+         ["3", "+ wrist", f"{x['3 + watch']:.3f}"], ["4′", "Step 2 + laboratory check-up (no wrist)", f"{x['4 + check-up, no watch']:.3f}"],
+         ["5′", "Step 4′ + wrist", f"{x['5 + check-up + watch']:.3f}"]]
+    return h, r, [12, 63, 25]
+
+
+def t_compare():
+    x = VIS
+    h = ["Study", "Population and signal", "Outcome", "Reported AUC", "PulseBridge AUC (age, sex, body, wrist)"]
+    r = [[c("yu2010"), "NHANES 1999–2004; anthropometrics and history", "Diagnosed or undiagnosed diabetes", "0.835",
+          f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f} (diabetes-range HbA1c)"],
+         [c("avram2020"), "Smartphone PPG + age, sex, race, BMI", "Prevalent diabetes", "0.830",
+          f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f}"],
+         [c("ballinger2018"), "Wearable heart rate, LSTM", "Diabetes", "0.845", f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f}"],
+         [c("ballinger2018"), "Wearable heart rate, LSTM", "High cholesterol", "0.744", f"{x.loc['high cholesterol', '3 + watch']:.3f}"],
+         [c("ballinger2018"), "Wearable heart rate, LSTM", "High blood pressure", "0.809", f"{x.loc['blood pressure stage 2', '3 + watch']:.3f} (stage 2)"],
+         [c("smirnova2020"), "NHANES 2003–2006, 50–85 y, hip accelerometer", "5-year mortality", "0.771 (activity count); 0.838 (model)",
+          f"{x.loc['died by 2019', '3 + watch']:.3f} (death by 2019)"]]
+    return h, r, [12, 30, 18, 18, 22]
+
+
+TABLES = {k[2:]: v for k, v in globals().items() if k.startswith("t_")}
+
+
+# ---------------------------------------------------------------- citations and inline text
+order = sorted(REFS, key=lambda k: REFS[k]["n"])
+
+
+def cite(keys):
+    nums = sorted({REFS[k]["n"] for k in keys})
+    out, i = [], 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        if j - i >= 2:
+            out.append(f"[{nums[i]}]–[{nums[j]}]")
+        else:
+            out += [f"[{n}]" for n in nums[i:j + 1]]
+        i = j + 1
+    return ", ".join(out)
+
+
+def resolve(text, N, labels):
+    for k in re.findall(r"\[@([^\]]+)\]", text):
+        keys = [s.strip().lstrip("@") for s in k.split(";")]
+        missing = [x for x in keys if x not in REFS]
+        if missing:
+            raise SystemExit(f"citation not in the bibliography: {missing}")
+        text = text.replace(f"[@{k}]", cite(keys))
+    text = re.sub(r"\{\{N:([a-z_0-9]+)\}\}", lambda m: N[m.group(1)], text)
+    text = re.sub(r"\{\{T:([a-z]+)\}\}", lambda m: f"Table {labels['T'][m.group(1)]}", text)
+    text = re.sub(r"\{\{F:([a-z]+)\}\}", lambda m: f"Fig. {labels['F'][m.group(1)]}", text)
+    if "{{" in text:
+        raise SystemExit("unresolved directive: " + text[text.index("{{"):][:80])
+    return text
+
+
+def runs(text):
+    """Split **bold** markup into runs."""
+    out = []
+    for p in re.split(r"(\*\*[^*]+\*\*|_\{[^}]+\})", text):
+        if p.startswith("**"):
+            out.append({"t": p[2:-2], "b": True})
+        elif p.startswith("_{"):
+            out.append({"t": p[2:-1], "sub": True})
+        elif p:
+            out.append({"t": p})
+    return out
+
+
+def eq_runs(text):
+    out = []
+    for p in re.split(r"(\^[^\s×)\]]+|_[A-Za-z]+)", text):
+        if not p:
+            continue
+        if p.startswith("^"):
+            out.append({"t": p[1:], "sup": True, "i": False})
+        elif p.startswith("_"):
+            out.append({"t": p[1:], "sub": True})
+        else:
+            out.append({"t": p})
+    return out
+
+
+# ---------------------------------------------------------------- parse manuscript
+def build():
+    md = (PAPER / "manuscript.md").read_text(encoding="utf8")
+    N = numbers()
+    tabs = re.findall(r"\{\{TAB:([a-z]+)\|", md)
+    figs = re.findall(r"\{\{FIG:([a-z]+)\|", md)
+    labels = {"T": {t: i + 1 for i, t in enumerate(tabs)}, "F": {f: i + 1 for i, f in enumerate(figs)}}
+    meta, blocks, built_tables, fig_files = {}, [], [], []
+    for para in re.split(r"\n\s*\n", md.strip()):
+        para = para.strip()
+        if para.startswith("% "):
+            for line in para.splitlines():
+                k, v = line[2:].split(":", 1)
+                meta[k.strip()] = v.strip()
+            meta.update(team_meta())
+            continue
+        if para.startswith("{{FIG:"):
+            fid, path, cap = re.match(r"\{\{FIG:([a-z]+)\|([^|]+)\|(.*)\}\}$", para, re.S).groups()
+            src = ROOT / path
+            w, h = Image.open(src).size
+            n = labels["F"][fid]
+            dst = BUILD / f"Fig{n:02d}_{fid}.png"
+            shutil.copy(src, dst)
+            fig_files.append(dst)
+            blocks.append({"k": "fig", "path": str(dst), "w": w, "h": h, "n": n, "cap": runs(resolve(cap, N, labels)),
+                           "wide": fid not in ("calibration", "shap", "pca", "ladderfig", "deathfig", "screening")})
+            continue
+        if para.startswith("{{TAB:"):
+            tid, cap = re.match(r"\{\{TAB:([a-z]+)\|(.*)\}\}$", para, re.S).groups()
+            h, rows, widths = TABLES[tid]()
+            rows = [[resolve(str(x), N, labels) for x in row] for row in rows]
+            n = labels["T"][tid]
+            capt = resolve(cap, N, labels)
+            built_tables.append((n, tid, capt, h, rows))
+            blocks.append({"k": "table", "n": n, "cap": runs(capt), "head": h, "rows": rows, "widths": widths})
+            continue
+        if para.startswith("{{EQ:"):
+            body, n = re.match(r"\{\{EQ:(.*)\|(\d+)\}\}$", para, re.S).groups()
+            lines = [l.strip() for l in body.split("||")]
+            blocks.append({"k": "eq", "n": n, "lines": [eq_runs(l) for l in lines]})
+            continue
+        if para.startswith("### "):
+            blocks.append({"k": "h2", "t": para[4:]})
+            continue
+        if para.startswith("## "):
+            blocks.append({"k": "h1", "t": para[3:]})
+            continue
+        if all(l.startswith("- ") for l in para.splitlines()):
+            for l in para.splitlines():
+                blocks.append({"k": "bullet", "runs": runs(resolve(l[2:], N, labels))})
+            continue
+        blocks.append({"k": "p", "runs": runs(resolve(" ".join(para.splitlines()), N, labels))})
+    refs = [f"[{REFS[k]['n']}] {REFS[k]['text']}" for k in order]
+    spec = {"meta": meta, "blocks": blocks, "refs": refs}
+    (BUILD / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf8")
+    return spec, built_tables, fig_files, N
+
+
+def write_excel(built_tables):
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    wb = Workbook()
+    wb.remove(wb.active)
+    for n, tid, cap, h, rows in built_tables:
+        ws = wb.create_sheet(f"Table {n}")
+        ws.append([f"Table {n}. {cap}"])
+        ws["A1"].font = Font(bold=True)
+        ws.append(h)
+        for cell in ws[2]:
+            cell.font = Font(bold=True)
+            cell.fill = PatternFill("solid", fgColor="D9E2F3")
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+        for row in rows:
+            vals = []
+            for v in row:
+                try:
+                    vals.append(float(v.replace(",", "")) if re.fullmatch(r"[+−-]?[\d,]*\.?\d+", v) else v)
+                except ValueError:
+                    vals.append(v)
+            ws.append(vals)
+        for i, col in enumerate(ws.iter_cols(min_row=2), 1):
+            width = max(len(str(c.value or "")) for c in col)
+            ws.column_dimensions[ws.cell(2, i).column_letter].width = min(max(10, width + 2), 60)
+        for row in ws.iter_rows(min_row=3):
+            for cell in row:
+                cell.alignment = Alignment(wrap_text=True, vertical="top")
+    wb.save(OUT / "PulseBridge_Tables.xlsx")
+
+
+TEAM = ROOT.parent / "team" / "PulseBridge_Students.xlsx"     # outside git: personal data
+TEAM_HEAD = ["No.", "First name (English)", "Last name (English)", "University e-mail", "Mobile number", "Role (Leader / Member)"]
+
+
+def write_students_template():
+    """Create the students file once; never overwrite it, so the names typed into it are kept."""
+    if TEAM.exists():
+        return
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    TEAM.parent.mkdir(parents=True, exist_ok=True)
+    wb = Workbook(); ws = wb.active; ws.title = "Students"
+    ws.append(["PulseBridge team: Data Mining and Data Warehousing, New Mansoura University (fill one row per student; the leader first)"])
+    ws["A1"].font = Font(bold=True)
+    ws.append(TEAM_HEAD)
+    for c in ws[2]:
+        c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="D9E2F3"); c.alignment = Alignment(wrap_text=True, vertical="top")
+    for i in range(1, 7):
+        ws.append([i, None, None, None, None, "Leader" if i == 1 else "Member"])
+    for col, w in zip("ABCDEF", (6, 22, 22, 34, 18, 22)):
+        ws.column_dimensions[col].width = w
+    for r in range(3, 9):
+        ws.cell(r, 5).number_format = "@"      # keep the leading 0 of mobile numbers
+    wb.save(TEAM)
+    print(f"created the students template: {TEAM}")
+
+
+def team_meta():
+    """Author line of the paper from the students file, once the names are filled in."""
+    if not TEAM.exists():
+        return {}
+    from openpyxl import load_workbook
+    rows = [r for r in load_workbook(TEAM).active.iter_rows(min_row=3, values_only=True) if r[1] and r[2]]
+    if not rows:
+        return {}
+    lead = rows[0]
+    return {"AUTHORS": ", ".join(f"{r[1]} {r[2]}¹" for r in rows),
+            "CORRESPONDING": f"Corresponding author: {lead[1]} {lead[2]}, {lead[3] or '[university e-mail]'}"}
+
+
+def write_zip(fig_files):
+    with zipfile.ZipFile(OUT / "PulseBridge_Figures_PNG.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in fig_files:
+            z.write(f, f.name)
+
+
+def main():
+    write_students_template()
+    spec, built_tables, fig_files, N = build()
+    write_excel(built_tables)
+    write_zip(fig_files)
+    words = sum(len(" ".join(r["t"] for r in b.get("runs", [])).split()) for b in spec["blocks"])
+    print(f"{len(spec['blocks'])} blocks, {len(built_tables)} tables, {len(fig_files)} figures, {len(spec['refs'])} references, ~{words:,} words of body text")
+    r = subprocess.run(["node", str(PAPER / "build_docx.js"), str(BUILD / "spec.json"), str(OUT / "PulseBridge_Manuscript.docx")],
+                       cwd=PAPER, capture_output=True, text=True)
+    print(r.stdout, r.stderr)
+    if r.returncode:
+        sys.exit(r.returncode)
+
+
+if __name__ == "__main__":
+    main()

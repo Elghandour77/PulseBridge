@@ -1,0 +1,56 @@
+﻿[
+    {
+        "key":  "sakib2022",
+        "title":  "A Novel Approach on Machine Learning based Data Warehousing for Intelligent Healthcare Services",
+        "year":  2022,
+        "author":  "Sakib"
+    },
+    {
+        "key":  "wang2015prov",
+        "title":  "Big data provenance: Challenges, state of the art and opportunities",
+        "year":  2015,
+        "author":  "Wang"
+    },
+    {
+        "key":  "tang2019sac",
+        "title":  "SAC: A System for Big Data Lineage Tracking",
+        "year":  2019,
+        "author":  "Tang"
+    },
+    {
+        "key":  "akhlaghi2021",
+        "title":  "Toward Long-Term and Archivable Reproducibility",
+        "year":  2021,
+        "author":  "Akhlaghi"
+    },
+    {
+        "key":  "breiman2001",
+        "title":  "Random Forests",
+        "year":  2001,
+        "author":  "Breiman"
+    },
+    {
+        "key":  "grundy2005",
+        "title":  "Diagnosis and Management of the Metabolic Syndrome: An American Heart Association/National Heart, Lung, and Blood Institute Scientific Statement",
+        "year":  2005,
+        "author":  "Grundy"
+    },
+    {
+        "key":  "whelton2018",
+        "title":  "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines",
+        "year":  2017,
+        "author":  "Whelton"
+    },
+    {
+        "key":  "kdigo2013",
+        "title":  "Chapter 1: Definition and classification of CKD",
+        "year":  2012,
+        "author":  ""
+    },
+    {
+        "key":  "koffman2024",
+        "title":  "Minute level step counts and physical activity data from the National Health and Nutrition Examination Survey (NHANES) 2011-2014",
+        "year":  2025,
+        "author":  "Koffman"
+    }
+]
