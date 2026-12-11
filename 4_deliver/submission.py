@@ -357,7 +357,7 @@ def main():
         if pdf.exists():
             copy(pdf, d["13_Reference_PDFs"] / name); have += 1
         ref_rows.append({"number": num, "key": key, "reference": refs[key]["text"], "doi": csl[key].get("DOI", ""),
-                         "pdf": name if pdf.exists() else "not included (paywalled or not a downloadable paper: open the DOI through the university library)"})
+                         "pdf": name if pdf.exists() else "not included: open https://doi.org/" + csl[key].get("DOI", "") + " in a browser (through the university library if paywalled)"})
     with open(d["13_Reference_PDFs"] / "Reference_List.csv", "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(ref_rows[0])); w.writeheader(); w.writerows(ref_rows)
     if have < len(refs):
@@ -374,8 +374,12 @@ def main():
         copy(TEAM, d["17_Students_Excel"] / TEAM.name)
         from openpyxl import load_workbook
         ws = load_workbook(TEAM).active
-        if not any(ws.cell(r, 2).value for r in range(3, ws.max_row + 1)):
+        head = [c.value for c in ws[2]]
+        team = [dict(zip(head, r)) for r in ws.iter_rows(min_row=3, values_only=True) if r[1]]
+        if not team:
             todo.append(f"17_Students_Excel: the names are not filled in yet ({TEAM})")
+        elif any(not t.get(c) for t in team for c in ("University e-mail", "Mobile number")):
+            todo.append(f"17_Students_Excel: an e-mail or mobile number is missing ({TEAM})")
     else:
         problems.append(f"{TEAM} is missing: run 9_paper/build_paper.py once to create the template")
     check = ["# PulseBridge: checklist of the deliverables", "", "| # | Deliverable | Folder | Status |", "|---|---|---|---|"]

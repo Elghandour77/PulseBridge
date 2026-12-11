@@ -1,6 +1,6 @@
 % TITLE: Can a Wrist Accelerometer See the Annual Check-Up? A Lineage-Preserving Medallion Data Warehouse and Machine-Learning Evaluation Linking Wearable Activity, Clinical Markers, Diet, and Mortality in NHANES 2013–2014
-% AUTHORS: [Author 1 First Last]¹, [Author 2 First Last]¹, [Author 3 First Last]¹, [Supervisor Name]¹
-% AFFILIATION: ¹[Faculty / Department], New Mansoura University, New Mansoura, Egypt
+% AUTHORS: [Author 1 First Last]¹, [Author 2 First Last]¹, [Author 3 First Last]¹, Omar Elzeki¹
+% AFFILIATION: ¹Department of Cybersecurity Engineering, Faculty of Computer Science and Engineering, New Mansoura University, New Mansoura, Egypt
 % CORRESPONDING: Corresponding author: [name], [university e-mail]
 
 ## Abstract
@@ -293,4 +293,4 @@ This study integrated five public sources into a lineage-preserving medallion wa
 
 **Funding.** This research received no external funding.
 
-**Author contributions.** [To be completed by the authors.]
+**Author contributions.** Following the CRediT taxonomy: Abdelrahman Mohamed Mohamed Elghandour: conceptualization, methodology, software, data curation, formal analysis, investigation, validation, visualization, writing (original draft), writing (review and editing), and project administration. Ahmed Reda Fayed: writing (original draft) and visualization. Omar Elzeki: supervision.

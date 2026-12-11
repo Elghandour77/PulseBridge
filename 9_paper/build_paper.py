@@ -421,7 +421,7 @@ def build():
             for line in para.splitlines():
                 k, v = line[2:].split(":", 1)
                 meta[k.strip()] = v.strip()
-            meta.update(team_meta())
+            meta.update(team_meta(meta))
             continue
         if para.startswith("{{FIG:"):
             fid, path, cap = re.match(r"\{\{FIG:([a-z]+)\|([^|]+)\|(.*)\}\}$", para, re.S).groups()
@@ -497,7 +497,8 @@ def write_excel(built_tables):
 
 
 TEAM = ROOT.parent / "team" / "PulseBridge_Students.xlsx"     # outside git: personal data
-TEAM_HEAD = ["No.", "First name (English)", "Last name (English)", "University e-mail", "Mobile number", "Role (Leader / Member)"]
+TEAM_HEAD = ["No.", "First name (English)", "Last name (English)", "Full name (English)", "Student ID", "University e-mail", "Mobile number",
+             "Role (Leader / Member)"]
 
 
 def write_students_template():
@@ -514,26 +515,33 @@ def write_students_template():
     for c in ws[2]:
         c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="D9E2F3"); c.alignment = Alignment(wrap_text=True, vertical="top")
     for i in range(1, 7):
-        ws.append([i, None, None, None, None, "Leader" if i == 1 else "Member"])
-    for col, w in zip("ABCDEF", (6, 22, 22, 34, 18, 22)):
+        ws.append([i] + [None] * 6 + ["Leader" if i == 1 else "Member"])
+    for col, w in zip("ABCDEFGH", (6, 20, 20, 40, 14, 38, 18, 22)):
         ws.column_dimensions[col].width = w
     for r in range(3, 9):
-        ws.cell(r, 5).number_format = "@"      # keep the leading 0 of mobile numbers
+        for c in (5, 7):
+            ws.cell(r, c).number_format = "@"  # text: keep student IDs and the leading 0 of mobile numbers
     wb.save(TEAM)
     print(f"created the students template: {TEAM}")
 
 
-def team_meta():
-    """Author line of the paper from the students file, once the names are filled in."""
+def team_meta(meta):
+    """Author line of the paper from the students file, once the names are filled in (placeholders such as the supervisor are kept)."""
     if not TEAM.exists():
         return {}
     from openpyxl import load_workbook
-    rows = [r for r in load_workbook(TEAM).active.iter_rows(min_row=3, values_only=True) if r[1] and r[2]]
+    ws = load_workbook(TEAM).active
+    head = [c.value for c in ws[2]]
+    rows = [dict(zip(head, r)) for r in ws.iter_rows(min_row=3, values_only=True)]
+    rows = [r for r in rows if r.get("First name (English)") and r.get("Last name (English)")]
     if not rows:
         return {}
+    rows.sort(key=lambda r: str(r.get("Role (Leader / Member)", "")).lower() != "leader")
+    name = lambda r: r.get("Full name (English)") or f'{r["First name (English)"]} {r["Last name (English)"]}'
+    keep = [a.strip() for a in meta.get("AUTHORS", "").split(",") if not a.strip().startswith("[Author")]   # the supervisor stays last
     lead = rows[0]
-    return {"AUTHORS": ", ".join(f"{r[1]} {r[2]}¹" for r in rows),
-            "CORRESPONDING": f"Corresponding author: {lead[1]} {lead[2]}, {lead[3] or '[university e-mail]'}"}
+    return {"AUTHORS": ", ".join([f"{name(r)}¹" for r in rows] + keep),
+            "CORRESPONDING": f"Corresponding author: {name(lead)}, {lead.get('University e-mail') or '[university e-mail]'}"}
 
 
 def write_zip(fig_files):
