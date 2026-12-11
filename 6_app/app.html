@@ -204,6 +204,48 @@ a:hover { text-decoration: underline; }
 .fg .n { font: 700 26px/30px var(--font-display); } .fg .u { font-size: 13px; color: var(--label2); } .fg .l { font-weight: 600; font-size: 15px; } .fg .s { font-size: 12px; color: var(--label2); }
 .meals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .meal { background: var(--card2); border-radius: 14px; padding: 12px; display: grid; gap: 4px; font-size: 14px; align-content: start; }
+/* the doctor sheet: a paper preview on screen, the only thing printed */
+.sheetcard .cta { display: inline-flex; gap: 8px; align-items: center; justify-content: center; }
+#sheet { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.5); overflow: auto; padding: 16px; }
+#sheet .bar { max-width: 210mm; margin: 0 auto 12px; display: flex; gap: 8px; align-items: center; }
+#sheet .bar .cta { width: auto; padding-inline: 20px; min-height: 44px; }
+#sheet .bar .lang { background: #fff; color: #000; min-height: 44px; }
+.paper { background: #fff; color: #111; max-width: 210mm; min-height: 270mm; margin: 0 auto; padding: 12mm; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+         font: 10.5px/1.4 var(--font); letter-spacing: 0; display: grid; gap: 10px; align-content: start; }
+.paper .ph { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 6px; }
+.paper h2 { font: 700 19px/24px var(--font-display); margin: 0; }
+.paper .ph p { margin: 2px 0 0; color: #555; }
+.paper .brand2 { font-weight: 700; color: #007AFF; font-size: 13px; }
+.paper .strip { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; background: #F2F2F7; border-radius: 6px; padding: 8px 10px; }
+.paper .strip div { display: grid; gap: 2px; }
+.paper .pcols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+.paper h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin: 8px 0 4px; color: #007AFF; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+.paper[lang="ar"] h3 { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.paper table { width: 100%; border-collapse: collapse; }
+.paper th { text-align: start; font-weight: 600; color: #555; border-bottom: 1px solid #ccc; padding: 2px 4px; }
+.paper td { padding: 2px 4px; border-bottom: .5px solid #e5e5e5; vertical-align: top; }
+.paper td.nm { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.paper small, .paper .small { color: #555; font-size: 9.5px; }
+.paper p { margin: 2px 0; }
+.paper .lv { white-space: nowrap; font-weight: 600; }
+.paper td:last-child small { white-space: nowrap; }
+.paper .lv i { display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-inline-end: 4px; background: #999; }
+.paper .lv.s0 i { background: #34C759; } .paper .lv.s1 i { background: #FF9500; } .paper .lv.s2 i, .paper .lv.s3 i { background: #FF3B30; }
+.paper .lv.s3 { text-decoration: underline; }
+.paper .qs { margin: 0; padding-inline-start: 18px; display: grid; gap: 3px; font-size: 11px; }
+.paper .notes { height: 60px; background: repeating-linear-gradient(transparent 0 19px, #ccc 19px 20px); }
+.paper .pf { border-top: 1px solid #ccc; padding-top: 6px; color: #555; font-size: 9px; }
+@media (max-width: 700px) { .paper { padding: 6mm; } .paper .pcols, .paper .strip { grid-template-columns: 1fr; } }
+@media print {
+  @page { size: A4; margin: 9mm; }
+  html, body { background: #fff !important; }
+  body > .app { display: none !important; }
+  #sheet { position: static; background: none; padding: 0; overflow: visible; }
+  #sheet .bar { display: none; }
+  .paper { box-shadow: none; padding: 0; max-width: none; min-height: 0; border-radius: 0; }
+  .paper .pcols { grid-template-columns: 1.25fr 1fr; } .paper .strip { grid-template-columns: 1fr 2fr; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 details summary { cursor: pointer; color: var(--blue); font-size: 15px; padding: 4px 0; }
 details .group { margin-top: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -228,6 +270,7 @@ details .group { margin-top: 8px; }
     </section>
   </div></main>
 </div>
+<div id="sheet" hidden role="dialog" aria-modal="true"></div>
 <script>
 const D = /*__DATA__*/null;
 const T = {
@@ -572,7 +615,8 @@ Object.assign(ICON, {
   results: ICON.check,
   activity: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
   food: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5V13H17"/></g></svg>',
-  study: ICON.findings
+  study: ICON.findings,
+  doc: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></g></svg>'
 });
 
 // the lab results a person can type: key in S, measure in meta.measure and silver.guideline
@@ -835,6 +879,9 @@ function renderResults() {
     <button class="tile" type="button" data-go="activity"><span class="t">${L.tile.who}</span><span class="n">${ex.rows.length ? fmt(Math.round(Math.min(999, 100 * ex.modEq / 150))) + "%" : "—"}</span><span class="t">${ex.rows.length ? L.tile.ofWho : L.addWork}</span></button>
     <button class="tile" type="button" data-go="food"><span class="t">${L.tile.kcal}</span><span class="n">${en ? fmt(en.target) : "—"}</span><span class="t">${en ? L.tile.kcalU : L.tile.noBody}</span></button>
     <button class="tile" type="button" data-go="results" data-jump="labs"><span class="t">${L.tile.flagged}</span><span class="n">${labs.length ? flagged : "—"}</span><span class="t">${labs.length ? L.tile.ofLabs(labs.length) : L.tile.noLabs}</span></button></div>`;
+  // the doctor sheet
+  out += `<div class="card sheetcard"><div><div class="eyebrow">${L.sheetBtn}</div><p class="body2">${L.sheetLede}</p></div>
+    <button class="cta" type="button" data-sheet="1">${ICON.doc}${L.sheetBtn}</button></div>`;
   // what to do
   out += `<div class="card hero"><div class="eyebrow">${L.actions}</div><ol class="acts">${topActions(L, R, en, ex, ms, km, labs).map(([k, txt, go], i) =>
     `<li><button type="button" class="actbtn" data-go="${go}"><span class="num ${k}">${i + 1}</span><span>${esc(txt)}</span><span class="chev" aria-hidden="true">›</span></button></li>`).join("")}</ol></div>`;
@@ -1143,6 +1190,108 @@ document.addEventListener("change", async e => {
   }
   save(); renderMe(); if (calc) renderOut();
 });
+// ---- the doctor sheet: one A4 page, previewed on screen, printed or saved as PDF
+Object.assign(T.en, {
+  sheetBtn: "Sheet for your doctor", sheetLede: "One page with everything you entered, read with the guidelines, and the questions to ask. Print it or save it as a PDF.",
+  print: "Print or save as PDF", close: "Close",
+  sh: { title: "Health summary for my doctor", made: d => `Made with PulseBridge on ${d}`, person: "Me", body: "Body", watch: "Watch and activity", told: "A doctor told me I have",
+        labs: "Lab results", derived: "Read together", model: "Screening by the study models", ask: "Questions for my doctor", notes: "Doctor's notes",
+        test: "Test", value: "Value", level: "Level", ref: "Guideline", area: "Problem", chance: "Chance", vsAvg: "× average", aucH: "ROC-AUC",
+        none: "No lab results entered.", noModel: "Add age and sex to score.", known: "known", steps: "Steps a day", target: "target", sleep: "Sleep a night",
+        level2: "Activity level", who: "WHO minutes a week", strength: "Strength days a week", workouts: "Workouts", noWorkouts: "none entered", kcal: "Daily calorie target",
+        egfr: "eGFR (CKD-EPI 2021)", kidney: "KDIGO kidney map", mets: "Metabolic syndrome (rule M1)", signsOf: n => `${n} of 5 signs`,
+        qLab: (l, v, lv) => `My ${l} is ${v} (${lv}). What should I do next?`, qMets: n => `I have ${n} of the 5 metabolic syndrome signs. What is my plan?`,
+        qMetsMiss: "Which tests would complete my metabolic syndrome check?", qKidney: r => `My kidney map reads "${r}". Do I need kidney follow-up?`,
+        qTest: t => `Should I have ${t}?`, qUnsure: c => `I am not sure whether I was told I have ${c}. Can we check?`,
+        qActive: "Is it safe for me to build up to 150 minutes of moderate activity a week?", qKcal: k => `Is about ${k} kcal a day a good target for me?`,
+        qNone: "Is there anything I should test for at my age?",
+        foot: "PulseBridge is a student study tool built on NHANES 2013-2014 and is not a diagnosis. Model chances are screening estimates learned from 3,000 US adults (ROC-AUC shown: 0.5 = chance, 1 = perfect). Levels: ADA 2024, NCEP ATP III, AHA/ACC 2017, KDIGO 2012, WHO 2011, Grundy 2005." },
+  labRef: { sugar_hba1c: "ADA 2024", fasting_sugar: "ADA 2024", cholesterol: "NCEP ATP III", ldl: "NCEP ATP III", hdl: "Grundy 2005", triglycerides: "NCEP ATP III",
+            systolic_bp: "AHA/ACC 2017", diastolic_bp: "AHA/ACC 2017", egfr: "KDIGO 2012", urine_acr: "KDIGO 2012", hemoglobin: "WHO 2011", bmi: "WHO", waist: "Grundy 2005" },
+  bodyLvl: { underweight: "Underweight", overweight: "Overweight", obese: "Obese" },
+  labShort: { hba1c: "HbA1c", fasting: "Fasting sugar", cholv: "Total cholesterol", ldl: "LDL cholesterol", hdl: "HDL cholesterol", trig: "Triglycerides",
+              sbp: "BP, top number", dbp: "BP, bottom number", egfr: "eGFR", acr: "Urine albumin (ACR)", hgb: "Hemoglobin" }
+});
+Object.assign(T.ar, {
+  sheetBtn: "ورقة لدكتورك", sheetLede: "صفحة واحدة فيها كل اللي كتبته متقري بالإرشادات، والأسئلة اللي تسألها. اطبعها أو احفظها PDF.",
+  print: "اطبع أو احفظ PDF", close: "اقفل",
+  sh: { title: "ملخص صحتي للدكتور", made: d => `معمول بـ PulseBridge يوم ${d}`, person: "أنا", body: "الجسم", watch: "الساعة والنشاط", told: "دكتور قالي إن عندي",
+        labs: "نتايج التحاليل", derived: "متقري مع بعض", model: "فحص بموديلات الدراسة", ask: "أسئلة لدكتوري", notes: "ملاحظات الدكتور",
+        test: "التحليل", value: "القيمة", level: "المستوى", ref: "الإرشاد", area: "المشكلة", chance: "الاحتمال", vsAvg: "× المتوسط", aucH: "ROC-AUC",
+        none: "مفيش تحاليل مكتوبة.", noModel: "اكتب السن والجنس عشان نحسب.", known: "معروف", steps: "الخطوات في اليوم", target: "الهدف", sleep: "النوم في الليلة",
+        level2: "مستوى النشاط", who: "دقايق WHO في الأسبوع", strength: "أيام تقوية العضلات", workouts: "التمارين", noWorkouts: "مفيش", kcal: "هدف السعرات في اليوم",
+        egfr: "eGFR (CKD-EPI 2021)", kidney: "خريطة KDIGO للكلى", mets: "متلازمة الأيض (قاعدة M1)", signsOf: n => `${n} من 5 علامات`,
+        qLab: (l, v, lv) => `${l} عندي ${v} (${lv}). أعمل إيه بعد كده؟`, qMets: n => `عندي ${n} من 5 علامات لمتلازمة الأيض. إيه الخطة؟`,
+        qMetsMiss: "أنهي تحاليل تكمّل فحص متلازمة الأيض؟", qKidney: r => `خريطة الكلى عندي "${r}". محتاج متابعة للكلى؟`,
+        qTest: t => `هل أعمل ${t}؟`, qUnsure: c => `مش متأكد إذا كان اتقالي إن عندي ${c}. ممكن نتأكد؟`,
+        qActive: "هل آمن إني أوصل تدريجياً لـ 150 دقيقة نشاط متوسط في الأسبوع؟", qKcal: k => `هل حوالي ${k} سعر في اليوم هدف مناسب ليّ؟`,
+        qNone: "فيه تحاليل المفروض أعملها في سني؟",
+        foot: "PulseBridge أداة دراسة لطلاب مبنية على NHANES 2013-2014، ومش تشخيص. احتمالات الموديلات تقديرات فحص اتعلمت من 3,000 بالغ أمريكي (ROC-AUC مكتوب: 0.5 = صدفة، 1 = مثالي). المستويات: ADA 2024، NCEP ATP III، AHA/ACC 2017، KDIGO 2012، WHO 2011، Grundy 2005." },
+  labRef: T.en.labRef,
+  bodyLvl: { underweight: "نحافة", overweight: "زيادة وزن", obese: "سمنة" },
+  labShort: { hba1c: "السكر التراكمي HbA1c", fasting: "السكر صايم", cholv: "الكوليسترول الكلي", ldl: "الكوليسترول الضار LDL", hdl: "الكوليسترول النافع HDL", trig: "الدهون الثلاثية",
+              sbp: "الضغط، الرقم الكبير", dbp: "الضغط، الرقم الصغير", egfr: "كفاءة الكلى eGFR", acr: "الزلال في البول ACR", hgb: "الهيموجلوبين" }
+});
+const MEAS = Object.fromEntries(BLOOD.map(b => [b.k, b.m])); MEAS.egfr = "egfr";
+function sheetHTML() {
+  const L = t(), H = L.sh, labs = labResults(), en = energy(), ex = en ? en.ex : exercise(val("weight")), ms = mets(), km = kidneyMap(), R = ranked();
+  const tag = g => !g ? "—" : g.need ? `<span class="lv">${g.need === "sex" ? L.needSex : L.needAgeSex}</span>`
+    : `<span class="lv s${Math.min(g.severity, 3)}"><i></i>${esc(L.lvl[g.level] || L.bodyLvl[g.level] || g.level)}</span>`;
+  const dash = v => v == null ? "—" : v;
+  const bmi = bmiOf(), bmiG = bmi ? labLevel("bmi", bmi) : null, waistG = val("waist") != null ? labLevel("waist", val("waist")) : null;
+  const tgt = stepTarget(val("age")), steps = val("steps"), sleep = val("sleep");
+  const date = new Date().toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  // the questions: the most serious first, at most six
+  const Q = [], sep = lang === "ar" ? "، " : ", ", lc = x => lang === "en" && /^[A-Z][a-z]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x;
+  labs.filter(r => r.g && !r.g.need && r.g.severity >= 2).sort((a, b) => b.g.severity - a.g.severity).slice(0, 3)
+    .forEach(r => Q.push(H.qLab(lc(L.labShort[r.k]), `${fmt(round(r.v, 1))} ${r.u}`, L.lvl[r.g.level] || r.g.level)));
+  if (ms && ms.status === "yes") Q.push(H.qMets(ms.n)); else if (ms && ms.status === "unknown") Q.push(H.qMetsMiss);
+  if (km.risk && km.risk !== "low") Q.push(H.qKidney(L.kRisk[km.risk]));
+  const next = R.find(r => !r.known); if (next && next.risk / next.base >= 1.1) Q.push(H.qTest(L.tests[next.key]));
+  const unsure = [["diab", L.diab], ["chol", L.chol], ["bp", L.bp], ["kidney", L.kidney]].filter(([k]) => S[k] === "unsure").map(([, l]) => l);
+  if (unsure.length) Q.push(H.qUnsure(unsure.map(lc).join(sep)));
+  if (!ex.rows.length || ex.modEq < 150) Q.push(H.qActive);
+  if (en && en.plan && en.plan.factor < 0) Q.push(H.qKcal(fmt(en.target)));
+  if (!Q.length) Q.push(H.qNone);
+  const told = [["diab", L.diab], ["chol", L.chol], ["bp", L.bp], ["kidney", L.kidney]].map(([k, l]) => `<tr><td>${l}</td><td>${S[k] ? L[S[k]] : "—"}</td></tr>`).join("");
+  return `<div class="bar"><button class="cta" type="button" data-print="1">${L.print}</button><button class="lang" type="button" data-closesheet="1">${L.close}</button></div>
+  <article class="paper" lang="${lang}" dir="${L.dir}">
+    <header class="ph"><div><h2>${H.title}</h2><p>${H.made(date)}</p></div><div class="brand2">PulseBridge</div></header>
+    <section class="strip">
+      <div><b>${H.person}</b><span>${L.age}: ${dash(val("age"))} · ${L.sex}: ${S.sex ? L[S.sex] : "—"}</span></div>
+      <div><b>${H.body}</b><span>${L.weight}: ${dash(val("weight"))} ${L.kg} · ${L.height}: ${dash(val("height"))} ${L.cm}</span>
+        <span>BMI: ${bmi ? fmt(round(bmi, 1)) : "—"} ${bmiG && !bmiG.need ? tag(bmiG) : ""} · ${L.waist}: ${dash(val("waist"))} ${L.cm} ${waistG ? tag(waistG) : ""}</span></div></section>
+    <div class="pcols">
+      <section><h3>${H.labs}</h3>${labs.length ? `<table><tr><th>${H.test}</th><th>${H.value}</th><th>${H.level}</th><th>${H.ref}</th></tr>${labs.map(r =>
+        `<tr><td>${L.labShort[r.k]}</td><td class="nm">${r.g && r.g.need ? "—" : `${fmt(round(r.v, 1))} <small>${r.u}</small>`}</td><td>${tag(r.g)}</td><td><small>${L.labRef[MEAS[r.k]] || ""}</small></td></tr>`).join("")}</table>` : `<p>${H.none}</p>`}
+        <h3>${H.derived}</h3><table>
+          <tr><td>${H.kidney}</td><td>${km.G || "—"} ${km.A != null ? "A" + (km.A + 1) : ""}</td><td>${km.risk ? `<span class="lv s${{ low: 0, moderate: 1, high: 2, very_high: 3 }[km.risk]}"><i></i>${L.kRisk[km.risk]}</span>` : "—"}</td></tr>
+          <tr><td>${H.mets}</td><td>${ms ? H.signsOf(ms.n) : "—"}</td><td>${ms ? `<span class="lv s${ms.status === "yes" ? 3 : ms.status === "no" ? 0 : 1}"><i></i>${ms.status === "yes" ? L.yes : ms.status === "no" ? L.no : L.missing}</span>` : "—"}</td></tr></table>
+        ${ms ? `<p class="small">${Object.entries(ms.signs).map(([k, v]) => `${v === true ? "■" : v === false ? "□" : "?"} ${L.sign[k]}`).join(" · ")}</p>` : ""}
+        <h3>${H.told}</h3><table>${told}</table></section>
+      <section><h3>${H.watch}</h3><table>
+          <tr><td>${H.steps}</td><td class="nm">${steps != null ? fmt(Math.round(steps)) : "—"}</td><td><small>${H.target} ${fmt(tgt)} (Paluch 2022)</small></td></tr>
+          <tr><td>${H.sleep}</td><td class="nm">${sleep != null ? fmt(sleep) + " " + L.hours : "—"}</td><td><small>${H.target} 7+</small></td></tr>
+          <tr><td>${H.level2}</td><td class="nm">${en ? en.factor.toFixed(2) : "—"}</td><td>${en ? L.lvlName[en.lv.level] : ""}</td></tr>
+          <tr><td>${H.who}</td><td class="nm">${ex.rows.length ? fmt(ex.modEq) : "—"}</td><td><small>${H.target} 150-300</small></td></tr>
+          <tr><td>${H.strength}</td><td class="nm">${ex.rows.length ? ex.strength : "—"}</td><td><small>${H.target} 2+</small></td></tr>
+          <tr><td>${H.kcal}</td><td class="nm">${en ? fmt(en.target) : "—"}</td><td><small>Mifflin-St Jeor</small></td></tr></table>
+        <p class="small"><b>${H.workouts}:</b> ${ex.rows.length ? ex.rows.map(r => `${esc(r.A[lang])} ${r.min}′×${r.days}`).join(" · ") : H.noWorkouts}</p>
+        <h3>${H.model}</h3>${val("age") != null && S.sex ? `<table><tr><th>${H.area}</th><th>${H.chance}</th><th>${H.vsAvg}</th><th>${H.aucH}</th></tr>${R.map(r =>
+          `<tr><td>${esc(L.testShort[r.key])}${r.known ? ` <small>(${H.known})</small>` : ""}</td><td class="nm">${fmt(round(100 * r.risk, 1))}%</td><td class="nm">${(r.risk / r.base).toFixed(1)}</td><td class="nm">${r.auc.toFixed(2)}</td></tr>`).join("")}</table>` : `<p>${H.noModel}</p>`}
+      </section></div>
+    <section><h3>${H.ask}</h3><ol class="qs">${Q.slice(0, 6).map(q => `<li>${esc(q)}</li>`).join("")}</ol></section>
+    <section><h3>${H.notes}</h3><div class="notes"></div></section>
+    <footer class="pf">${H.foot}</footer>
+  </article>`;
+}
+function openSheet() { const el = document.getElementById("sheet"); el.innerHTML = sheetHTML(); el.hidden = false; document.body.style.overflow = "hidden"; el.querySelector("[data-print]").focus(); }
+function closeSheet() { const el = document.getElementById("sheet"); el.hidden = true; el.innerHTML = ""; document.body.style.overflow = ""; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.sheet) openSheet(); else if (b.dataset.print) window.print(); else if (b.dataset.closesheet) closeSheet();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("sheet").hidden) closeSheet(); });
 renderAll();
 </script>
 </body>
