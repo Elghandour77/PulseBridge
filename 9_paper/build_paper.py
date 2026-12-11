@@ -99,35 +99,20 @@ def c(*keys):
 
 
 def t_related():
-    h = ["Study", "Data", "Inputs", "Method", "Outcome", "Reported result", "Limitation for the present question"]
+    h = ["Study", "Data", "Method", "Outcome", "Reported result", "Limitation for the present question"]
     r = [
-        [c("yu2010"), "NHANES 1999–2004", "Family history, age, race/ethnicity, weight, height, waist, BMI, hypertension", "SVM",
-         "Diagnosed or undiagnosed diabetes; undiagnosed diabetes or prediabetes", "AUC 0.835; 0.732", "No wearable signal"],
-        [c("bang2009"), "NHANES 1999–2004; validated in NHANES 2005–2006, ARIC, CHS", "Age, sex, family history, hypertension, obesity, physical activity",
-         "Logistic regression score", "Undiagnosed diabetes (FPG ≥ 126 mg/dL)", "Self-assessment point score", "Self-reported activity, no device"],
-        [c("dinh2019"), "NHANES, all variables", "Survey and laboratory variables", "LR, SVM, RF, gradient boosting, weighted ensemble",
-         "Diabetes, prediabetes, cardiovascular disease", "Ensemble compared with single models", "Laboratory inputs; no wearable signal"],
-        [c("zou2018"), "Hospital examinations, Luzhou, China", "14 examination attributes", "Decision tree, RF, neural network", "Diabetes",
-         "Accuracy 0.8084 (RF)", "Single centre; accuracy only"],
-        [c("joshi2021"), "Pima Indian women", "Glucose, pregnancies, BMI, pedigree function, age", "LR, decision tree", "Type 2 diabetes",
-         "Accuracy 78.26 %", "Small benchmark; glucose is an input"],
-        [c("salem2022"), "Pima Indians Diabetes Dataset", "Clinical attributes after outlier rejection, imputation, standardization, feature selection",
-         "Tuned fuzzy KNN with uncertainty membership (grid search)", "Diabetes", "Accuracy 90.63 %; AUC 94.13 %", "Small benchmark; no wearable signal"],
-        [c("elhasnony2022"), "Heart disease dataset", "Clinical attributes", "Multi-label active learning, 5 selection strategies, label ranking",
-         "Heart disease", "Accuracy and F-score with and without optimization", "Clinical inputs; no wearable signal"],
-        [c("avram2020"), "Smartphone PPG, 53,870 adults + 2 validation cohorts", "PPG waveform; + age, sex, race, BMI", "Deep neural network",
-         "Prevalent diabetes", "AUC 0.766; 0.830 with demographics and BMI", "Gain over demographics not tested"],
-        [c("ballinger2018"), "Wearable heart rate, 57,675 person-weeks", "Heart rate and step sequences", "Semi-supervised LSTM",
-         "Diabetes; high cholesterol; high blood pressure", "AUC 0.845; 0.744; 0.809", "Contribution of demographics not isolated"],
-        [c("dunn2021"), "Consumer wearables", "Heart rate, skin temperature, electrodermal activity, movement", "RF, Lasso",
-         "Clinical laboratory values", "Lower error than clinic vital signs", "Continuous values, not screening outcomes"],
-        [c("smirnova2020"), "NHANES 2003–2006, 50–85 y, hip accelerometer", "33 predictors incl. 20 activity measures", "Logistic regression",
-         "5-year mortality", "AUC 0.771 (activity count alone); 0.838 (multivariable)", "Older adults; hip-worn device"],
-        ["This study", "NHANES 2013–2014, 20–79 y, wrist accelerometer; 3,088 adults", "Age, sex, BMI, waist, wrist activity and sleep, one-day diet",
-         "LR, RF, XGBoost, MLP on a feature ladder", "8 check-up outcomes and death", "Paired ΔAUC of the wrist; screening yield",
-         "Cross-sectional; one wear week; unweighted"],
+        [c("yu2010"), "NHANES 1999–2004; anthropometrics, history", "SVM", "(Un)diagnosed diabetes; diabetes or prediabetes", "AUC 0.835; 0.732", "No wearable signal"],
+        [c("bang2009"), "NHANES 1999–2004; age, sex, history, obesity, activity", "LR score", "Undiagnosed diabetes", "Self-assessment score", "Self-reported activity, no device"],
+        [c("salem2022"), "Pima Indians Diabetes Dataset; clinical attributes", "Tuned fuzzy KNN", "Diabetes", "Accuracy 90.63 %; AUC 94.13 %", "Small benchmark; glucose is an input"],
+        [c("elhasnony2022"), "Heart disease dataset; clinical attributes", "Multi-label active learning", "Heart disease", "Accuracy and F-score", "Clinical inputs; no wearable"],
+        [c("avram2020"), "Smartphone PPG, 53,870 adults", "Deep neural network", "Prevalent diabetes", "AUC 0.766; 0.830 with demographics, BMI", "Gain over demographics not tested"],
+        [c("ballinger2018"), "Wearable heart rate, 57,675 person-weeks", "Semi-supervised LSTM", "Diabetes; high cholesterol; high BP", "AUC 0.845; 0.744; 0.809", "Demographics not isolated"],
+        [c("dunn2021"), "Consumer wearables", "RF, Lasso", "Laboratory values", "Lower error than clinic vital signs", "Continuous values, not screening"],
+        [c("smirnova2020"), "NHANES 2003–2006, 50–85 y, hip accelerometer", "LR", "5-year mortality", "AUC 0.771 (activity count)", "Older adults; hip-worn device"],
+        ["This study", "NHANES 2013–2014, 20–79 y, wrist; 3,088 adults", "LR, RF, XGBoost, MLP on a feature ladder", "8 check-up outcomes and death",
+         "Paired ΔAUC of the wrist; screening yield", "Cross-sectional; one wear week; unweighted"],
     ]
-    return h, r, [9, 13, 17, 14, 14, 15, 18]
+    return h, r, [9, 22, 15, 17, 19, 18]
 
 
 def t_sources():
@@ -157,18 +142,16 @@ def t_rules():
 
 
 def t_levels():
-    h = ["Outcome", "Definition in the Gold layer", "Source"]
+    h = ["Outcome", "Definition", "Ref."]
     r = [["Diabetes-range HbA1c", "HbA1c ≥ 6.5 %", c("ada2024")],
-         ["High total cholesterol", "Total cholesterol ≥ 240 mg/dL", c("ncep2002")],
-         ["Low HDL cholesterol", "HDL < 40 mg/dL (men), < 50 mg/dL (women)", c("ncep2002", "grundy2005")],
-         ["Stage 2 blood pressure", "Mean systolic ≥ 140 or mean diastolic ≥ 90 mm Hg (worse of the two levels, rule L2)", c("whelton2018")],
-         ["Sign of CKD", "eGFR (CKD-EPI 2021) < 60 mL/min/1.73 m² or urine ACR ≥ 30 mg/g (rule K2)", c("kdigo2013", "inker2021")],
+         ["High total cholesterol", "≥ 240 mg/dL", c("ncep2002")],
+         ["Low HDL cholesterol", "< 40 mg/dL (men), < 50 mg/dL (women)", c("ncep2002")],
+         ["Stage 2 blood pressure", "Systolic ≥ 140 or diastolic ≥ 90 mm Hg", c("whelton2018")],
+         ["Sign of CKD", "eGFR < 60 mL/min/1.73 m² or ACR ≥ 30 mg/g", c("kdigo2013")],
          ["Anemia", "Hemoglobin < 13 g/dL (men), < 12 g/dL (women)", c("who2011")],
-         ["Metabolic syndrome", "≥ 3 of: waist ≥ 102/88 cm (men/women); triglycerides ≥ 150 mg/dL; HDL low; BP ≥ 130/85 mm Hg; fasting glucose ≥ 100 mg/dL (rule M1)",
-          c("grundy2005")],
-         ["Death by 2019", "MORTSTAT = 1 in the linked mortality file, follow-up to 31 Dec 2019", c("nchs2019")],
-         ["Unrecognized abnormality", "Result at the top guideline level and the participant answered that a doctor had never told them (rules H1–H4)", "This study"]]
-    return h, r, [22, 60, 18]
+         ["Metabolic syndrome", "≥ 3 of 5: large waist, high triglycerides, low HDL, BP ≥ 130/85 mm Hg, fasting glucose ≥ 100 mg/dL", c("grundy2005")],
+         ["Death by 2019", "Deceased in the linked mortality file", c("nchs2019")]]
+    return h, r, [30, 56, 14]
 
 
 def t_quality():
@@ -194,14 +177,14 @@ def t_quality():
 
 
 def t_ladder():
-    h = ["Step", "Features added", "Number of features", "Outcomes"]
-    r = [["1", "Age, sex", "2", "All"],
-         ["2", "+ BMI, waist circumference", "4", "All"],
-         ["3", "+ wrist: mean daily steps, mean sleep, SD of daily steps, weekend/weekday ratio, steps on the quietest day", "9", "All"],
-         ["4", "+ diet: energy intake, sodium, fiber per 1,000 kcal, saturated fat %, total sugars, carbohydrate %, protein %", "16", "All except death"],
-         ["4′", "Step 2 + laboratory check-up: HbA1c, total cholesterol, HDL, eGFR, urine ACR, hemoglobin, systolic and diastolic BP", "12", "Death"],
-         ["5′", "Step 4′ + wrist", "17", "Death"]]
-    return h, r, [8, 62, 12, 18]
+    h = ["Step", "Features added", "n"]
+    r = [["1", "Age, sex", "2"],
+         ["2", "+ BMI, waist", "4"],
+         ["3", "+ wrist: mean steps, mean sleep, SD of steps, weekend/weekday ratio, steps on the quietest day", "9"],
+         ["4", "+ diet: energy, sodium, fiber density, saturated fat %, sugars, carbohydrate %, protein % (not for death)", "16"],
+         ["4′", "Death only: step 2 + HbA1c, total and HDL cholesterol, eGFR, ACR, hemoglobin, systolic and diastolic BP", "12"],
+         ["5′", "Death only: step 4′ + wrist", "17"]]
+    return h, r, [10, 80, 10]
 
 
 def t_hyper():
@@ -257,10 +240,10 @@ def t_stats():
 
 def t_targets():
     d = pd.read_csv(TAB / "T_targets.csv")
-    h = ["Outcome", "n", "Positives", "Negatives", "Prevalence %", "Imbalance ratio", "Entropy (bits)"]
-    r = [[x.target.replace("All-cause death by 2019", "Death by 2019"), f"{x.n:,}", f"{x.positives:,}", f"{x.negatives:,}", f"{x.prevalence_pct:.1f}",
-          f"{x.imbalance_ratio:.2f}", f"{x.entropy_bits:.3f}"] for _, x in d.iterrows()]
-    return h, r, [28, 10, 11, 11, 13, 14, 13]
+    h = ["Outcome", "n", "Pos.", "Prev. %", "Ratio", "H (bits)"]
+    r = [[x.target.replace("All-cause death by 2019", "Death by 2019"), f"{x.n:,}", f"{x.positives:,}", f"{x.prevalence_pct:.1f}",
+          f"{x.imbalance_ratio:.2f}", f"{x.entropy_bits:.2f}"] for _, x in d.iterrows()]
+    return h, r, [36, 13, 11, 13, 13, 14]
 
 
 def t_corr():
@@ -290,26 +273,24 @@ def t_hidden():
 
 def t_visibility():
     cols = ["1 age, sex", "2 + body", "3 + watch", "4 + food"]
-    h = ["Outcome", "1 Age, sex", "2 + Body", "3 + Wrist", "4 + Diet", "Gain from body (2 − 1)", "Gain from wrist (3 − 2)"]
+    h = ["Outcome", "1", "2", "3", "4", "Δ body", "Δ wrist"]
     r = []
     for t, x in VIS.iterrows():
         v = [x[c_] for c_ in cols]
         r.append([VNAME[t]] + ["—" if pd.isna(a) else f"{a:.3f}" for a in v] + [f"{v[1] - v[0]:+.3f}", f"{v[2] - v[1]:+.3f}"])
-    return h, r, [25, 11, 11, 11, 11, 15, 16]
+    return h, r, [30, 10, 10, 10, 10, 15, 15]
 
 
-def t_allmetrics():
+def t_models():
     d = pd.read_csv(TAB / "T_model_metrics.csv")
-    order = list(TNAME)
-    d["o"] = d.target.map({k: i for i, k in enumerate(order)})
-    d["m"] = d.model.map({"logistic": 0, "random_forest": 1, "xgboost": 2, "neural_net": 3})
-    d = d.sort_values(["o", "m"])
-    h = ["Outcome", "Model", "ROC-AUC", "PR-AUC", "Accuracy", "Precision", "Recall", "Specificity", "F1", "MCC", "Brier"]
+    h = ["Outcome", "LR", "RF", "XGBoost", "MLP", "Best", "PR-AUC", "Recall", "Spec.", "F1", "MCC", "Brier"]
     r = []
-    for _, x in d.iterrows():
-        r.append([TNAME[x.target], MNAME[x.model], f"{x.roc_auc_mean:.3f} ± {x.roc_auc_std:.3f}"] +
-                 [f"{x[m + '_mean']:.3f}" for m in ["pr_auc", "accuracy", "precision", "recall", "specificity", "f1", "mcc", "brier"]])
-    return h, r, [17, 9, 13, 8, 8, 8, 8, 8, 7, 7, 7]
+    for t, name in TNAME.items():
+        g = d[d.target == t].set_index("model")
+        b = g.roc_auc_mean.idxmax(); x = g.loc[b]
+        r.append([name] + [f"{g.loc[m, 'roc_auc_mean']:.3f} ± {g.loc[m, 'roc_auc_std']:.3f}" for m in MNAME] + [MNAME[b]] +
+                 [f"{x[m + '_mean']:.3f}" for m in ["pr_auc", "recall", "specificity", "f1", "mcc", "brier"]])
+    return h, r, [17, 10, 10, 10, 10, 7, 6, 6, 6, 6, 6, 6]
 
 
 def t_convergence():
@@ -334,14 +315,14 @@ def t_preprocessing():
         return "0.000" if t in ("+0.000", "-0.000") else t.replace("-", "−")
     def delta(x):
         return f"{sg(x.delta)} [{sg(x.delta_low)}, {sg(x.delta_high)}]"
-    h = ["Outcome", "Model", "Median + indicator (paper)", "Δ without indicator", "Δ without standardization", "Complete cases only (n)"]
+    h = ["Outcome", "Model", "Paper protocol (95 % CI)", "Δ without indicator", "Δ without standardization", "Complete cases (n)"]
     r = []
     for (o, m), g in d.groupby(["outcome", "model"], sort=False):
         g = g.set_index("preprocessing")
         base = g.loc["Median + missing indicator (paper)"]; cc = g.loc["Complete cases only"]
         ns = g.loc["Median + indicator, no standardization"] if "Median + indicator, no standardization" in g.index else None
         r.append([o, m, f"{base.auc:.3f} ({base.auc_low:.3f}–{base.auc_high:.3f})", delta(g.loc["Median, no indicator"]),
-                  delta(ns) if ns is not None else "not applicable", f"{cc.auc:.3f} ({int(cc.n):,})"])
+                  delta(ns) if ns is not None else "—", f"{cc.auc:.3f} ({int(cc.n):,})"])
     return h, r, [20, 9, 18, 18, 18, 17]
 
 
@@ -355,10 +336,11 @@ def t_lrscaling():
 
 def t_compute():
     d = pd.read_csv(TAB / "T_compute.csv")
-    h = ["Model", "Fit time per fold (s, mean ± SD)", "Prediction time (ms per 1,000 people)", "Fitted model size"]
-    r = [[x.model, f"{x.fit_seconds_mean:.3f} ± {x.fit_seconds_sd:.3f}", f"{x.predict_ms_per_1000:.1f}", f"{int(x.size):,} {x.size_unit}"]
+    h = ["Model", "Fit per fold (s)", "Scoring (ms / 1,000)", "Size"]
+    unit = {"coefficients": "coef.", "tree nodes": "nodes", "weights": "weights"}
+    r = [[x.model, f"{x.fit_seconds_mean:.3f} ± {x.fit_seconds_sd:.3f}", f"{x.predict_ms_per_1000:.1f}", f"{int(x['size']):,} {unit[x.size_unit]}"]
          for _, x in d.iterrows()]
-    return h, r, [18, 28, 28, 26]
+    return h, r, [22, 30, 24, 24]
 
 
 def t_adds():
@@ -381,20 +363,21 @@ def t_death():
 
 def t_compare():
     x = VIS
-    h = ["Study", "Population and signal", "Outcome", "Reported AUC", "PulseBridge AUC (age, sex, body, wrist)"]
-    r = [[c("yu2010"), "NHANES 1999–2004; anthropometrics and history", "Diagnosed or undiagnosed diabetes", "0.835",
-          f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f} (diabetes-range HbA1c)"],
-         [c("avram2020"), "Smartphone PPG + age, sex, race, BMI", "Prevalent diabetes", "0.830",
-          f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f}"],
-         [c("ballinger2018"), "Wearable heart rate, LSTM", "Diabetes", "0.845", f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f}"],
-         [c("ballinger2018"), "Wearable heart rate, LSTM", "High cholesterol", "0.744", f"{x.loc['high cholesterol', '3 + watch']:.3f}"],
-         [c("ballinger2018"), "Wearable heart rate, LSTM", "High blood pressure", "0.809", f"{x.loc['blood pressure stage 2', '3 + watch']:.3f} (stage 2)"],
-         [c("smirnova2020"), "NHANES 2003–2006, 50–85 y, hip accelerometer", "5-year mortality", "0.771 (activity count); 0.838 (model)",
-          f"{x.loc['died by 2019', '3 + watch']:.3f} (death by 2019)"]]
-    return h, r, [12, 30, 18, 18, 22]
+    dia = f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f}"
+    h = ["Study", "Signal", "Outcome", "Their AUC", "Ours"]
+    r = [[c("yu2010"), "Anthropometrics, history", "Diabetes", "0.835", dia],
+         [c("avram2020"), "PPG + demographics, BMI", "Diabetes", "0.830", dia],
+         [c("ballinger2018"), "Heart rate (LSTM)", "Diabetes", "0.845", dia],
+         [c("ballinger2018"), "Heart rate (LSTM)", "High cholesterol", "0.744", f"{x.loc['high cholesterol', '3 + watch']:.3f}"],
+         [c("ballinger2018"), "Heart rate (LSTM)", "High BP (ours: stage 2)", "0.809", f"{x.loc['blood pressure stage 2', '3 + watch']:.3f}"],
+         [c("smirnova2020"), "Hip accelerometer, 50–85 y", "Mortality", "0.771", f"{x.loc['died by 2019', '3 + watch']:.3f}"]]
+    return h, r, [13, 33, 26, 14, 14]
 
 
 TABLES = {k[2:]: v for k, v in globals().items() if k.startswith("t_")}
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
+WIDE = {"related", "models", "preprocessing", "system", "histograms", "boxplots"}   # span both columns
+UNNUMBERED = {"Declarations", "Acknowledgment", "References"}
 
 
 # ---------------------------------------------------------------- citations and inline text
@@ -464,7 +447,9 @@ def build():
     N = numbers()
     tabs = re.findall(r"\{\{TAB:([a-z]+)\|", md)
     figs = re.findall(r"\{\{FIG:([a-z]+)\|", md)
-    labels = {"T": {t: i + 1 for i, t in enumerate(tabs)}, "F": {f: i + 1 for i, f in enumerate(figs)}}
+    labels = {"T": {t: ROMAN[i] for i, t in enumerate(tabs)}, "F": {f: i + 1 for i, f in enumerate(figs)}}
+    sec = {"h1": 0, "h2": 0}
+    after_abstract = False
     meta, blocks, built_tables, fig_files = {}, [], [], []
     for para in re.split(r"\n\s*\n", md.strip()):
         para = para.strip()
@@ -482,8 +467,7 @@ def build():
             dst = BUILD / f"Fig{n:02d}_{fid}.png"
             shutil.copy(src, dst)
             fig_files.append(dst)
-            blocks.append({"k": "fig", "path": str(dst), "w": w, "h": h, "n": n, "cap": runs(resolve(cap, N, labels)),
-                           "wide": fid not in ("calibration", "shap", "pca", "ladderfig", "deathfig", "screening")})
+            blocks.append({"k": "fig", "path": str(dst), "w": w, "h": h, "n": n, "cap": runs(resolve(cap, N, labels)), "wide": fid in WIDE})
             continue
         if para.startswith("{{TAB:"):
             tid, cap = re.match(r"\{\{TAB:([a-z]+)\|(.*)\}\}$", para, re.S).groups()
@@ -492,7 +476,7 @@ def build():
             n = labels["T"][tid]
             capt = resolve(cap, N, labels)
             built_tables.append((n, tid, capt, h, rows))
-            blocks.append({"k": "table", "n": n, "cap": runs(capt), "head": h, "rows": rows, "widths": widths})
+            blocks.append({"k": "table", "n": n, "cap": runs(capt), "head": h, "rows": rows, "widths": widths, "wide": tid in WIDE})
             continue
         if para.startswith("{{EQ:"):
             body, n = re.match(r"\{\{EQ:(.*)\|(\d+)\}\}$", para, re.S).groups()
@@ -500,10 +484,27 @@ def build():
             blocks.append({"k": "eq", "n": n, "lines": [eq_runs(l) for l in lines]})
             continue
         if para.startswith("### "):
-            blocks.append({"k": "h2", "t": para[4:]})
+            blocks.append({"k": "h2", "t": f"{chr(65 + sec['h2'])}. {para[4:]}"})
+            sec["h2"] += 1
             continue
         if para.startswith("## "):
-            blocks.append({"k": "h1", "t": para[3:]})
+            title = para[3:]
+            if title == "Abstract":
+                after_abstract = True
+                continue
+            if title in UNNUMBERED:
+                blocks.append({"k": "h1", "t": title})
+            else:
+                blocks.append({"k": "h1", "t": f"{ROMAN[sec['h1']]}. {title}"})
+                sec["h1"] += 1
+            sec["h2"] = 0
+            continue
+        if after_abstract:
+            after_abstract = False
+            blocks.append({"k": "abstract", "runs": runs(resolve(" ".join(para.splitlines()), N, labels))})
+            continue
+        if para.startswith("**Index Terms**"):
+            blocks.append({"k": "keywords", "t": para.split("—", 1)[1].strip()})
             continue
         if all(l.startswith("- ") for l in para.splitlines()):
             for l in para.splitlines():

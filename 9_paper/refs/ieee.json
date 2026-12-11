@@ -23,388 +23,284 @@
   "n": 6,
   "text": "M. V. Perez et al., “Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation,” New England Journal of Medicine, vol. 381, no. 20, pp. 1909–1917, 2019, doi: 10.1056/nejmoa1901183."
  },
- "quer2021": {
-  "n": 7,
-  "text": "G. Quer et al., “Wearable sensor data and self-reported symptoms for COVID-19 detection,” Nature Medicine, vol. 27, no. 1, pp. 73–77, 2021, doi: 10.1038/s41591-020-1123-x."
- },
  "paluch2022": {
-  "n": 8,
+  "n": 7,
   "text": "A. E. Paluch et al., “Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts,” The Lancet Public Health, vol. 7, no. 3, pp. e219–e228, 2022, doi: 10.1016/s2468-2667(21)00302-9."
  },
  "saintmaurice2020": {
-  "n": 9,
+  "n": 8,
   "text": "P. F. Saint-Maurice et al., “Association of Daily Step Count and Step Intensity With Mortality Among US Adults,” JAMA, vol. 323, no. 12, p. 1151, 2020, doi: 10.1001/jama.2020.1382."
  },
- "smirnova2020": {
-  "n": 10,
-  "text": "E. Smirnova et al., “The Predictive Performance of Objective Measures of Physical Activity Derived From Accelerometry Data for 5-Year All-Cause Mortality in Older Adults: National Health and Nutritional Examination Survey 2003–2006,” The Journals of Gerontology: Series A, vol. 75, no. 9, pp. 1779–1785, 2020, doi: 10.1093/gerona/glz193."
- },
  "fang2022": {
-  "n": 11,
+  "n": 9,
   "text": "M. Fang, D. Wang, J. Coresh, and E. Selvin, “Undiagnosed Diabetes in U.S. Adults: Prevalence and Trends,” Diabetes Care, vol. 45, no. 9, pp. 1994–2002, 2022, doi: 10.2337/dc22-0242."
  },
  "menke2015": {
-  "n": 12,
+  "n": 10,
   "text": "A. Menke, S. Casagrande, L. Geiss, and C. C. Cowie, “Prevalence of and Trends in Diabetes Among Adults in the United States, 1988-2012,” JAMA, vol. 314, no. 10, p. 1021, 2015, doi: 10.1001/jama.2015.10029."
  },
  "plantinga2008": {
-  "n": 13,
+  "n": 11,
   "text": "L. C. Plantinga et al., “Patient Awareness of Chronic Kidney Disease: Trends and Predictors,” Archives of Internal Medicine, vol. 168, no. 20, p. 2268, 2008, doi: 10.1001/archinte.168.20.2268."
  },
- "chu2020": {
-  "n": 14,
-  "text": "C. D. Chu et al., “CKD Awareness Among US Adults by Future Risk of Kidney Failure,” American Journal of Kidney Diseases, vol. 76, no. 2, pp. 174–183, 2020, doi: 10.1053/j.ajkd.2020.01.007."
- },
  "muntner2020": {
-  "n": 15,
+  "n": 12,
   "text": "P. Muntner et al., “Trends in Blood Pressure Control Among US Adults With Hypertension, 1999-2000 to 2017-2018,” JAMA, vol. 324, no. 12, p. 1190, 2020, doi: 10.1001/jama.2020.14545."
  },
  "dunn2021": {
-  "n": 16,
+  "n": 13,
   "text": "J. Dunn et al., “Wearable sensors enable personalized predictions of clinical laboratory measurements,” Nature Medicine, vol. 27, no. 6, pp. 1105–1112, 2021, doi: 10.1038/s41591-021-01339-0."
  },
- "li2017": {
-  "n": 17,
-  "text": "X. Li et al., “Digital Health: Tracking Physiomes and Activity Using Wearable Biosensors Reveals Useful Health-Related Information,” PLOS Biology, vol. 15, no. 1, p. e2001402, 2017, doi: 10.1371/journal.pbio.2001402."
- },
  "avram2020": {
-  "n": 18,
+  "n": 14,
   "text": "R. Avram et al., “A digital biomarker of diabetes from smartphone-based vascular signals,” Nature Medicine, vol. 26, no. 10, pp. 1576–1582, 2020, doi: 10.1038/s41591-020-1010-5."
  },
  "ballinger2018": {
-  "n": 19,
+  "n": 15,
   "text": "B. Ballinger et al., “DeepHeart: Semi-Supervised Sequence Learning for Cardiovascular Risk Prediction,” Proceedings of the AAAI Conference on Artificial Intelligence, vol. 32, no. 1, 2018, doi: 10.1609/aaai.v32i1.11891."
  },
- "bang2009": {
-  "n": 20,
-  "text": "H. Bang et al., “Development and Validation of a Patient Self-assessment Score for Diabetes Risk,” Annals of Internal Medicine, vol. 151, no. 11, pp. 775–783, 2009, doi: 10.7326/0003-4819-151-11-200912010-00005."
- },
- "yu2010": {
-  "n": 21,
-  "text": "W. Yu, T. Liu, R. Valdez, M. Gwinn, and M. J. Khoury, “Application of support vector machine modeling for prediction of common diseases: the case of diabetes and pre-diabetes,” BMC Medical Informatics and Decision Making, vol. 10, no. 1, Art. no. 16, 2010, doi: 10.1186/1472-6947-10-16."
- },
- "dinh2019": {
-  "n": 22,
-  "text": "A. Dinh, S. Miertschin, A. Young, and S. D. Mohanty, “A data-driven approach to predicting diabetes and cardiovascular disease with machine learning,” BMC Medical Informatics and Decision Making, vol. 19, no. 1, Art. no. 211, 2019, doi: 10.1186/s12911-019-0918-5."
- },
  "salem2022": {
-  "n": 23,
+  "n": 16,
   "text": "H. Salem, M. Y. Shams, O. M. Elzeki, M. Abd Elfattah, J. F. Al-Amri, and S. Elnazer, “Fine-Tuning Fuzzy KNN Classifier Based on Uncertainty Membership for the Medical Diagnosis of Diabetes,” Applied Sciences, vol. 12, no. 3, p. 950, 2022, doi: 10.3390/app12030950."
  },
  "elhasnony2022": {
-  "n": 24,
+  "n": 17,
   "text": "I. M. El-Hasnony, O. M. Elzeki, A. Alshehri, and H. Salem, “Multi-Label Active Learning-Based Machine Learning Model for Heart Disease Prediction,” Sensors, vol. 22, no. 3, p. 1184, 2022, doi: 10.3390/s22031184."
  },
- "shams2021": {
-  "n": 25,
-  "text": "M. Y. Shams, O. M. Elzeki, L. M. Abouelmagd, A. E. Hassanien, M. A. Elfattah, and H. Salem, “HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic,” Computers in Biology and Medicine, vol. 135, p. 104606, 2021, doi: 10.1016/j.compbiomed.2021.104606."
- },
  "christodoulou2019": {
-  "n": 26,
+  "n": 18,
   "text": "E. Christodoulou, J. Ma, G. S. Collins, E. W. Steyerberg, J. Y. Verbakel, and B. Van Calster, “A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models,” Journal of Clinical Epidemiology, vol. 110, pp. 12–22, 2019, doi: 10.1016/j.jclinepi.2019.02.004."
  },
  "grinsztajn2022": {
-  "n": 27,
+  "n": 19,
   "text": "L. Grinsztajn, E. Oyallon, and G. Varoquaux, “Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?,” in Advances in Neural Information Processing Systems 35, 2022, pp. 507–520, doi: 10.52202/068431-0037."
  },
  "shwartzziv2022": {
-  "n": 28,
+  "n": 20,
   "text": "R. Shwartz-Ziv and A. Armon, “Tabular data: Deep learning is not all you need,” Information Fusion, vol. 81, pp. 84–90, 2022, doi: 10.1016/j.inffus.2021.11.011."
  },
  "simmhan2005": {
-  "n": 29,
+  "n": 21,
   "text": "Y. L. Simmhan, B. Plale, and D. Gannon, “A survey of data provenance in e-science,” ACM SIGMOD Record, vol. 34, no. 3, pp. 31–36, 2005, doi: 10.1145/1084805.1084812."
  },
- "wang1996": {
-  "n": 30,
-  "text": "R. Y. Wang and D. M. Strong, “Beyond Accuracy: What Data Quality Means to Data Consumers,” Journal of Management Information Systems, vol. 12, no. 4, pp. 5–33, 1996, doi: 10.1080/07421222.1996.11518099."
- },
  "weiskopf2013": {
-  "n": 31,
+  "n": 22,
   "text": "N. G. Weiskopf and C. Weng, “Methods and dimensions of electronic health record data quality assessment: enabling reuse for clinical research,” Journal of the American Medical Informatics Association, vol. 20, no. 1, pp. 144–151, 2013, doi: 10.1136/amiajnl-2011-000681."
  },
- "li2019glucose": {
-  "n": 32,
-  "text": "K. Li, J. Daniels, C. Liu, P. Herrero, and P. Georgiou, “Convolutional Recurrent Neural Networks for Glucose Prediction,” IEEE Journal of Biomedical and Health Informatics, vol. 24, no. 2, pp. 603–613, 2020, doi: 10.1109/jbhi.2019.2908488."
+ "li2017": {
+  "n": 23,
+  "text": "X. Li et al., “Digital Health: Tracking Physiomes and Activity Using Wearable Biosensors Reveals Useful Health-Related Information,” PLOS Biology, vol. 15, no. 1, p. e2001402, 2017, doi: 10.1371/journal.pbio.2001402."
  },
- "ravi2017": {
-  "n": 33,
-  "text": "D. Ravì et al., “Deep Learning for Health Informatics,” IEEE Journal of Biomedical and Health Informatics, vol. 21, no. 1, pp. 4–21, 2017, doi: 10.1109/jbhi.2016.2636665."
- },
- "leroux2019": {
-  "n": 34,
-  "text": "A. Leroux et al., “Organizing and Analyzing the Activity Data in NHANES,” Statistics in Biosciences, vol. 11, no. 2, pp. 262–287, 2019, doi: 10.1007/s12561-018-09229-9."
- },
- "john2019": {
-  "n": 35,
-  "text": "D. John, Q. Tang, F. Albinali, and S. Intille, “An Open-Source Monitor-Independent Movement Summary for Accelerometer Data Processing,” Journal for the Measurement of Physical Behaviour, vol. 2, no. 4, pp. 268–281, 2019, doi: 10.1123/jmpb.2018-0068."
+ "smirnova2020": {
+  "n": 24,
+  "text": "E. Smirnova et al., “The Predictive Performance of Objective Measures of Physical Activity Derived From Accelerometry Data for 5-Year All-Cause Mortality in Older Adults: National Health and Nutritional Examination Survey 2003–2006,” The Journals of Gerontology: Series A, vol. 75, no. 9, pp. 1779–1785, 2020, doi: 10.1093/gerona/glz193."
  },
  "small2024": {
-  "n": 36,
+  "n": 25,
   "text": "S. R. Small et al., “Self-Supervised Machine Learning to Characterize Step Counts from Wrist-Worn Accelerometers in the UK Biobank,” Medicine & Science in Sports & Exercise, vol. 56, no. 10, pp. 1945–1953, 2024, doi: 10.1249/mss.0000000000003478."
  },
  "koffman2024": {
-  "n": 37,
+  "n": 26,
   "text": "L. Koffman and J. Muschelli, “Minute level step counts and physical activity data from the National Health and Nutrition Examination Survey (NHANES) 2011-2014,” PhysioNet, version 1.0.2, 2026, doi: 10.13026/d7sw-f662."
  },
+ "bang2009": {
+  "n": 27,
+  "text": "H. Bang et al., “Development and Validation of a Patient Self-assessment Score for Diabetes Risk,” Annals of Internal Medicine, vol. 151, no. 11, pp. 775–783, 2009, doi: 10.7326/0003-4819-151-11-200912010-00005."
+ },
+ "yu2010": {
+  "n": 28,
+  "text": "W. Yu, T. Liu, R. Valdez, M. Gwinn, and M. J. Khoury, “Application of support vector machine modeling for prediction of common diseases: the case of diabetes and pre-diabetes,” BMC Medical Informatics and Decision Making, vol. 10, no. 1, Art. no. 16, 2010, doi: 10.1186/1472-6947-10-16."
+ },
  "hasan2020": {
-  "n": 38,
+  "n": 29,
   "text": "M. K. Hasan, M. A. Alam, D. Das, E. Hossain, and M. Hasan, “Diabetes Prediction Using Ensembling of Different Machine Learning Classifiers,” IEEE Access, vol. 8, pp. 76516–76531, 2020, doi: 10.1109/access.2020.2989857."
  },
  "joshi2021": {
-  "n": 39,
+  "n": 30,
   "text": "R. D. Joshi and C. K. Dhakal, “Predicting Type 2 Diabetes Using Logistic Regression and Machine Learning Approaches,” International Journal of Environmental Research and Public Health, vol. 18, no. 14, p. 7346, 2021, doi: 10.3390/ijerph18147346."
  },
- "wang2019dmp": {
-  "n": 40,
-  "text": "Q. Wang, W. Cao, J. Guo, J. Ren, Y. Cheng, and D. N. Davis, “DMP_MI: An Effective Diabetes Mellitus Classification Algorithm on Imbalanced Data With Missing Values,” IEEE Access, vol. 7, pp. 102232–102238, 2019, doi: 10.1109/access.2019.2929866."
- },
- "ahmed2022": {
-  "n": 41,
-  "text": "U. Ahmed et al., “Prediction of Diabetes Empowered With Fused Machine Learning,” IEEE Access, vol. 10, pp. 8529–8538, 2022, doi: 10.1109/access.2022.3142097."
- },
- "zou2018": {
-  "n": 42,
-  "text": "Q. Zou, K. Qu, Y. Luo, D. Yin, Y. Ju, and H. Tang, “Predicting Diabetes Mellitus With Machine Learning Techniques,” Frontiers in Genetics, vol. 9, Art. no. 515, 2018, doi: 10.3389/fgene.2018.00515."
- },
  "chittora2021": {
-  "n": 43,
+  "n": 31,
   "text": "P. Chittora et al., “Prediction of Chronic Kidney Disease - A Machine Learning Perspective,” IEEE Access, vol. 9, pp. 17312–17334, 2021, doi: 10.1109/access.2021.3053763."
  },
  "khan2020ckd": {
-  "n": 44,
+  "n": 32,
   "text": "B. Khan, R. Naseem, F. Muhammad, G. Abbas, and S. Kim, “An Empirical Evaluation of Machine Learning Techniques for Chronic Kidney Disease Prophecy,” IEEE Access, vol. 8, pp. 55012–55022, 2020, doi: 10.1109/access.2020.2981689."
  },
- "collins2015": {
-  "n": 45,
-  "text": "G. S. Collins, J. B. Reitsma, D. G. Altman, and K. G. Moons, “Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD): The TRIPOD Statement,” Annals of Internal Medicine, vol. 162, no. 1, pp. 55–63, 2015, doi: 10.7326/m14-0697."
+ "shams2021": {
+  "n": 33,
+  "text": "M. Y. Shams, O. M. Elzeki, L. M. Abouelmagd, A. E. Hassanien, M. A. Elfattah, and H. Salem, “HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic,” Computers in Biology and Medicine, vol. 135, p. 104606, 2021, doi: 10.1016/j.compbiomed.2021.104606."
  },
  "collins2024": {
-  "n": 46,
+  "n": 34,
   "text": "G. S. Collins et al., “TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods,” BMJ, vol. 385, p. e078378, 2024, doi: 10.1136/bmj-2023-078378."
  },
  "steyerberg2014": {
-  "n": 47,
+  "n": 35,
   "text": "E. W. Steyerberg and Y. Vergouwe, “Towards better clinical prediction models: seven steps for development and an ABCD for validation,” European Heart Journal, vol. 35, no. 29, pp. 1925–1931, 2014, doi: 10.1093/eurheartj/ehu207."
  },
- "riley2020": {
-  "n": 48,
-  "text": "R. D. Riley et al., “Calculating the sample size required for developing a clinical prediction model,” BMJ, vol. 368, p. m441, 2020, doi: 10.1136/bmj.m441."
- },
  "saito2015": {
-  "n": 49,
+  "n": 36,
   "text": "T. Saito and M. Rehmsmeier, “The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,” PLOS ONE, vol. 10, no. 3, p. e0118432, 2015, doi: 10.1371/journal.pone.0118432."
  },
  "chicco2020": {
-  "n": 50,
+  "n": 37,
   "text": "D. Chicco and G. Jurman, “The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation,” BMC Genomics, vol. 21, no. 1, Art. no. 6, 2020, doi: 10.1186/s12864-019-6413-7."
  },
- "vancalster2019": {
-  "n": 51,
-  "text": "B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, and E. W. Steyerberg, “Calibration: the Achilles heel of predictive analytics,” BMC Medicine, vol. 17, no. 1, Art. no. 230, 2019, doi: 10.1186/s12916-019-1466-7."
- },
  "kaufman2012": {
-  "n": 52,
+  "n": 38,
   "text": "S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, “Leakage in data mining: Formulation, detection, and avoidance,” ACM Transactions on Knowledge Discovery from Data, vol. 6, no. 4, pp. 1–21, 2012, doi: 10.1145/2382577.2382579."
  },
  "rudin2019": {
-  "n": 53,
+  "n": 39,
   "text": "C. Rudin, “Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead,” Nature Machine Intelligence, vol. 1, no. 5, pp. 206–215, 2019, doi: 10.1038/s42256-019-0048-x."
  },
  "singh2020": {
-  "n": 54,
+  "n": 40,
   "text": "A. Singh, S. Sengupta, and V. Lakshminarayanan, “Explainable Deep Learning Models in Medical Image Analysis,” Journal of Imaging, vol. 6, no. 6, p. 52, 2020, doi: 10.3390/jimaging6060052."
  },
  "lundberg2017": {
-  "n": 55,
+  "n": 41,
   "text": "S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in Advances in Neural Information Processing Systems 30 (NIPS 2017), vol. 30, 2017, pp. 4765–4774. [Online]. Available: https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html"
  },
  "lundberg2020": {
-  "n": 56,
+  "n": 42,
   "text": "S. M. Lundberg et al., “From local explanations to global understanding with explainable AI for trees,” Nature Machine Intelligence, vol. 2, no. 1, pp. 56–67, 2020, doi: 10.1038/s42256-019-0138-9."
  },
- "adadi2018": {
-  "n": 57,
-  "text": "A. Adadi and M. Berrada, “Peeking Inside the Black-Box: A Survey on Explainable Artificial Intelligence (XAI),” IEEE Access, vol. 6, pp. 52138–52160, 2018, doi: 10.1109/access.2018.2870052."
- },
  "ahmed2024": {
-  "n": 58,
+  "n": 43,
   "text": "S. Ahmed, M. S. Kaiser, M. Shahadat Hossain, and K. Andersson, “A Comparative Analysis of LIME and SHAP Interpreters With Explainable ML-Based Diabetes Predictions,” IEEE Access, vol. 13, pp. 37370–37388, 2025, doi: 10.1109/access.2024.3422319."
  },
- "ibrahim2020": {
-  "n": 59,
-  "text": "L. Ibrahim, M. Mesinovic, K.-W. Yang, and M. A. Eid, “Explainable Prediction of Acute Myocardial Infarction Using Machine Learning and Shapley Values,” IEEE Access, vol. 8, pp. 210410–210417, 2020, doi: 10.1109/access.2020.3040166."
- },
- "elshawi2019": {
-  "n": 60,
-  "text": "R. ElShawi, Y. Sherif, M. Al‐Mallah, and S. Sakr, “Interpretability in healthcare: A comparative study of local machine learning interpretability techniques,” Computational Intelligence, vol. 37, no. 4, pp. 1633–1650, 2021, doi: 10.1111/coin.12410."
- },
  "kimball2013": {
-  "n": 61,
+  "n": 44,
   "text": "R. Kimball and M. Ross, The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling, 3rd ed. Indianapolis, IN, USA: Wiley, 2013."
  },
- "gray1997": {
-  "n": 62,
-  "text": "J. Gray et al., “Data Cube: A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals,” Data Mining and Knowledge Discovery, vol. 1, no. 1, pp. 29–53, 1997, doi: 10.1023/a:1009726021843."
- },
- "chaudhuri1997": {
-  "n": 63,
-  "text": "S. Chaudhuri and U. Dayal, “An overview of data warehousing and OLAP technology,” ACM SIGMOD Record, vol. 26, no. 1, pp. 65–74, 1997, doi: 10.1145/248603.248616."
- },
- "vassiliadis2009": {
-  "n": 64,
-  "text": "P. Vassiliadis, “A Survey of Extract–Transform–Load Technology,” International Journal of Data Warehousing and Mining, vol. 5, no. 3, pp. 1–27, 2009, doi: 10.4018/jdwm.2009070101."
- },
  "armbrust2021": {
-  "n": 65,
+  "n": 45,
   "text": "M. Armbrust, A. Ghodsi, R. Xin, and M. Zaharia, “Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics,” in Proceedings of the 11th Conference on Innovative Data Systems Research (CIDR), 2021. [Online]. Available: https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"
  },
- "armbrust2020": {
-  "n": 66,
-  "text": "M. Armbrust et al., “Delta lake: high-performance ACID table storage over cloud object stores,” Proceedings of the VLDB Endowment, vol. 13, no. 12, pp. 3411–3424, 2020, doi: 10.14778/3415478.3415560."
- },
- "hai2023": {
-  "n": 67,
-  "text": "R. Hai, C. Koutras, C. Quix, and M. Jarke, “Data Lakes: A Survey of Functions and Systems,” IEEE Transactions on Knowledge and Data Engineering, vol. 35, no. 12, pp. 12571–12590, 2023, doi: 10.1109/tkde.2023.3270101."
- },
- "sakib2022": {
-  "n": 68,
-  "text": "N. Sakib, S. J. Jamil, and S. H. Mukta, “A Novel Approach on Machine Learning based Data Warehousing for Intelligent Healthcare Services,” in 2022 IEEE Region 10 Symposium (TENSYMP), 2022, pp. 1–5, doi: 10.1109/tensymp54529.2022.9864564."
- },
  "buneman2001": {
-  "n": 69,
+  "n": 46,
   "text": "P. Buneman, S. Khanna, and W.-C. Tan, “Why and Where: A Characterization of Data Provenance,” in Database Theory — ICDT 2001 (Lecture Notes in Computer Science, vol. 1973), 2001, pp. 316–330, doi: 10.1007/3-540-44503-x_20."
  },
- "wang2015prov": {
-  "n": 70,
-  "text": "J. Wang, D. Crawl, S. Purawat, M. Nguyen, and I. Altintas, “Big data provenance: Challenges, state of the art and opportunities,” in 2015 IEEE International Conference on Big Data (Big Data), 2015, pp. 2509–2516, doi: 10.1109/bigdata.2015.7364047."
- },
- "tang2019sac": {
-  "n": 71,
-  "text": "M. Tang et al., “SAC: A System for Big Data Lineage Tracking,” in 2019 IEEE 35th International Conference on Data Engineering (ICDE), 2019, pp. 1964–1967, doi: 10.1109/icde.2019.00215."
- },
- "batini2009": {
-  "n": 72,
-  "text": "C. Batini, C. Cappiello, C. Francalanci, and A. Maurino, “Methodologies for data quality assessment and improvement,” ACM Computing Surveys, vol. 41, no. 3, pp. 1–52, 2009, doi: 10.1145/1541880.1541883."
+ "wang1996": {
+  "n": 47,
+  "text": "R. Y. Wang and D. M. Strong, “Beyond Accuracy: What Data Quality Means to Data Consumers,” Journal of Management Information Systems, vol. 12, no. 4, pp. 5–33, 1996, doi: 10.1080/07421222.1996.11518099."
  },
  "kahn2016": {
-  "n": 73,
+  "n": 48,
   "text": "M. G. Kahn et al., “A Harmonized Data Quality Assessment Terminology and Framework for the Secondary Use of Electronic Health Record Data,” eGEMs (Generating Evidence & Methods to improve patient outcomes), vol. 4, no. 1, p. 18, 2016, doi: 10.13063/2327-9214.1244."
  },
  "wilkinson2016": {
-  "n": 74,
+  "n": 49,
   "text": "M. D. Wilkinson et al., “The FAIR Guiding Principles for scientific data management and stewardship,” Scientific Data, vol. 3, no. 1, Art. no. 160018, 2016, doi: 10.1038/sdata.2016.18."
  },
  "sandve2013": {
-  "n": 75,
+  "n": 50,
   "text": "G. K. Sandve, A. Nekrutenko, J. Taylor, and E. Hovig, “Ten Simple Rules for Reproducible Computational Research,” PLoS Computational Biology, vol. 9, no. 10, p. e1003285, 2013, doi: 10.1371/journal.pcbi.1003285."
  },
- "akhlaghi2021": {
-  "n": 76,
-  "text": "M. Akhlaghi, R. Infante-Sainz, B. F. Roukema, M. Khellat, D. Valls-Gabaud, and R. Baena-Galle, “Toward Long-Term and Archivable Reproducibility,” Computing in Science & Engineering, vol. 23, no. 3, pp. 82–91, 2021, doi: 10.1109/mcse.2021.3072860."
- },
  "johnson2014": {
-  "n": 77,
+  "n": 51,
   "text": "C. L. Johnson, S. M. Dohrmann, V. L. Burt, and L. K. Mohadjer, “National Health and Nutrition Examination Survey: Sample design, 2011–2014,” Vital Health Stat. 2, no. 162, pp. 1–33, 2014. [Online]. Available: https://www.cdc.gov/nchs/data/series/sr_02/sr02_162.pdf"
  },
  "nhanes2013": {
-  "n": 78,
+  "n": 52,
   "text": "Centers for Disease Control and Prevention, National Center for Health Statistics, “National Health and Nutrition Examination Survey 2013–2014: Data, documentation, codebooks, and frequencies,” U.S. Department of Health and Human Services, 2016. [Online]. Available: https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2013"
  },
  "ahluwalia2016": {
-  "n": 79,
+  "n": 53,
   "text": "N. Ahluwalia, J. Dwyer, A. Terry, A. Moshfegh, and C. Johnson, “Update on NHANES Dietary Data: Focus on Collection, Release, Analytical Considerations, and Uses to Inform Public Policy,” Advances in Nutrition, vol. 7, no. 1, pp. 121–134, 2016, doi: 10.3945/an.115.009258."
  },
  "goldberger2000": {
-  "n": 80,
+  "n": 54,
   "text": "A. L. Goldberger et al., “PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals,” Circulation, vol. 101, no. 23, 2000, doi: 10.1161/01.cir.101.23.e215."
  },
  "nchs2019": {
-  "n": 81,
+  "n": 55,
   "text": "National Center for Health Statistics, “2019 public-use linked mortality files,” Centers for Disease Control and Prevention, 2022. [Online]. Available: https://www.cdc.gov/nchs/data-linkage/mortality-public.htm"
  },
  "furberg2016": {
-  "n": 82,
+  "n": 56,
   "text": "R. Furberg, J. Brinton, M. Keating, and A. Ortiz, “Crowd-Sourced Fitbit Datasets 03.12.2016-05.12.2016,” Zenodo, 2016, doi: 10.5281/zenodo.53894."
  },
  "ada2024": {
-  "n": 83,
+  "n": 57,
   "text": "American Diabetes Association Professional Practice Committee et al., “2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2024,” Diabetes Care, vol. 47, no. Suppl. 1, pp. S20–S42, 2024, doi: 10.2337/dc24-s002."
  },
  "ncep2002": {
-  "n": 84,
+  "n": 58,
   "text": "National Cholesterol Education Program (NCEP) Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults, “Third report of the National Cholesterol Education Program (NCEP) Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults (Adult Treatment Panel III) final report,” Circulation, vol. 106, no. 25, pp. 3143–3421, 2002, doi: 10.1161/circ.106.25.3143."
  },
  "grundy2005": {
-  "n": 85,
+  "n": 59,
   "text": "S. M. Grundy et al., “Diagnosis and Management of the Metabolic Syndrome: An American Heart Association/National Heart, Lung, and Blood Institute Scientific Statement,” Circulation, vol. 112, no. 17, pp. 2735–2752, 2005, doi: 10.1161/circulationaha.105.169404."
  },
  "kdigo2013": {
-  "n": 86,
+  "n": 60,
   "text": "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group, “Chapter 1: Definition and classification of CKD,” Kidney International Supplements, vol. 3, no. 1, pp. 19–62, 2013, doi: 10.1038/kisup.2012.64."
  },
  "who2011": {
-  "n": 87,
+  "n": 61,
   "text": "World Health Organization, “Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity,” World Health Organization, Geneva, Switzerland, WHO/NMH/NHD/MNM/11.1, 2011. [Online]. Available: https://iris.who.int/handle/10665/85839"
  },
- "who2000": {
-  "n": 88,
-  "text": "World Health Organization, “Obesity: Preventing and managing the global epidemic. Report of a WHO consultation,” World Health Organization, Geneva, Switzerland, WHO Technical Report Series 894, 2000. [Online]. Available: https://iris.who.int/handle/10665/42330"
- },
  "whelton2018": {
-  "n": 89,
+  "n": 62,
   "text": "P. K. Whelton et al., “2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines,” Hypertension, vol. 71, no. 6, 2018, doi: 10.1161/hyp.0000000000000065."
  },
  "watson2015": {
-  "n": 90,
+  "n": 63,
   "text": "N. F. Watson et al., “Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the American Academy of Sleep Medicine and Sleep Research Society,” Journal of Clinical Sleep Medicine, vol. 11, no. 6, pp. 591–592, 2015, doi: 10.5664/jcsm.4758."
  },
  "tudorlocke2004": {
-  "n": 91,
+  "n": 64,
   "text": "C. Tudor-Locke and D. R. Bassett, “How Many Steps/Day Are Enough?: Preliminary Pedometer Indices for Public Health,” Sports Medicine, vol. 34, no. 1, pp. 1–8, 2004, doi: 10.2165/00007256-200434010-00001."
  },
- "nhlbi1998": {
-  "n": 92,
-  "text": "National Heart, Lung, and Blood Institute, “Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report,” National Institutes of Health, Bethesda, MD, USA, NIH Publication No. 98-4083, 1998. [Online]. Available: https://www.ncbi.nlm.nih.gov/books/NBK2003/"
- },
  "dga2020": {
-  "n": 93,
+  "n": 65,
   "text": "U.S. Department of Agriculture and U.S. Department of Health and Human Services, “Dietary Guidelines for Americans, 2020–2025,” U.S. Department of Agriculture, Washington, DC, USA, 2020. [Online]. Available: https://www.dietaryguidelines.gov"
  },
  "inker2021": {
-  "n": 94,
+  "n": 66,
   "text": "L. A. Inker et al., “New Creatinine- and Cystatin C–Based Equations to Estimate GFR without Race,” New England Journal of Medicine, vol. 385, no. 19, pp. 1737–1749, 2021, doi: 10.1056/nejmoa2102953."
  },
- "mifflin1990": {
-  "n": 95,
-  "text": "M. Mifflin, S. St Jeor, L. Hill, B. Scott, S. Daugherty, and Y. Koh, “A new predictive equation for resting energy expenditure in healthy individuals,” The American Journal of Clinical Nutrition, vol. 51, no. 2, pp. 241–247, 1990, doi: 10.1093/ajcn/51.2.241."
- },
  "pedregosa2011": {
-  "n": 96,
+  "n": 67,
   "text": "F. Pedregosa et al., “Scikit-learn: Machine learning in Python,” Journal of Machine Learning Research, vol. 12, pp. 2825–2830, 2011. [Online]. Available: https://jmlr.org/papers/v12/pedregosa11a.html"
  },
  "breiman2001": {
-  "n": 97,
+  "n": 68,
   "text": "L. Breiman, “Random Forests,” Machine Learning, vol. 45, no. 1, pp. 5–32, 2001, doi: 10.1023/a:1010933404324."
  },
  "chen2016": {
-  "n": 98,
+  "n": 69,
   "text": "T. Chen and C. Guestrin, “XGBoost: A Scalable Tree Boosting System,” in Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016, pp. 785–794, doi: 10.1145/2939672.2939785."
  },
  "efron1993": {
-  "n": 99,
+  "n": 70,
   "text": "B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York, NY, USA: Chapman & Hall, 1993, doi: 10.1007/978-1-4899-4541-9."
  },
+ "vancalster2019": {
+  "n": 71,
+  "text": "B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, and E. W. Steyerberg, “Calibration: the Achilles heel of predictive analytics,” BMC Medicine, vol. 17, no. 1, Art. no. 230, 2019, doi: 10.1186/s12916-019-1466-7."
+ },
+ "chu2020": {
+  "n": 72,
+  "text": "C. D. Chu et al., “CKD Awareness Among US Adults by Future Risk of Kidney Failure,” American Journal of Kidney Diseases, vol. 76, no. 2, pp. 174–183, 2020, doi: 10.1053/j.ajkd.2020.01.007."
+ },
+ "mifflin1990": {
+  "n": 73,
+  "text": "M. Mifflin, S. St Jeor, L. Hill, B. Scott, S. Daugherty, and Y. Koh, “A new predictive equation for resting energy expenditure in healthy individuals,” The American Journal of Clinical Nutrition, vol. 51, no. 2, pp. 241–247, 1990, doi: 10.1093/ajcn/51.2.241."
+ },
+ "nhlbi1998": {
+  "n": 74,
+  "text": "National Heart, Lung, and Blood Institute, “Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report,” National Institutes of Health, Bethesda, MD, USA, NIH Publication No. 98-4083, 1998. [Online]. Available: https://www.ncbi.nlm.nih.gov/books/NBK2003/"
+ },
  "sterne2009": {
-  "n": 100,
+  "n": 75,
   "text": "J. A. C. Sterne et al., “Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls,” BMJ, vol. 338, p. b2393, 2009, doi: 10.1136/bmj.b2393."
  },
- "rubin1976": {
-  "n": 101,
-  "text": "D. B. Rubin, “Inference and missing data,” Biometrika, vol. 63, no. 3, pp. 581–592, 1976, doi: 10.1093/biomet/63.3.581."
- },
  "chikwetu2023": {
-  "n": 102,
+  "n": 76,
   "text": "L. Chikwetu, Y. Miao, M. K. Woldetensae, D. Bell, D. M. Goldenholz, and J. Dunn, “Does deidentification of data from wearable devices give us a false sense of security? A systematic review,” The Lancet Digital Health, vol. 5, no. 4, pp. e239–e247, 2023, doi: 10.1016/s2589-7500(22)00234-5."
  }
 }

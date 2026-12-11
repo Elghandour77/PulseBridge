@@ -344,6 +344,9 @@ def main():
             copy(po / "out" / f, d["12_Paper_Latest"] / f)
         else:
             problems.append(f"9_paper/out/{f} is missing: run 9_paper/build_paper.py and 9_paper/make_pdf.ps1")
+    for f in ("PulseBridge_Manuscript_Extended.pdf", "PulseBridge_Manuscript_Extended.docx"):   # the earlier full-length version, for reference
+        if (po / "extended" / f).exists():
+            copy(po / "extended" / f, d["12_Paper_Latest"] / "extended_version" / f)
     for f in ("manuscript.md", "build_paper.py", "build_docx.js", "make_pdf.ps1", "results.json"):
         copy(po / f, d["12_Paper_Latest"] / "source" / f)
     for f in sorted((po / "analysis").glob("*.py")):

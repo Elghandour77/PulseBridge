@@ -309,64 +309,6 @@
  },
  {
   "type": "article-journal",
-  "title": "Wearable sensor data and self-reported symptoms for COVID-19 detection",
-  "author": [
-   {
-    "family": "Quer",
-    "given": "Giorgio"
-   },
-   {
-    "family": "Radin",
-    "given": "Jennifer M."
-   },
-   {
-    "family": "Gadaleta",
-    "given": "Matteo"
-   },
-   {
-    "family": "Baca-Motes",
-    "given": "Katie"
-   },
-   {
-    "family": "Ariniello",
-    "given": "Lauren"
-   },
-   {
-    "family": "Ramos",
-    "given": "Edward"
-   },
-   {
-    "family": "Kheterpal",
-    "given": "Vik"
-   },
-   {
-    "family": "Topol",
-    "given": "Eric J."
-   },
-   {
-    "family": "Steinhubl",
-    "given": "Steven R."
-   }
-  ],
-  "container-title": "Nature Medicine",
-  "volume": "27",
-  "issue": "1",
-  "page": "73-77",
-  "issued": {
-   "date-parts": [
-    [
-     2021
-    ]
-   ]
-  },
-  "DOI": "10.1038/s41591-020-1123-x",
-  "URL": "http://dx.doi.org/10.1038/s41591-020-1123-x",
-  "publisher": "Springer Science and Business Media LLC",
-  "id": "quer2021",
-  "citation-key": "quer2021"
- },
- {
-  "type": "article-journal",
   "title": "Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts",
   "author": [
    {
@@ -623,70 +565,6 @@
  },
  {
   "type": "article-journal",
-  "title": "The Predictive Performance of Objective Measures of Physical Activity Derived From Accelerometry Data for 5-Year All-Cause Mortality in Older Adults: National Health and Nutritional Examination Survey 2003–2006",
-  "author": [
-   {
-    "family": "Smirnova",
-    "given": "Ekaterina"
-   },
-   {
-    "family": "Leroux",
-    "given": "Andrew"
-   },
-   {
-    "family": "Cao",
-    "given": "Quy"
-   },
-   {
-    "family": "Tabacu",
-    "given": "Lucia"
-   },
-   {
-    "family": "Zipunnikov",
-    "given": "Vadim"
-   },
-   {
-    "family": "Crainiceanu",
-    "given": "Ciprian"
-   },
-   {
-    "family": "Urbanek",
-    "given": "Jacek K"
-   }
-  ],
-  "editor": [
-   {
-    "given": "Anne",
-    "family": "Newman",
-    "sequence": "additional",
-    "affiliation": [],
-    "role": [
-     {
-      "vocabulary": "crossref",
-      "role": "editor"
-     }
-    ]
-   }
-  ],
-  "container-title": "The Journals of Gerontology: Series A",
-  "volume": "75",
-  "issue": "9",
-  "page": "1779-1785",
-  "issued": {
-   "date-parts": [
-    [
-     2020
-    ]
-   ]
-  },
-  "DOI": "10.1093/gerona/glz193",
-  "URL": "http://dx.doi.org/10.1093/gerona/glz193",
-  "publisher": "Oxford University Press (OUP)",
-  "id": "smirnova2020",
-  "citation-key": "smirnova2020"
- },
- {
-  "type": "article-journal",
   "title": "Undiagnosed Diabetes in U.S. Adults: Prevalence and Trends",
   "author": [
    {
@@ -821,200 +699,6 @@
  },
  {
   "type": "article-journal",
-  "title": "CKD Awareness Among US Adults by Future Risk of Kidney Failure",
-  "author": [
-   {
-    "family": "Chu",
-    "given": "Chi D."
-   },
-   {
-    "family": "McCulloch",
-    "given": "Charles E."
-   },
-   {
-    "family": "Banerjee",
-    "given": "Tanushree"
-   },
-   {
-    "family": "Pavkov",
-    "given": "Meda E."
-   },
-   {
-    "family": "Burrows",
-    "given": "Nilka R."
-   },
-   {
-    "family": "Gillespie",
-    "given": "Brenda W."
-   },
-   {
-    "family": "Saran",
-    "given": "Rajiv"
-   },
-   {
-    "family": "Shlipak",
-    "given": "Michael G."
-   },
-   {
-    "family": "Powe",
-    "given": "Neil R."
-   },
-   {
-    "family": "Tuot",
-    "given": "Delphine S."
-   },
-   {
-    "family": "Saran",
-    "given": "Rajiv"
-   },
-   {
-    "family": "Shahinian",
-    "given": "Vahakn"
-   },
-   {
-    "family": "Heung",
-    "given": "Michael"
-   },
-   {
-    "family": "Gillespie",
-    "given": "Brenda"
-   },
-   {
-    "family": "Morgenstern",
-    "given": "Hal"
-   },
-   {
-    "family": "Herman",
-    "given": "William"
-   },
-   {
-    "family": "Zivin",
-    "given": "Kara"
-   },
-   {
-    "family": "Bragg-Gresham",
-    "given": "Jennifer"
-   },
-   {
-    "family": "Steffick",
-    "given": "Diane"
-   },
-   {
-    "family": "Han",
-    "given": "Yun"
-   },
-   {
-    "family": "Zhang",
-    "given": "Xiaosong"
-   },
-   {
-    "family": "Li",
-    "given": "Yiting"
-   },
-   {
-    "family": "Kurtz",
-    "given": "Vivian"
-   },
-   {
-    "family": "Wyncott",
-    "given": "April"
-   },
-   {
-    "family": "Powe",
-    "given": "Neil"
-   },
-   {
-    "family": "Banerjee",
-    "given": "Tanushree"
-   },
-   {
-    "family": "Tuot",
-    "given": "Delphine S."
-   },
-   {
-    "family": "Hsu",
-    "given": "Chi-yuan"
-   },
-   {
-    "family": "McCulloch",
-    "given": "Charles E."
-   },
-   {
-    "family": "Crews",
-    "given": "Deidra"
-   },
-   {
-    "family": "Hsu",
-    "given": "Raymond"
-   },
-   {
-    "family": "Johansen",
-    "given": "Kirsten"
-   },
-   {
-    "family": "Shlipak",
-    "given": "Michael"
-   },
-   {
-    "family": "Canela",
-    "given": "Janet"
-   },
-   {
-    "family": "Burrows",
-    "given": "Nilka Ríos"
-   },
-   {
-    "family": "Eberhardt",
-    "given": "Mark"
-   },
-   {
-    "family": "Mondesire",
-    "given": "Juanita"
-   },
-   {
-    "family": "Patel",
-    "given": "Priti"
-   },
-   {
-    "family": "Pavkov",
-    "given": "Meda"
-   },
-   {
-    "family": "Rolka",
-    "given": "Deborah"
-   },
-   {
-    "family": "Saydah",
-    "given": "Sharon"
-   },
-   {
-    "family": "Shrestha",
-    "given": "Sundar"
-   },
-   {
-    "family": "Waller",
-    "given": "Larry"
-   }
-  ],
-  "container-title": "American Journal of Kidney Diseases",
-  "volume": "76",
-  "issue": "2",
-  "page": "174-183",
-  "issued": {
-   "date-parts": [
-    [
-     2020
-    ]
-   ]
-  },
-  "DOI": "10.1053/j.ajkd.2020.01.007",
-  "URL": "http://dx.doi.org/10.1053/j.ajkd.2020.01.007",
-  "publisher": "Elsevier BV",
-  "id": "chu2020",
-  "citation-key": "chu2020"
- },
- {
-  "type": "article-journal",
   "title": "Trends in Blood Pressure Control Among US Adults With Hypertension, 1999-2000 to 2017-2018",
   "author": [
    {
@@ -1128,100 +812,6 @@
   "publisher": "Springer Science and Business Media LLC",
   "id": "dunn2021",
   "citation-key": "dunn2021"
- },
- {
-  "type": "article-journal",
-  "title": "Digital Health: Tracking Physiomes and Activity Using Wearable Biosensors Reveals Useful Health-Related Information",
-  "author": [
-   {
-    "family": "Li",
-    "given": "Xiao"
-   },
-   {
-    "family": "Dunn",
-    "given": "Jessilyn"
-   },
-   {
-    "family": "Salins",
-    "given": "Denis"
-   },
-   {
-    "family": "Zhou",
-    "given": "Gao"
-   },
-   {
-    "family": "Zhou",
-    "given": "Wenyu"
-   },
-   {
-    "family": "Schüssler-Fiorenza Rose",
-    "given": "Sophia Miryam"
-   },
-   {
-    "family": "Perelman",
-    "given": "Dalia"
-   },
-   {
-    "family": "Colbert",
-    "given": "Elizabeth"
-   },
-   {
-    "family": "Runge",
-    "given": "Ryan"
-   },
-   {
-    "family": "Rego",
-    "given": "Shannon"
-   },
-   {
-    "family": "Sonecha",
-    "given": "Ria"
-   },
-   {
-    "family": "Datta",
-    "given": "Somalee"
-   },
-   {
-    "family": "McLaughlin",
-    "given": "Tracey"
-   },
-   {
-    "family": "Snyder",
-    "given": "Michael P."
-   }
-  ],
-  "editor": [
-   {
-    "given": "Thomas",
-    "family": "Kirkwood",
-    "sequence": "first",
-    "affiliation": [],
-    "role": [
-     {
-      "vocabulary": "crossref",
-      "role": "editor"
-     }
-    ]
-   }
-  ],
-  "container-title": "PLOS Biology",
-  "volume": "15",
-  "issue": "1",
-  "page": "e2001402",
-  "issued": {
-   "date-parts": [
-    [
-     2017,
-     1,
-     12
-    ]
-   ]
-  },
-  "DOI": "10.1371/journal.pbio.2001402",
-  "URL": "http://dx.doi.org/10.1371/journal.pbio.2001402",
-  "publisher": "Public Library of Science (PLoS)",
-  "id": "li2017",
-  "citation-key": "li2017"
  },
  {
   "type": "article-journal",
@@ -1346,144 +936,6 @@
  },
  {
   "type": "article-journal",
-  "title": "Development and Validation of a Patient Self-assessment Score for Diabetes Risk",
-  "author": [
-   {
-    "family": "Bang",
-    "given": "Heejung"
-   },
-   {
-    "family": "Edwards",
-    "given": "Alison M."
-   },
-   {
-    "family": "Bomback",
-    "given": "Andrew S."
-   },
-   {
-    "family": "Ballantyne",
-    "given": "Christie M."
-   },
-   {
-    "family": "Brillon",
-    "given": "David"
-   },
-   {
-    "family": "Callahan",
-    "given": "Mark A."
-   },
-   {
-    "family": "Teutsch",
-    "given": "Steven M."
-   },
-   {
-    "family": "Mushlin",
-    "given": "Alvin I."
-   },
-   {
-    "family": "Kern",
-    "given": "Lisa M."
-   }
-  ],
-  "container-title": "Annals of Internal Medicine",
-  "volume": "151",
-  "issue": "11",
-  "page": "775-783",
-  "issued": {
-   "date-parts": [
-    [
-     2009
-    ]
-   ]
-  },
-  "DOI": "10.7326/0003-4819-151-11-200912010-00005",
-  "URL": "http://dx.doi.org/10.7326/0003-4819-151-11-200912010-00005",
-  "publisher": "American College of Physicians",
-  "id": "bang2009",
-  "citation-key": "bang2009"
- },
- {
-  "type": "article-journal",
-  "title": "Application of support vector machine modeling for prediction of common diseases: the case of diabetes and pre-diabetes",
-  "author": [
-   {
-    "family": "Yu",
-    "given": "Wei"
-   },
-   {
-    "family": "Liu",
-    "given": "Tiebin"
-   },
-   {
-    "family": "Valdez",
-    "given": "Rodolfo"
-   },
-   {
-    "family": "Gwinn",
-    "given": "Marta"
-   },
-   {
-    "family": "Khoury",
-    "given": "Muin J"
-   }
-  ],
-  "container-title": "BMC Medical Informatics and Decision Making",
-  "volume": "10",
-  "issue": "1",
-  "article-number": "16",
-  "issued": {
-   "date-parts": [
-    [
-     2010
-    ]
-   ]
-  },
-  "DOI": "10.1186/1472-6947-10-16",
-  "URL": "http://dx.doi.org/10.1186/1472-6947-10-16",
-  "publisher": "Springer Science and Business Media LLC",
-  "id": "yu2010",
-  "citation-key": "yu2010"
- },
- {
-  "type": "article-journal",
-  "title": "A data-driven approach to predicting diabetes and cardiovascular disease with machine learning",
-  "author": [
-   {
-    "family": "Dinh",
-    "given": "An"
-   },
-   {
-    "family": "Miertschin",
-    "given": "Stacey"
-   },
-   {
-    "family": "Young",
-    "given": "Amber"
-   },
-   {
-    "family": "Mohanty",
-    "given": "Somya D."
-   }
-  ],
-  "container-title": "BMC Medical Informatics and Decision Making",
-  "volume": "19",
-  "issue": "1",
-  "article-number": "211",
-  "issued": {
-   "date-parts": [
-    [
-     2019
-    ]
-   ]
-  },
-  "DOI": "10.1186/s12911-019-0918-5",
-  "URL": "http://dx.doi.org/10.1186/s12911-019-0918-5",
-  "publisher": "Springer Science and Business Media LLC",
-  "id": "dinh2019",
-  "citation-key": "dinh2019"
- },
- {
-  "type": "article-journal",
   "title": "Fine-Tuning Fuzzy KNN Classifier Based on Uncertainty Membership for the Medical Diagnosis of Diabetes",
   "author": [
    {
@@ -1569,52 +1021,6 @@
   "publisher": "MDPI AG",
   "id": "elhasnony2022",
   "citation-key": "elhasnony2022"
- },
- {
-  "type": "article-journal",
-  "title": "HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic",
-  "author": [
-   {
-    "family": "Shams",
-    "given": "Mahmoud Y."
-   },
-   {
-    "family": "Elzeki",
-    "given": "Omar M."
-   },
-   {
-    "family": "Abouelmagd",
-    "given": "Lobna M."
-   },
-   {
-    "family": "Hassanien",
-    "given": "Aboul Ella"
-   },
-   {
-    "family": "Elfattah",
-    "given": "Mohamed Abd"
-   },
-   {
-    "family": "Salem",
-    "given": "Hanaa"
-   }
-  ],
-  "container-title": "Computers in Biology and Medicine",
-  "volume": "135",
-  "page": "104606",
-  "article-number": "104606",
-  "issued": {
-   "date-parts": [
-    [
-     2021
-    ]
-   ]
-  },
-  "DOI": "10.1016/j.compbiomed.2021.104606",
-  "URL": "http://dx.doi.org/10.1016/j.compbiomed.2021.104606",
-  "publisher": "Elsevier BV",
-  "id": "shams2021",
-  "citation-key": "shams2021"
  },
  {
   "type": "article-journal",
@@ -1759,36 +1165,6 @@
  },
  {
   "type": "article-journal",
-  "title": "Beyond Accuracy: What Data Quality Means to Data Consumers",
-  "author": [
-   {
-    "family": "Wang",
-    "given": "Richard Y."
-   },
-   {
-    "family": "Strong",
-    "given": "Diane M."
-   }
-  ],
-  "container-title": "Journal of Management Information Systems",
-  "volume": "12",
-  "issue": "4",
-  "page": "5-33",
-  "issued": {
-   "date-parts": [
-    [
-     1996
-    ]
-   ]
-  },
-  "DOI": "10.1080/07421222.1996.11518099",
-  "URL": "http://dx.doi.org/10.1080/07421222.1996.11518099",
-  "publisher": "Informa UK Limited",
-  "id": "wang1996",
-  "citation-key": "wang1996"
- },
- {
-  "type": "article-journal",
   "title": "Methods and dimensions of electronic health record data quality assessment: enabling reuse for clinical research",
   "author": [
    {
@@ -1819,123 +1195,113 @@
  },
  {
   "type": "article-journal",
-  "title": "Convolutional Recurrent Neural Networks for Glucose Prediction",
+  "title": "Digital Health: Tracking Physiomes and Activity Using Wearable Biosensors Reveals Useful Health-Related Information",
   "author": [
    {
     "family": "Li",
-    "given": "Kezhi"
+    "given": "Xiao"
    },
    {
-    "family": "Daniels",
-    "given": "John"
+    "family": "Dunn",
+    "given": "Jessilyn"
    },
    {
-    "family": "Liu",
-    "given": "Chengyuan"
+    "family": "Salins",
+    "given": "Denis"
    },
    {
-    "family": "Herrero",
-    "given": "Pau"
+    "family": "Zhou",
+    "given": "Gao"
    },
    {
-    "family": "Georgiou",
-    "given": "Pantelis"
+    "family": "Zhou",
+    "given": "Wenyu"
+   },
+   {
+    "family": "Schüssler-Fiorenza Rose",
+    "given": "Sophia Miryam"
+   },
+   {
+    "family": "Perelman",
+    "given": "Dalia"
+   },
+   {
+    "family": "Colbert",
+    "given": "Elizabeth"
+   },
+   {
+    "family": "Runge",
+    "given": "Ryan"
+   },
+   {
+    "family": "Rego",
+    "given": "Shannon"
+   },
+   {
+    "family": "Sonecha",
+    "given": "Ria"
+   },
+   {
+    "family": "Datta",
+    "given": "Somalee"
+   },
+   {
+    "family": "McLaughlin",
+    "given": "Tracey"
+   },
+   {
+    "family": "Snyder",
+    "given": "Michael P."
    }
   ],
-  "container-title": "IEEE Journal of Biomedical and Health Informatics",
-  "volume": "24",
-  "issue": "2",
-  "page": "603-613",
-  "issued": {
-   "date-parts": [
-    [
-     2020
+  "editor": [
+   {
+    "given": "Thomas",
+    "family": "Kirkwood",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "editor"
+     }
     ]
-   ]
-  },
-  "DOI": "10.1109/jbhi.2019.2908488",
-  "URL": "http://dx.doi.org/10.1109/jbhi.2019.2908488",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "li2019glucose",
-  "citation-key": "li2019glucose"
- },
- {
-  "type": "article-journal",
-  "title": "Deep Learning for Health Informatics",
-  "author": [
-   {
-    "family": "Ravì",
-    "given": "Daniele"
-   },
-   {
-    "family": "Wong",
-    "given": "Charence"
-   },
-   {
-    "family": "Deligianni",
-    "given": "Fani"
-   },
-   {
-    "family": "Berthelot",
-    "given": "Melissa"
-   },
-   {
-    "family": "Andreu-Perez",
-    "given": "Javier"
-   },
-   {
-    "family": "Lo",
-    "given": "Benny"
-   },
-   {
-    "family": "Yang",
-    "given": "Guang-Zhong"
    }
   ],
-  "container-title": "IEEE Journal of Biomedical and Health Informatics",
-  "volume": "21",
+  "container-title": "PLOS Biology",
+  "volume": "15",
   "issue": "1",
-  "page": "4-21",
+  "page": "e2001402",
   "issued": {
    "date-parts": [
     [
-     2017
+     2017,
+     1,
+     12
     ]
    ]
   },
-  "DOI": "10.1109/jbhi.2016.2636665",
-  "URL": "http://dx.doi.org/10.1109/jbhi.2016.2636665",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "ravi2017",
-  "citation-key": "ravi2017"
+  "DOI": "10.1371/journal.pbio.2001402",
+  "URL": "http://dx.doi.org/10.1371/journal.pbio.2001402",
+  "publisher": "Public Library of Science (PLoS)",
+  "id": "li2017",
+  "citation-key": "li2017"
  },
  {
   "type": "article-journal",
-  "title": "Organizing and Analyzing the Activity Data in NHANES",
+  "title": "The Predictive Performance of Objective Measures of Physical Activity Derived From Accelerometry Data for 5-Year All-Cause Mortality in Older Adults: National Health and Nutritional Examination Survey 2003–2006",
   "author": [
-   {
-    "family": "Leroux",
-    "given": "Andrew"
-   },
-   {
-    "family": "Di",
-    "given": "Junrui"
-   },
    {
     "family": "Smirnova",
     "given": "Ekaterina"
    },
    {
-    "family": "Mcguffey",
-    "given": "Elizabeth J"
+    "family": "Leroux",
+    "given": "Andrew"
    },
    {
     "family": "Cao",
     "given": "Quy"
-   },
-   {
-    "family": "Bayatmokhtari",
-    "given": "Elham"
    },
    {
     "family": "Tabacu",
@@ -1946,68 +1312,44 @@
     "given": "Vadim"
    },
    {
-    "family": "Urbanek",
-    "given": "Jacek K"
-   },
-   {
     "family": "Crainiceanu",
     "given": "Ciprian"
+   },
+   {
+    "family": "Urbanek",
+    "given": "Jacek K"
    }
   ],
-  "container-title": "Statistics in Biosciences",
-  "volume": "11",
-  "issue": "2",
-  "page": "262-287",
+  "editor": [
+   {
+    "given": "Anne",
+    "family": "Newman",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "editor"
+     }
+    ]
+   }
+  ],
+  "container-title": "The Journals of Gerontology: Series A",
+  "volume": "75",
+  "issue": "9",
+  "page": "1779-1785",
   "issued": {
    "date-parts": [
     [
-     2019
+     2020
     ]
    ]
   },
-  "DOI": "10.1007/s12561-018-09229-9",
-  "URL": "http://dx.doi.org/10.1007/s12561-018-09229-9",
-  "publisher": "Springer Science and Business Media LLC",
-  "id": "leroux2019",
-  "citation-key": "leroux2019"
- },
- {
-  "type": "article-journal",
-  "title": "An Open-Source Monitor-Independent Movement Summary for Accelerometer Data Processing",
-  "author": [
-   {
-    "family": "John",
-    "given": "Dinesh"
-   },
-   {
-    "family": "Tang",
-    "given": "Qu"
-   },
-   {
-    "family": "Albinali",
-    "given": "Fahd"
-   },
-   {
-    "family": "Intille",
-    "given": "Stephen"
-   }
-  ],
-  "container-title": "Journal for the Measurement of Physical Behaviour",
-  "volume": "2",
-  "issue": "4",
-  "page": "268-281",
-  "issued": {
-   "date-parts": [
-    [
-     2019
-    ]
-   ]
-  },
-  "DOI": "10.1123/jmpb.2018-0068",
-  "URL": "http://dx.doi.org/10.1123/jmpb.2018-0068",
-  "publisher": "Human Kinetics",
-  "id": "john2019",
-  "citation-key": "john2019"
+  "DOI": "10.1093/gerona/glz193",
+  "URL": "http://dx.doi.org/10.1093/gerona/glz193",
+  "publisher": "Oxford University Press (OUP)",
+  "id": "smirnova2020",
+  "citation-key": "smirnova2020"
  },
  {
   "type": "article-journal",
@@ -2120,6 +1462,106 @@
  },
  {
   "type": "article-journal",
+  "title": "Development and Validation of a Patient Self-assessment Score for Diabetes Risk",
+  "author": [
+   {
+    "family": "Bang",
+    "given": "Heejung"
+   },
+   {
+    "family": "Edwards",
+    "given": "Alison M."
+   },
+   {
+    "family": "Bomback",
+    "given": "Andrew S."
+   },
+   {
+    "family": "Ballantyne",
+    "given": "Christie M."
+   },
+   {
+    "family": "Brillon",
+    "given": "David"
+   },
+   {
+    "family": "Callahan",
+    "given": "Mark A."
+   },
+   {
+    "family": "Teutsch",
+    "given": "Steven M."
+   },
+   {
+    "family": "Mushlin",
+    "given": "Alvin I."
+   },
+   {
+    "family": "Kern",
+    "given": "Lisa M."
+   }
+  ],
+  "container-title": "Annals of Internal Medicine",
+  "volume": "151",
+  "issue": "11",
+  "page": "775-783",
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "DOI": "10.7326/0003-4819-151-11-200912010-00005",
+  "URL": "http://dx.doi.org/10.7326/0003-4819-151-11-200912010-00005",
+  "publisher": "American College of Physicians",
+  "id": "bang2009",
+  "citation-key": "bang2009"
+ },
+ {
+  "type": "article-journal",
+  "title": "Application of support vector machine modeling for prediction of common diseases: the case of diabetes and pre-diabetes",
+  "author": [
+   {
+    "family": "Yu",
+    "given": "Wei"
+   },
+   {
+    "family": "Liu",
+    "given": "Tiebin"
+   },
+   {
+    "family": "Valdez",
+    "given": "Rodolfo"
+   },
+   {
+    "family": "Gwinn",
+    "given": "Marta"
+   },
+   {
+    "family": "Khoury",
+    "given": "Muin J"
+   }
+  ],
+  "container-title": "BMC Medical Informatics and Decision Making",
+  "volume": "10",
+  "issue": "1",
+  "article-number": "16",
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  },
+  "DOI": "10.1186/1472-6947-10-16",
+  "URL": "http://dx.doi.org/10.1186/1472-6947-10-16",
+  "publisher": "Springer Science and Business Media LLC",
+  "id": "yu2010",
+  "citation-key": "yu2010"
+ },
+ {
+  "type": "article-journal",
   "title": "Diabetes Prediction Using Ensembling of Different Machine Learning Classifiers",
   "author": [
    {
@@ -2190,151 +1632,6 @@
   "publisher": "MDPI AG",
   "id": "joshi2021",
   "citation-key": "joshi2021"
- },
- {
-  "type": "article-journal",
-  "title": "DMP_MI: An Effective Diabetes Mellitus Classification Algorithm on Imbalanced Data With Missing Values",
-  "author": [
-   {
-    "family": "Wang",
-    "given": "Qian"
-   },
-   {
-    "family": "Cao",
-    "given": "Weijia"
-   },
-   {
-    "family": "Guo",
-    "given": "Jiawei"
-   },
-   {
-    "family": "Ren",
-    "given": "Jiadong"
-   },
-   {
-    "family": "Cheng",
-    "given": "Yongqiang"
-   },
-   {
-    "family": "Davis",
-    "given": "Darryl N."
-   }
-  ],
-  "container-title": "IEEE Access",
-  "volume": "7",
-  "page": "102232-102238",
-  "issued": {
-   "date-parts": [
-    [
-     2019
-    ]
-   ]
-  },
-  "DOI": "10.1109/access.2019.2929866",
-  "URL": "http://dx.doi.org/10.1109/access.2019.2929866",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "wang2019dmp",
-  "citation-key": "wang2019dmp"
- },
- {
-  "type": "article-journal",
-  "title": "Prediction of Diabetes Empowered With Fused Machine Learning",
-  "author": [
-   {
-    "family": "Ahmed",
-    "given": "Usama"
-   },
-   {
-    "family": "Issa",
-    "given": "Ghassan F."
-   },
-   {
-    "family": "Khan",
-    "given": "Muhammad Adnan"
-   },
-   {
-    "family": "Aftab",
-    "given": "Shabib"
-   },
-   {
-    "family": "Khan",
-    "given": "Muhammad Farhan"
-   },
-   {
-    "family": "Said",
-    "given": "Raed A. T."
-   },
-   {
-    "family": "Ghazal",
-    "given": "Taher M."
-   },
-   {
-    "family": "Ahmad",
-    "given": "Munir"
-   }
-  ],
-  "container-title": "IEEE Access",
-  "volume": "10",
-  "page": "8529-8538",
-  "issued": {
-   "date-parts": [
-    [
-     2022
-    ]
-   ]
-  },
-  "DOI": "10.1109/access.2022.3142097",
-  "URL": "http://dx.doi.org/10.1109/access.2022.3142097",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "ahmed2022",
-  "citation-key": "ahmed2022"
- },
- {
-  "type": "article-journal",
-  "title": "Predicting Diabetes Mellitus With Machine Learning Techniques",
-  "author": [
-   {
-    "family": "Zou",
-    "given": "Quan"
-   },
-   {
-    "family": "Qu",
-    "given": "Kaiyang"
-   },
-   {
-    "family": "Luo",
-    "given": "Yamei"
-   },
-   {
-    "family": "Yin",
-    "given": "Dehui"
-   },
-   {
-    "family": "Ju",
-    "given": "Ying"
-   },
-   {
-    "family": "Tang",
-    "given": "Hua"
-   }
-  ],
-  "container-title": "Frontiers in Genetics",
-  "volume": "9",
-  "article-number": "515",
-  "issued": {
-   "date-parts": [
-    [
-     2018,
-     11,
-     6
-    ]
-   ]
-  },
-  "DOI": "10.3389/fgene.2018.00515",
-  "URL": "http://dx.doi.org/10.3389/fgene.2018.00515",
-  "publisher": "Frontiers Media SA",
-  "id": "zou2018",
-  "citation-key": "zou2018"
  },
  {
   "type": "article-journal",
@@ -2444,41 +1741,49 @@
  },
  {
   "type": "article-journal",
-  "title": "Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD): The TRIPOD Statement",
+  "title": "HANA: A Healthy Artificial Nutrition Analysis model during COVID-19 pandemic",
   "author": [
    {
-    "family": "Collins",
-    "given": "Gary S."
+    "family": "Shams",
+    "given": "Mahmoud Y."
    },
    {
-    "family": "Reitsma",
-    "given": "Johannes B."
+    "family": "Elzeki",
+    "given": "Omar M."
    },
    {
-    "family": "Altman",
-    "given": "Douglas G."
+    "family": "Abouelmagd",
+    "given": "Lobna M."
    },
    {
-    "family": "Moons",
-    "given": "Karel G.M."
+    "family": "Hassanien",
+    "given": "Aboul Ella"
+   },
+   {
+    "family": "Elfattah",
+    "given": "Mohamed Abd"
+   },
+   {
+    "family": "Salem",
+    "given": "Hanaa"
    }
   ],
-  "container-title": "Annals of Internal Medicine",
-  "volume": "162",
-  "issue": "1",
-  "page": "55-63",
+  "container-title": "Computers in Biology and Medicine",
+  "volume": "135",
+  "page": "104606",
+  "article-number": "104606",
   "issued": {
    "date-parts": [
     [
-     2015
+     2021
     ]
    ]
   },
-  "DOI": "10.7326/m14-0697",
-  "URL": "http://dx.doi.org/10.7326/m14-0697",
-  "publisher": "American College of Physicians",
-  "id": "collins2015",
-  "citation-key": "collins2015"
+  "DOI": "10.1016/j.compbiomed.2021.104606",
+  "URL": "http://dx.doi.org/10.1016/j.compbiomed.2021.104606",
+  "publisher": "Elsevier BV",
+  "id": "shams2021",
+  "citation-key": "shams2021"
  },
  {
   "type": "article-journal",
@@ -2671,65 +1976,6 @@
  },
  {
   "type": "article-journal",
-  "title": "Calculating the sample size required for developing a clinical prediction model",
-  "author": [
-   {
-    "family": "Riley",
-    "given": "Richard D"
-   },
-   {
-    "family": "Ensor",
-    "given": "Joie"
-   },
-   {
-    "family": "Snell",
-    "given": "Kym I E"
-   },
-   {
-    "family": "Harrell",
-    "given": "Frank E"
-   },
-   {
-    "family": "Martin",
-    "given": "Glen P"
-   },
-   {
-    "family": "Reitsma",
-    "given": "Johannes B"
-   },
-   {
-    "family": "Moons",
-    "given": "Karel G M"
-   },
-   {
-    "family": "Collins",
-    "given": "Gary"
-   },
-   {
-    "family": "van Smeden",
-    "given": "Maarten"
-   }
-  ],
-  "container-title": "BMJ",
-  "page": "m441",
-  "issued": {
-   "date-parts": [
-    [
-     2020,
-     3,
-     18
-    ]
-   ]
-  },
-  "DOI": "10.1136/bmj.m441",
-  "URL": "http://dx.doi.org/10.1136/bmj.m441",
-  "publisher": "BMJ",
-  "volume": "368",
-  "id": "riley2020",
-  "citation-key": "riley2020"
- },
- {
-  "type": "article-journal",
   "title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
   "author": [
    {
@@ -2803,48 +2049,6 @@
   "publisher": "Springer Science and Business Media LLC",
   "id": "chicco2020",
   "citation-key": "chicco2020"
- },
- {
-  "type": "article-journal",
-  "title": "Calibration: the Achilles heel of predictive analytics",
-  "author": [
-   {
-    "family": "Van Calster",
-    "given": "Ben"
-   },
-   {
-    "family": "McLernon",
-    "given": "David J."
-   },
-   {
-    "family": "van Smeden",
-    "given": "Maarten"
-   },
-   {
-    "family": "Wynants",
-    "given": "Laure"
-   },
-   {
-    "family": "Steyerberg",
-    "given": "Ewout W."
-   }
-  ],
-  "container-title": "BMC Medicine",
-  "volume": "17",
-  "issue": "1",
-  "article-number": "230",
-  "issued": {
-   "date-parts": [
-    [
-     2019
-    ]
-   ]
-  },
-  "DOI": "10.1186/s12916-019-1466-7",
-  "URL": "http://dx.doi.org/10.1186/s12916-019-1466-7",
-  "publisher": "Springer Science and Business Media LLC",
-  "id": "vancalster2019",
-  "citation-key": "vancalster2019"
  },
  {
   "type": "article-journal",
@@ -3042,35 +2246,6 @@
  },
  {
   "type": "article-journal",
-  "title": "Peeking Inside the Black-Box: A Survey on Explainable Artificial Intelligence (XAI)",
-  "author": [
-   {
-    "family": "Adadi",
-    "given": "Amina"
-   },
-   {
-    "family": "Berrada",
-    "given": "Mohammed"
-   }
-  ],
-  "container-title": "IEEE Access",
-  "volume": "6",
-  "page": "52138-52160",
-  "issued": {
-   "date-parts": [
-    [
-     2018
-    ]
-   ]
-  },
-  "DOI": "10.1109/access.2018.2870052",
-  "URL": "http://dx.doi.org/10.1109/access.2018.2870052",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "adadi2018",
-  "citation-key": "adadi2018"
- },
- {
-  "type": "article-journal",
   "title": "A Comparative Analysis of LIME and SHAP Interpreters With Explainable ML-Based Diabetes Predictions",
   "author": [
    {
@@ -3107,81 +2282,6 @@
   "citation-key": "ahmed2024"
  },
  {
-  "type": "article-journal",
-  "title": "Explainable Prediction of Acute Myocardial Infarction Using Machine Learning and Shapley Values",
-  "author": [
-   {
-    "family": "Ibrahim",
-    "given": "Lujain"
-   },
-   {
-    "family": "Mesinovic",
-    "given": "Munib"
-   },
-   {
-    "family": "Yang",
-    "given": "Kai-Wen"
-   },
-   {
-    "family": "Eid",
-    "given": "Mohamad A."
-   }
-  ],
-  "container-title": "IEEE Access",
-  "volume": "8",
-  "page": "210410-210417",
-  "issued": {
-   "date-parts": [
-    [
-     2020
-    ]
-   ]
-  },
-  "DOI": "10.1109/access.2020.3040166",
-  "URL": "http://dx.doi.org/10.1109/access.2020.3040166",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "ibrahim2020",
-  "citation-key": "ibrahim2020"
- },
- {
-  "type": "article-journal",
-  "title": "Interpretability in healthcare: A comparative study of local machine learning interpretability techniques",
-  "author": [
-   {
-    "family": "ElShawi",
-    "given": "Radwa"
-   },
-   {
-    "family": "Sherif",
-    "given": "Youssef"
-   },
-   {
-    "family": "Al‐Mallah",
-    "given": "Mouaz"
-   },
-   {
-    "family": "Sakr",
-    "given": "Sherif"
-   }
-  ],
-  "container-title": "Computational Intelligence",
-  "volume": "37",
-  "issue": "4",
-  "page": "1633-1650",
-  "issued": {
-   "date-parts": [
-    [
-     2021
-    ]
-   ]
-  },
-  "DOI": "10.1111/coin.12410",
-  "URL": "http://dx.doi.org/10.1111/coin.12410",
-  "publisher": "Wiley",
-  "id": "elshawi2019",
-  "citation-key": "elshawi2019"
- },
- {
   "type": "book",
   "title": "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling",
   "author": [
@@ -3207,116 +2307,6 @@
   "ISBN": "978-1-118-53080-1",
   "id": "kimball2013",
   "citation-key": "kimball2013"
- },
- {
-  "type": "article-journal",
-  "title": "Data Cube: A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals",
-  "author": [
-   {
-    "family": "Gray",
-    "given": "Jim"
-   },
-   {
-    "family": "Chaudhuri",
-    "given": "Surajit"
-   },
-   {
-    "family": "Bosworth",
-    "given": "Adam"
-   },
-   {
-    "family": "Layman",
-    "given": "Andrew"
-   },
-   {
-    "family": "Reichart",
-    "given": "Don"
-   },
-   {
-    "family": "Venkatrao",
-    "given": "Murali"
-   },
-   {
-    "family": "Pellow",
-    "given": "Frank"
-   },
-   {
-    "family": "Pirahesh",
-    "given": "Hamid"
-   }
-  ],
-  "container-title": "Data Mining and Knowledge Discovery",
-  "volume": "1",
-  "issue": "1",
-  "page": "29-53",
-  "issued": {
-   "date-parts": [
-    [
-     1997
-    ]
-   ]
-  },
-  "DOI": "10.1023/a:1009726021843",
-  "URL": "http://dx.doi.org/10.1023/a:1009726021843",
-  "publisher": "Springer Science and Business Media LLC",
-  "id": "gray1997",
-  "citation-key": "gray1997"
- },
- {
-  "type": "article-journal",
-  "title": "An overview of data warehousing and OLAP technology",
-  "author": [
-   {
-    "family": "Chaudhuri",
-    "given": "Surajit"
-   },
-   {
-    "family": "Dayal",
-    "given": "Umeshwar"
-   }
-  ],
-  "container-title": "ACM SIGMOD Record",
-  "volume": "26",
-  "issue": "1",
-  "page": "65-74",
-  "issued": {
-   "date-parts": [
-    [
-     1997
-    ]
-   ]
-  },
-  "DOI": "10.1145/248603.248616",
-  "URL": "http://dx.doi.org/10.1145/248603.248616",
-  "publisher": "Association for Computing Machinery (ACM)",
-  "id": "chaudhuri1997",
-  "citation-key": "chaudhuri1997"
- },
- {
-  "type": "article-journal",
-  "title": "A Survey of Extract–Transform–Load Technology",
-  "author": [
-   {
-    "family": "Vassiliadis",
-    "given": "Panos"
-   }
-  ],
-  "container-title": "International Journal of Data Warehousing and Mining",
-  "volume": "5",
-  "issue": "3",
-  "page": "1-27",
-  "issued": {
-   "date-parts": [
-    [
-     2009
-    ]
-   ]
-  },
-  "DOI": "10.4018/jdwm.2009070101",
-  "URL": "http://dx.doi.org/10.4018/jdwm.2009070101",
-  "publisher": "IGI Global Scientific Publishing",
-  "id": "vassiliadis2009",
-  "citation-key": "vassiliadis2009"
  },
  {
   "type": "paper-conference",
@@ -3352,183 +2342,6 @@
   "URL": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf",
   "id": "armbrust2021",
   "citation-key": "armbrust2021"
- },
- {
-  "type": "article-journal",
-  "title": "Delta lake: high-performance ACID table storage over cloud object stores",
-  "author": [
-   {
-    "family": "Armbrust",
-    "given": "Michael"
-   },
-   {
-    "family": "Das",
-    "given": "Tathagata"
-   },
-   {
-    "family": "Sun",
-    "given": "Liwen"
-   },
-   {
-    "family": "Yavuz",
-    "given": "Burak"
-   },
-   {
-    "family": "Zhu",
-    "given": "Shixiong"
-   },
-   {
-    "family": "Murthy",
-    "given": "Mukul"
-   },
-   {
-    "family": "Torres",
-    "given": "Joseph"
-   },
-   {
-    "family": "van Hovell",
-    "given": "Herman"
-   },
-   {
-    "family": "Ionescu",
-    "given": "Adrian"
-   },
-   {
-    "family": "Łuszczak",
-    "given": "Alicja"
-   },
-   {
-    "family": "Świtakowski",
-    "given": "Michał"
-   },
-   {
-    "family": "Szafrański",
-    "given": "Michał"
-   },
-   {
-    "family": "Li",
-    "given": "Xiao"
-   },
-   {
-    "family": "Ueshin",
-    "given": "Takuya"
-   },
-   {
-    "family": "Mokhtar",
-    "given": "Mostafa"
-   },
-   {
-    "family": "Boncz",
-    "given": "Peter"
-   },
-   {
-    "family": "Ghodsi",
-    "given": "Ali"
-   },
-   {
-    "family": "Paranjpye",
-    "given": "Sameer"
-   },
-   {
-    "family": "Senster",
-    "given": "Pieter"
-   },
-   {
-    "family": "Xin",
-    "given": "Reynold"
-   },
-   {
-    "family": "Zaharia",
-    "given": "Matei"
-   }
-  ],
-  "container-title": "Proceedings of the VLDB Endowment",
-  "volume": "13",
-  "issue": "12",
-  "page": "3411-3424",
-  "issued": {
-   "date-parts": [
-    [
-     2020
-    ]
-   ]
-  },
-  "DOI": "10.14778/3415478.3415560",
-  "URL": "http://dx.doi.org/10.14778/3415478.3415560",
-  "publisher": "Association for Computing Machinery (ACM)",
-  "id": "armbrust2020",
-  "citation-key": "armbrust2020"
- },
- {
-  "type": "article-journal",
-  "title": "Data Lakes: A Survey of Functions and Systems",
-  "author": [
-   {
-    "family": "Hai",
-    "given": "Rihan"
-   },
-   {
-    "family": "Koutras",
-    "given": "Christos"
-   },
-   {
-    "family": "Quix",
-    "given": "Christoph"
-   },
-   {
-    "family": "Jarke",
-    "given": "Matthias"
-   }
-  ],
-  "container-title": "IEEE Transactions on Knowledge and Data Engineering",
-  "volume": "35",
-  "issue": "12",
-  "page": "12571-12590",
-  "issued": {
-   "date-parts": [
-    [
-     2023
-    ]
-   ]
-  },
-  "DOI": "10.1109/tkde.2023.3270101",
-  "URL": "http://dx.doi.org/10.1109/tkde.2023.3270101",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "hai2023",
-  "citation-key": "hai2023"
- },
- {
-  "type": "paper-conference",
-  "title": "A Novel Approach on Machine Learning based Data Warehousing for Intelligent Healthcare Services",
-  "author": [
-   {
-    "family": "Sakib",
-    "given": "Nazmus"
-   },
-   {
-    "family": "Jamil",
-    "given": "Shah Jalal"
-   },
-   {
-    "family": "Mukta",
-    "given": "Saddam Hossain"
-   }
-  ],
-  "container-title": "2022 IEEE Region 10 Symposium (TENSYMP)",
-  "page": "1-5",
-  "issued": {
-   "date-parts": [
-    [
-     2022
-    ]
-   ]
-  },
-  "DOI": "10.1109/tensymp54529.2022.9864564",
-  "URL": "http://dx.doi.org/10.1109/tensymp54529.2022.9864564",
-  "publisher": "IEEE",
-  "event": "2022 IEEE Region 10 Symposium (TENSYMP)",
-  "id": "sakib2022",
-  "citation-key": "sakib2022"
  },
  {
   "type": "paper-conference",
@@ -3567,132 +2380,34 @@
   "citation-key": "buneman2001"
  },
  {
-  "type": "paper-conference",
-  "title": "Big data provenance: Challenges, state of the art and opportunities",
+  "type": "article-journal",
+  "title": "Beyond Accuracy: What Data Quality Means to Data Consumers",
   "author": [
    {
     "family": "Wang",
-    "given": "Jianwu"
+    "given": "Richard Y."
    },
    {
-    "family": "Crawl",
-    "given": "Daniel"
-   },
-   {
-    "family": "Purawat",
-    "given": "Shweta"
-   },
-   {
-    "family": "Nguyen",
-    "given": "Mai"
-   },
-   {
-    "family": "Altintas",
-    "given": "Ilkay"
+    "family": "Strong",
+    "given": "Diane M."
    }
   ],
-  "container-title": "2015 IEEE International Conference on Big Data (Big Data)",
-  "page": "2509-2516",
+  "container-title": "Journal of Management Information Systems",
+  "volume": "12",
+  "issue": "4",
+  "page": "5-33",
   "issued": {
    "date-parts": [
     [
-     2015
+     1996
     ]
    ]
   },
-  "DOI": "10.1109/bigdata.2015.7364047",
-  "URL": "http://dx.doi.org/10.1109/bigdata.2015.7364047",
-  "publisher": "IEEE",
-  "event": "2015 IEEE International Conference on Big Data (Big Data)",
-  "id": "wang2015prov",
-  "citation-key": "wang2015prov"
- },
- {
-  "type": "paper-conference",
-  "title": "SAC: A System for Big Data Lineage Tracking",
-  "author": [
-   {
-    "family": "Tang",
-    "given": "Mingjie"
-   },
-   {
-    "family": "Shao",
-    "given": "Saisai"
-   },
-   {
-    "family": "Yang",
-    "given": "Weiqing"
-   },
-   {
-    "family": "Liang",
-    "given": "Yanbo"
-   },
-   {
-    "family": "Yu",
-    "given": "Yongyang"
-   },
-   {
-    "family": "Saha",
-    "given": "Bikas"
-   },
-   {
-    "family": "Hyun",
-    "given": "Dongjoon"
-   }
-  ],
-  "container-title": "2019 IEEE 35th International Conference on Data Engineering (ICDE)",
-  "page": "1964-1967",
-  "issued": {
-   "date-parts": [
-    [
-     2019
-    ]
-   ]
-  },
-  "DOI": "10.1109/icde.2019.00215",
-  "URL": "http://dx.doi.org/10.1109/icde.2019.00215",
-  "publisher": "IEEE",
-  "event": "2019 IEEE 35th International Conference on Data Engineering (ICDE)",
-  "id": "tang2019sac",
-  "citation-key": "tang2019sac"
- },
- {
-  "type": "article-journal",
-  "title": "Methodologies for data quality assessment and improvement",
-  "author": [
-   {
-    "family": "Batini",
-    "given": "Carlo"
-   },
-   {
-    "family": "Cappiello",
-    "given": "Cinzia"
-   },
-   {
-    "family": "Francalanci",
-    "given": "Chiara"
-   },
-   {
-    "family": "Maurino",
-    "given": "Andrea"
-   }
-  ],
-  "container-title": "ACM Computing Surveys",
-  "volume": "41",
-  "issue": "3",
-  "page": "1-52",
-  "issued": {
-   "date-parts": [
-    [
-     2009
-    ]
-   ]
-  },
-  "DOI": "10.1145/1541880.1541883",
-  "URL": "http://dx.doi.org/10.1145/1541880.1541883",
-  "publisher": "Association for Computing Machinery (ACM)",
-  "id": "batini2009",
-  "citation-key": "batini2009"
+  "DOI": "10.1080/07421222.1996.11518099",
+  "URL": "http://dx.doi.org/10.1080/07421222.1996.11518099",
+  "publisher": "Informa UK Limited",
+  "id": "wang1996",
+  "citation-key": "wang1996"
  },
  {
   "type": "article-journal",
@@ -4087,52 +2802,6 @@
   "publisher": "Public Library of Science (PLoS)",
   "id": "sandve2013",
   "citation-key": "sandve2013"
- },
- {
-  "type": "article-journal",
-  "title": "Toward Long-Term and Archivable Reproducibility",
-  "author": [
-   {
-    "family": "Akhlaghi",
-    "given": "Mohammad"
-   },
-   {
-    "family": "Infante-Sainz",
-    "given": "Raul"
-   },
-   {
-    "family": "Roukema",
-    "given": "Boudewijn F."
-   },
-   {
-    "family": "Khellat",
-    "given": "Mohammadreza"
-   },
-   {
-    "family": "Valls-Gabaud",
-    "given": "David"
-   },
-   {
-    "family": "Baena-Galle",
-    "given": "Roberto"
-   }
-  ],
-  "container-title": "Computing in Science & Engineering",
-  "volume": "23",
-  "issue": "3",
-  "page": "82-91",
-  "issued": {
-   "date-parts": [
-    [
-     2021
-    ]
-   ]
-  },
-  "DOI": "10.1109/mcse.2021.3072860",
-  "URL": "http://dx.doi.org/10.1109/mcse.2021.3072860",
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "id": "akhlaghi2021",
-  "citation-key": "akhlaghi2021"
  },
  {
   "type": "report",
@@ -4613,29 +3282,6 @@
   "citation-key": "who2011"
  },
  {
-  "type": "report",
-  "title": "Obesity: Preventing and managing the global epidemic. Report of a WHO consultation",
-  "author": [
-   {
-    "literal": "World Health Organization"
-   }
-  ],
-  "collection-title": "WHO Technical Report Series",
-  "number": "894",
-  "publisher": "World Health Organization",
-  "publisher-place": "Geneva, Switzerland",
-  "issued": {
-   "date-parts": [
-    [
-     2000
-    ]
-   ]
-  },
-  "URL": "https://iris.who.int/handle/10665/42330",
-  "id": "who2000",
-  "citation-key": "who2000"
- },
- {
   "type": "article-journal",
   "title": "2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines",
   "author": [
@@ -4878,28 +3524,6 @@
  },
  {
   "type": "report",
-  "title": "Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report",
-  "author": [
-   {
-    "literal": "National Heart, Lung, and Blood Institute"
-   }
-  ],
-  "number": "NIH Publication No. 98-4083",
-  "publisher": "National Institutes of Health",
-  "publisher-place": "Bethesda, MD, USA",
-  "issued": {
-   "date-parts": [
-    [
-     1998
-    ]
-   ]
-  },
-  "URL": "https://www.ncbi.nlm.nih.gov/books/NBK2003/",
-  "id": "nhlbi1998",
-  "citation-key": "nhlbi1998"
- },
- {
-  "type": "report",
   "title": "Dietary Guidelines for Americans, 2020–2025",
   "edition": "9",
   "author": [
@@ -5077,52 +3701,6 @@
  },
  {
   "type": "article-journal",
-  "title": "A new predictive equation for resting energy expenditure in healthy individuals",
-  "author": [
-   {
-    "family": "Mifflin",
-    "given": "MD"
-   },
-   {
-    "family": "St Jeor",
-    "given": "ST"
-   },
-   {
-    "family": "Hill",
-    "given": "LA"
-   },
-   {
-    "family": "Scott",
-    "given": "BJ"
-   },
-   {
-    "family": "Daugherty",
-    "given": "SA"
-   },
-   {
-    "family": "Koh",
-    "given": "YO"
-   }
-  ],
-  "container-title": "The American Journal of Clinical Nutrition",
-  "volume": "51",
-  "issue": "2",
-  "page": "241-247",
-  "issued": {
-   "date-parts": [
-    [
-     1990
-    ]
-   ]
-  },
-  "DOI": "10.1093/ajcn/51.2.241",
-  "URL": "http://dx.doi.org/10.1093/ajcn/51.2.241",
-  "publisher": "Elsevier BV",
-  "id": "mifflin1990",
-  "citation-key": "mifflin1990"
- },
- {
-  "type": "article-journal",
   "title": "Scikit-learn: Machine learning in Python",
   "author": [
    {
@@ -5294,6 +3872,310 @@
  },
  {
   "type": "article-journal",
+  "title": "Calibration: the Achilles heel of predictive analytics",
+  "author": [
+   {
+    "family": "Van Calster",
+    "given": "Ben"
+   },
+   {
+    "family": "McLernon",
+    "given": "David J."
+   },
+   {
+    "family": "van Smeden",
+    "given": "Maarten"
+   },
+   {
+    "family": "Wynants",
+    "given": "Laure"
+   },
+   {
+    "family": "Steyerberg",
+    "given": "Ewout W."
+   }
+  ],
+  "container-title": "BMC Medicine",
+  "volume": "17",
+  "issue": "1",
+  "article-number": "230",
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "DOI": "10.1186/s12916-019-1466-7",
+  "URL": "http://dx.doi.org/10.1186/s12916-019-1466-7",
+  "publisher": "Springer Science and Business Media LLC",
+  "id": "vancalster2019",
+  "citation-key": "vancalster2019"
+ },
+ {
+  "type": "article-journal",
+  "title": "CKD Awareness Among US Adults by Future Risk of Kidney Failure",
+  "author": [
+   {
+    "family": "Chu",
+    "given": "Chi D."
+   },
+   {
+    "family": "McCulloch",
+    "given": "Charles E."
+   },
+   {
+    "family": "Banerjee",
+    "given": "Tanushree"
+   },
+   {
+    "family": "Pavkov",
+    "given": "Meda E."
+   },
+   {
+    "family": "Burrows",
+    "given": "Nilka R."
+   },
+   {
+    "family": "Gillespie",
+    "given": "Brenda W."
+   },
+   {
+    "family": "Saran",
+    "given": "Rajiv"
+   },
+   {
+    "family": "Shlipak",
+    "given": "Michael G."
+   },
+   {
+    "family": "Powe",
+    "given": "Neil R."
+   },
+   {
+    "family": "Tuot",
+    "given": "Delphine S."
+   },
+   {
+    "family": "Saran",
+    "given": "Rajiv"
+   },
+   {
+    "family": "Shahinian",
+    "given": "Vahakn"
+   },
+   {
+    "family": "Heung",
+    "given": "Michael"
+   },
+   {
+    "family": "Gillespie",
+    "given": "Brenda"
+   },
+   {
+    "family": "Morgenstern",
+    "given": "Hal"
+   },
+   {
+    "family": "Herman",
+    "given": "William"
+   },
+   {
+    "family": "Zivin",
+    "given": "Kara"
+   },
+   {
+    "family": "Bragg-Gresham",
+    "given": "Jennifer"
+   },
+   {
+    "family": "Steffick",
+    "given": "Diane"
+   },
+   {
+    "family": "Han",
+    "given": "Yun"
+   },
+   {
+    "family": "Zhang",
+    "given": "Xiaosong"
+   },
+   {
+    "family": "Li",
+    "given": "Yiting"
+   },
+   {
+    "family": "Kurtz",
+    "given": "Vivian"
+   },
+   {
+    "family": "Wyncott",
+    "given": "April"
+   },
+   {
+    "family": "Powe",
+    "given": "Neil"
+   },
+   {
+    "family": "Banerjee",
+    "given": "Tanushree"
+   },
+   {
+    "family": "Tuot",
+    "given": "Delphine S."
+   },
+   {
+    "family": "Hsu",
+    "given": "Chi-yuan"
+   },
+   {
+    "family": "McCulloch",
+    "given": "Charles E."
+   },
+   {
+    "family": "Crews",
+    "given": "Deidra"
+   },
+   {
+    "family": "Hsu",
+    "given": "Raymond"
+   },
+   {
+    "family": "Johansen",
+    "given": "Kirsten"
+   },
+   {
+    "family": "Shlipak",
+    "given": "Michael"
+   },
+   {
+    "family": "Canela",
+    "given": "Janet"
+   },
+   {
+    "family": "Burrows",
+    "given": "Nilka Ríos"
+   },
+   {
+    "family": "Eberhardt",
+    "given": "Mark"
+   },
+   {
+    "family": "Mondesire",
+    "given": "Juanita"
+   },
+   {
+    "family": "Patel",
+    "given": "Priti"
+   },
+   {
+    "family": "Pavkov",
+    "given": "Meda"
+   },
+   {
+    "family": "Rolka",
+    "given": "Deborah"
+   },
+   {
+    "family": "Saydah",
+    "given": "Sharon"
+   },
+   {
+    "family": "Shrestha",
+    "given": "Sundar"
+   },
+   {
+    "family": "Waller",
+    "given": "Larry"
+   }
+  ],
+  "container-title": "American Journal of Kidney Diseases",
+  "volume": "76",
+  "issue": "2",
+  "page": "174-183",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1053/j.ajkd.2020.01.007",
+  "URL": "http://dx.doi.org/10.1053/j.ajkd.2020.01.007",
+  "publisher": "Elsevier BV",
+  "id": "chu2020",
+  "citation-key": "chu2020"
+ },
+ {
+  "type": "article-journal",
+  "title": "A new predictive equation for resting energy expenditure in healthy individuals",
+  "author": [
+   {
+    "family": "Mifflin",
+    "given": "MD"
+   },
+   {
+    "family": "St Jeor",
+    "given": "ST"
+   },
+   {
+    "family": "Hill",
+    "given": "LA"
+   },
+   {
+    "family": "Scott",
+    "given": "BJ"
+   },
+   {
+    "family": "Daugherty",
+    "given": "SA"
+   },
+   {
+    "family": "Koh",
+    "given": "YO"
+   }
+  ],
+  "container-title": "The American Journal of Clinical Nutrition",
+  "volume": "51",
+  "issue": "2",
+  "page": "241-247",
+  "issued": {
+   "date-parts": [
+    [
+     1990
+    ]
+   ]
+  },
+  "DOI": "10.1093/ajcn/51.2.241",
+  "URL": "http://dx.doi.org/10.1093/ajcn/51.2.241",
+  "publisher": "Elsevier BV",
+  "id": "mifflin1990",
+  "citation-key": "mifflin1990"
+ },
+ {
+  "type": "report",
+  "title": "Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report",
+  "author": [
+   {
+    "literal": "National Heart, Lung, and Blood Institute"
+   }
+  ],
+  "number": "NIH Publication No. 98-4083",
+  "publisher": "National Institutes of Health",
+  "publisher-place": "Bethesda, MD, USA",
+  "issued": {
+   "date-parts": [
+    [
+     1998
+    ]
+   ]
+  },
+  "URL": "https://www.ncbi.nlm.nih.gov/books/NBK2003/",
+  "id": "nhlbi1998",
+  "citation-key": "nhlbi1998"
+ },
+ {
+  "type": "article-journal",
   "title": "Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls",
   "author": [
    {
@@ -5344,32 +4226,6 @@
   "publisher": "BMJ",
   "id": "sterne2009",
   "citation-key": "sterne2009"
- },
- {
-  "type": "article-journal",
-  "title": "Inference and missing data",
-  "author": [
-   {
-    "family": "Rubin",
-    "given": "Donald B."
-   }
-  ],
-  "container-title": "Biometrika",
-  "volume": "63",
-  "issue": "3",
-  "page": "581-592",
-  "issued": {
-   "date-parts": [
-    [
-     1976
-    ]
-   ]
-  },
-  "DOI": "10.1093/biomet/63.3.581",
-  "URL": "http://dx.doi.org/10.1093/biomet/63.3.581",
-  "publisher": "Oxford University Press (OUP)",
-  "id": "rubin1976",
-  "citation-key": "rubin1976"
  },
  {
   "type": "article-journal",
