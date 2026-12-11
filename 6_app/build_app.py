@@ -41,6 +41,7 @@ def main():
     data = {
         "cells": clean(db.rows(cell_sql.format(keys="age_group, sex, steps_level"))),
         "cells_both_sexes": clean(db.rows(cell_sql.format(keys="age_group, steps_level"))),
+        "measures": clean(db.rows("SELECT measure, unit, plausible_low, plausible_high FROM meta.measure WHERE plausible_low IS NOT NULL")),
         "guidelines": clean(db.rows("SELECT measure, level, severity, sex, low, high, unit, age_from, age_to, factor, meaning, source FROM silver.guideline ORDER BY guideline_id")),
         "steps_vs_sugar": clean(db.rows("SELECT * FROM gold.vw_steps_vs_sugar")),
         "steps_vs_death": clean(db.rows("SELECT * FROM gold.vw_steps_vs_death")),

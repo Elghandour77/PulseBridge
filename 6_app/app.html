@@ -319,10 +319,92 @@ T.ar.findLede = "إجابات من أكتر من 3,000 بالغ أمريكي ل�
 T.en.checkLede = "Your watch sees your steps and sleep. It cannot see your blood. Enter what you know: the models rank your check-up and tell you which test to ask for first, with your calories and plate.";
 T.ar.checkLede = "ساعتك بتشوف خطواتك ونومك، بس مش شايفة دمك. اكتب اللي تعرفه: الموديلات بترتب كشفك وتقولك تطلب أنهي تحليل الأول، ومعاهم سعراتك وطبقك.";
 T.en.f3b = "A high result that no doctor ever mentioned"; T.ar.f3b = "نتيجة عالية محدش قالها للشخص قبل كده";
+// lab results, the plate from the results, the step goal
+Object.assign(T.en, {
+  blood: "Your lab results, if you have them",
+  bloodNote: "Type the numbers from your lab report. Each one is placed in its guideline level, the same levels the study uses. Nothing leaves this device.",
+  lab: { hba1c: "HbA1c (sugar)", fasting: "Fasting sugar", cholv: "Total cholesterol", ldl: "LDL (bad cholesterol)", hdl: "HDL (good cholesterol)",
+         trig: "Triglycerides", sbp: "Blood pressure, top number", dbp: "Blood pressure, bottom number", creat: "Creatinine", acr: "Urine albumin (ACR)",
+         hgb: "Hemoglobin", egfr: "Kidney filtering (eGFR)" },
+  egfrFrom: "calculated from creatinine, age and sex (CKD-EPI 2021)", needSex: "add your sex", needAgeSex: "add your age and sex",
+  lvl: { normal: "Normal", prediabetes: "Prediabetes", diabetes: "Diabetes range", desirable: "Desirable", borderline_high: "Borderline high", high: "High",
+         optimal: "Optimal", near_optimal: "Near optimal", very_high: "Very high", low: "Low", elevated: "Elevated", stage_1: "Stage 1", stage_2: "Stage 2",
+         mildly_decreased: "Mildly decreased", decreased: "Decreased", severely_decreased: "Severely decreased",
+         moderately_increased: "Moderately increased", severely_increased: "Severely increased", anemia: "Anemia" },
+  plate: "Your plate, from your results",
+  plateLede: "The limits from the guidelines that matter for the results that are not normal. The guidelines are for healthy eating, not a treatment: your doctor or a dietitian makes the plan for you.",
+  area: { sugar: "Blood sugar", fats: "Blood fats", pressure: "Blood pressure", kidney: "Kidneys", count: "Hemoglobin" },
+  addedSugar: g => g ? `Added sugars: under 10 % of calories (${g} g a day for you)` : "Added sugars: under 10 % of calories",
+  wholeGrains: "Make at least half of your grains whole grains",
+  fiberG: g => g ? `Fiber: at least 14 g per 1,000 kcal (${g} g a day for you)` : "Fiber: at least 14 g per 1,000 kcal",
+  loseW: "BMI 25 or more: eat 500 kcal a day less than you need",
+  satFatG: g => g ? `Saturated fat: under 10 % of calories (${g} g a day for you)` : "Saturated fat: under 10 % of calories",
+  replaceFat: "Replace saturated fat with unsaturated fat",
+  sodium: "Sodium (salt): under 2,300 mg a day",
+  kSodium: "Sodium: under 2,000 mg a day (about 5 g of salt)",
+  kProtein: g => g ? `Protein: not more than 1.3 g per kg a day (${g} g for you)` : "Protein: not more than 1.3 g per kg of body weight a day",
+  kLowGfr: g => g ? `eGFR under 30: about 0.8 g of protein per kg a day (${g} g), with your doctor` : "eGFR under 30: about 0.8 g of protein per kg a day, with your doctor",
+  kActive: "Move at least 30 minutes, 5 times a week, and aim for a healthy weight (BMI 20 to 25)",
+  anemiaAdv: "Low hemoglobin has many causes. Ask your doctor to find the cause before you change your diet.",
+  allNormal: "Every result you entered is in the normal range. Keep to the general limits in the calories card.",
+  plateNone: "Add your lab results above to see the limits that matter for them.",
+  plateSrc: "Dietary Guidelines for Americans 2020-2025 · KDIGO 2012 (3.1.13, 3.1.14, 3.1.19, 3.1.21) · NHLBI 1998",
+  goal: "Your step goal", goalTarget: n => `${n} steps a day`,
+  goalWhy: old => old ? "For adults 60 and older, the risk of death stopped falling at about 6,000 to 8,000 steps a day (Paluch 2022, 15 studies)."
+                      : "For adults under 60, the risk of death stopped falling at about 8,000 to 10,000 steps a day (Paluch 2022, 15 studies).",
+  goalAt: "You are at your target.", goalWeeks: w => `Climb 1,000 steps a day each week: ${w} ${w === 1 ? "week" : "weeks"} to your target.`,
+  week: "Week", now: "Now", goalRule: "The 1,000-a-week climb is a PulseBridge rule, not a guideline. Talk to a doctor before a big change in activity.",
+  goalNeed: "Add your age and steps to get your goal."
+});
+Object.assign(T.ar, {
+  blood: "نتايج تحاليلك، لو معاك",
+  bloodNote: "اكتب الأرقام من ورقة التحليل. كل رقم بيتحط في مستواه حسب الإرشادات، نفس المستويات اللي في الدراسة. ولا حاجة بتخرج من جهازك.",
+  lab: { hba1c: "HbA1c (السكر التراكمي)", fasting: "السكر صايم", cholv: "الكوليسترول الكلي", ldl: "LDL (الكوليسترول الضار)", hdl: "HDL (الكوليسترول النافع)",
+         trig: "الدهون الثلاثية", sbp: "الضغط، الرقم الكبير", dbp: "الضغط، الرقم الصغير", creat: "الكرياتينين", acr: "الزلال في البول (ACR)",
+         hgb: "الهيموجلوبين", egfr: "كفاءة الكلى (eGFR)" },
+  egfrFrom: "محسوبة من الكرياتينين والسن والجنس (CKD-EPI 2021)", needSex: "اختار جنسك", needAgeSex: "اكتب سنك واختار جنسك",
+  lvl: { normal: "طبيعي", prediabetes: "ما قبل السكر", diabetes: "نطاق السكري", desirable: "مثالي", borderline_high: "على الحد", high: "عالي",
+         optimal: "أمثل", near_optimal: "قريب من الأمثل", very_high: "عالي جداً", low: "قليل", elevated: "مرتفع شوية", stage_1: "مرحلة 1", stage_2: "مرحلة 2",
+         mildly_decreased: "أقل شوية", decreased: "قليلة", severely_decreased: "قليلة جداً",
+         moderately_increased: "زيادة متوسطة", severely_increased: "زيادة شديدة", anemia: "أنيميا" },
+  plate: "طبقك، من تحاليلك",
+  plateLede: "الحدود اللي في الإرشادات واللي تهم التحاليل اللي مش طبيعية. الإرشادات دي للأكل الصحي مش علاج: دكتورك أو أخصائي التغذية هو اللي يعمل خطتك.",
+  area: { sugar: "السكر", fats: "دهون الدم", pressure: "الضغط", kidney: "الكلى", count: "الهيموجلوبين" },
+  addedSugar: g => g ? `السكر المضاف: أقل من 10% من السعرات (${g} جم في اليوم ليك)` : "السكر المضاف: أقل من 10% من السعرات",
+  wholeGrains: "خلّي نص النشويات على الأقل حبوب كاملة",
+  fiberG: g => g ? `الألياف: 14 جم على الأقل لكل 1,000 سعر (${g} جم في اليوم ليك)` : "الألياف: 14 جم على الأقل لكل 1,000 سعر",
+  loseW: "BMI من 25 وطالع: كُل 500 سعر أقل من احتياجك في اليوم",
+  satFatG: g => g ? `الدهون المشبعة: أقل من 10% من السعرات (${g} جم في اليوم ليك)` : "الدهون المشبعة: أقل من 10% من السعرات",
+  replaceFat: "بدّل الدهون المشبعة بدهون غير مشبعة",
+  sodium: "الصوديوم (الملح): أقل من 2,300 مجم في اليوم",
+  kSodium: "الصوديوم: أقل من 2,000 مجم في اليوم (حوالي 5 جم ملح)",
+  kProtein: g => g ? `البروتين: مش أكتر من 1.3 جم لكل كيلو في اليوم (${g} جم ليك)` : "البروتين: مش أكتر من 1.3 جم لكل كيلو من وزنك في اليوم",
+  kLowGfr: g => g ? `eGFR أقل من 30: حوالي 0.8 جم بروتين لكل كيلو في اليوم (${g} جم)، مع دكتورك` : "eGFR أقل من 30: حوالي 0.8 جم بروتين لكل كيلو في اليوم، مع دكتورك",
+  kActive: "اتحرك 30 دقيقة على الأقل، 5 مرات في الأسبوع، وحاول توصل لوزن صحي (BMI من 20 لـ 25)",
+  anemiaAdv: "الهيموجلوبين القليل ليه أسباب كتير. خلّي دكتورك يعرف السبب قبل ما تغيّر أكلك.",
+  allNormal: "كل النتايج اللي كتبتها في المستوى الطبيعي. التزم بالحدود العامة اللي في كارت السعرات.",
+  plateNone: "اكتب نتايج تحاليلك فوق عشان تشوف الحدود اللي تهمها.",
+  plateSrc: "الإرشادات الغذائية الأمريكية 2020-2025 · KDIGO 2012 (3.1.13، 3.1.14، 3.1.19، 3.1.21) · NHLBI 1998",
+  goal: "هدف خطواتك", goalTarget: n => `${n} خطوة في اليوم`,
+  goalWhy: old => old ? "للي عندهم 60 سنة أو أكتر، خطر الوفاة وقف ينزل عند حوالي 6,000 لـ 8,000 خطوة في اليوم (Paluch 2022، 15 دراسة)."
+                      : "للي أقل من 60 سنة، خطر الوفاة وقف ينزل عند حوالي 8,000 لـ 10,000 خطوة في اليوم (Paluch 2022، 15 دراسة).",
+  goalAt: "إنت عند هدفك.", goalWeeks: w => `زوّد 1,000 خطوة في اليوم كل أسبوع: ${w} ${w === 1 ? "أسبوع" : "أسابيع"} وتوصل لهدفك.`,
+  week: "أسبوع", now: "دلوقتي", goalRule: "الزيادة 1,000 كل أسبوع قاعدة من PulseBridge، مش من الإرشادات. كلّم دكتور قبل أي تغيير كبير في نشاطك.",
+  goalNeed: "اكتب سنك وخطواتك عشان نحسب هدفك."
+});
+// the lab results a person can type: key in S, measure in meta.measure and silver.guideline
+const BLOOD = [
+  { k: "hba1c", m: "sugar_hba1c", u: "%", step: "0.1", area: "sugar" }, { k: "fasting", m: "fasting_sugar", u: "mg/dL", area: "sugar" },
+  { k: "cholv", m: "cholesterol", u: "mg/dL", area: "fats" }, { k: "ldl", m: "ldl", u: "mg/dL", area: "fats" },
+  { k: "hdl", m: "hdl", u: "mg/dL", area: "fats" }, { k: "trig", m: "triglycerides", u: "mg/dL", area: "fats" },
+  { k: "sbp", m: "systolic_bp", u: "mm Hg", area: "pressure" }, { k: "dbp", m: "diastolic_bp", u: "mm Hg", area: "pressure" },
+  { k: "creat", m: "creatinine", u: "mg/dL", step: "0.01", area: "kidney" }, { k: "acr", m: "urine_acr", u: "mg/g", step: "0.1", area: "kidney" },
+  { k: "hgb", m: "hemoglobin", u: "g/dL", step: "0.1", area: "count" }];
 
 // what the models need (gold.vw_ml_features names) from what the person typed
 // the ranges a value must be in to be used: age = the ages the models learned from; the body = meta.measure's plausible ranges
 const RANGE = { age: [20, 79], weight: [20, 300], height: [100, 230], waist: [40, 200], steps: [0, 60000], sleep: [0, 24], hba1c: [2, 20], cholv: [20, 1500] };
+for (const b of BLOOD) { const r = (D.measures || []).find(x => x.measure === b.m); if (r) RANGE[b.k] = [r.plausible_low, r.plausible_high]; }
 const num = v => (v === "" || v == null || isNaN(Number(v))) ? null : Number(v);
 const val = k => { const v = num(S[k]); return v == null || (RANGE[k] && (v < RANGE[k][0] || v > RANGE[k][1])) ? null : v; };   // null = empty or out of range
 const bad = k => S[k] !== "" && val(k) == null;
@@ -335,11 +417,39 @@ function risk(target) {
   return 1 / (1 + Math.exp(-z));
 }
 const CHECKS = [   // one line per test a person can ask for; fats = the higher of the two cholesterol models
-  { key: "sugar", targets: ["t_diabetes"], known: () => S.diab === "yes" || val("hba1c") != null },
-  { key: "fats", targets: ["t_high_cholesterol", "t_low_hdl"], known: () => S.chol === "yes" || val("cholv") != null },
-  { key: "pressure", targets: ["t_high_bp"], known: () => S.bp === "yes" },
-  { key: "kidney", targets: ["t_kidney_disease"], known: () => S.kidney === "yes" },
-  { key: "count", targets: ["t_anemia"], known: () => false }];
+  { key: "sugar", targets: ["t_diabetes"], known: () => S.diab === "yes" || tested("sugar") },
+  { key: "fats", targets: ["t_high_cholesterol", "t_low_hdl"], known: () => S.chol === "yes" || tested("fats") },
+  { key: "pressure", targets: ["t_high_bp"], known: () => S.bp === "yes" || tested("pressure") },
+  { key: "kidney", targets: ["t_kidney_disease"], known: () => S.kidney === "yes" || tested("kidney") },
+  { key: "count", targets: ["t_anemia"], known: () => tested("count") }];
+const tested = area => BLOOD.some(b => b.area === area && val(b.k) != null);
+// the level of a value: the same rows as gold.fn_level (sex-specific rows need the sex)
+function labLevel(measure, v) {
+  if (v == null) return null;
+  const rows = D.guidelines.filter(r => r.measure === measure && r.age_from == null);
+  if (rows.some(r => r.sex) && !S.sex) return { need: "sex" };
+  return rows.find(r => (!r.sex || r.sex === S.sex) && (r.low == null || v >= r.low) && (r.high == null || v < r.high)) || null;
+}
+function egfr() {      // CKD-EPI 2021 (Inker 2021), the same equation as Silver (rule C4)
+  const cr = val("creat"), a = val("age");
+  if (cr == null) return null;
+  if (a == null || !S.sex) return { need: "agesex" };
+  const f = S.sex === "female", k = f ? 0.7 : 0.9, al = f ? -0.241 : -0.302;
+  return { v: 142 * Math.pow(Math.min(cr / k, 1), al) * Math.pow(Math.max(cr / k, 1), -1.2) * Math.pow(0.9938, a) * (f ? 1.012 : 1) };
+}
+function labResults() {      // every typed result with its level; creatinine becomes eGFR
+  const out = [];
+  for (const b of BLOOD) {
+    if (b.k === "creat") {
+      const e = egfr(); if (!e) continue;
+      out.push({ k: "egfr", area: "kidney", v: e.v, u: "mL/min/1.73 m²", g: e.need ? { need: e.need } : labLevel("egfr", e.v), sub: true });
+      continue;
+    }
+    const v = val(b.k); if (v == null) continue;
+    out.push({ k: b.k, area: b.area, v, u: b.u, g: labLevel(b.m, v) });
+  }
+  return out;
+}
 function ranked() {
   return CHECKS.map(c => {
     const best = c.targets.map(t => ({ t, r: risk(t), m: D.models[t] })).sort((a, b) => b.r - a.r)[0];
@@ -351,7 +461,7 @@ function guide(measure, v) {
 }
 let lang = "en", tab = "check";
 try { lang = localStorage.getItem("pb-lang") || (navigator.language || "").startsWith("ar") && "ar" || "en"; } catch (e) {}
-const S = { age: "", sex: "", weight: "", height: "", waist: "", steps: "", sleep: "", diab: "", chol: "", bp: "", kidney: "", hba1c: "", cholv: "" };
+const S = { age: "", sex: "", weight: "", height: "", waist: "", steps: "", sleep: "", diab: "", chol: "", bp: "", kidney: "", hba1c: "", cholv: "", fasting: "", ldl: "", hdl: "", trig: "", sbp: "", dbp: "", creat: "", acr: "", hgb: "" };
 const t = () => T[lang];
 const fmt = n => Number(n).toLocaleString("en", { maximumFractionDigits: 1 });
 const pct = (a, b) => b ? (100 * a / b) : 0;
@@ -411,14 +521,39 @@ function renderCheck() {
     <div class="row"><span class="k">${L.bp}</span>${seg("bp", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div>
     <div class="row"><span class="k">${L.kidney}</span>${seg("kidney", [["yes", L.yes], ["no", L.no], ["unsure", L.unsure]])}</div></div></div>
   <div><p class="sectionLabel">${L.blood} · ${L.optional}</p><div class="group">
-    <div class="row"><label for="hba1c">${L.hba1c}</label><span><input id="hba1c" type="number" inputmode="decimal" step="0.1" placeholder="—" value="${esc(S.hba1c)}" data-in="hba1c"><span class="unit">%</span></span></div>
-    <div class="row"><label for="cholv">${L.cholv}</label><span><input id="cholv" type="number" inputmode="numeric" placeholder="—" value="${esc(S.cholv)}" data-in="cholv"><span class="unit">mg/dL</span></span></div></div></div>
+    ${BLOOD.map(b => `<div class="row"><label for="${b.k}">${L.lab[b.k]}</label><span><input id="${b.k}" type="number" inputmode="decimal" step="${b.step || "1"}" placeholder="—" value="${esc(S[b.k])}" data-in="${b.k}"><span class="unit">${b.u}</span></span></div>`).join("")}</div>
+    <p class="foot">${L.bloodNote}</p></div>
   <div id="results" aria-live="polite" style="display:grid;gap:16px"></div>`;
   document.getElementById("view-check").innerHTML = html;
   document.querySelectorAll("[data-in]").forEach(markInput);
   renderResults();
 }
 
+function plateCard(labs) {      // the guideline limits for each area whose result is not normal
+  const L = t(), w = val("weight"), h = val("height"), a = val("age"), bmi = bmiOf();
+  if (!labs.length) return `<div class="card"><div class="eyebrow">${L.plate}</div><p class="body2">${L.plateNone}</p></div>`;
+  let kcal = null;
+  if (w && h && a && S.sex) {
+    const act = guide("activity", val("steps") || 0), plan = guide("calorie_target", bmi);
+    kcal = Math.round((10 * w + 6.25 * h - 5 * a + (S.sex === "male" ? 5 : -161)) * act.factor) + (plan ? plan.factor : 0);
+  }
+  const g = (share, perG) => kcal ? fmt(Math.round(share * kcal / perG)) : null;
+  const off = area => labs.some(r => r.area === area && r.g && !r.g.need && r.g.severity >= 1);
+  const egfrRow = labs.find(r => r.k === "egfr" && r.g && !r.g.need);
+  const kidney = labs.some(r => r.area === "kidney" && r.g && !r.g.need && r.g.severity >= 2);      // eGFR under 60 or ACR 30+: a sign of CKD (rule K2)
+  const blocks = [];
+  if (off("sugar")) blocks.push(["sugar", [L.addedSugar(g(0.10, 4)), L.wholeGrains, L.fiberG(kcal ? fmt(Math.round(14 * kcal / 1000)) : null), ...(bmi >= 25 ? [L.loseW] : [])]]);
+  if (off("fats")) blocks.push(["fats", [L.satFatG(g(0.10, 9)), L.replaceFat, ...(!off("sugar") && labs.some(r => r.k === "trig" && r.g && r.g.severity >= 1) ? [L.addedSugar(g(0.10, 4))] : [])]]);
+  if (off("pressure") && !kidney) blocks.push(["pressure", [L.sodium]]);
+  if (kidney) blocks.push(["kidney", [L.kSodium, L.kProtein(w ? fmt(Math.round(1.3 * w)) : null),
+    ...(egfrRow && egfrRow.v < 30 ? [L.kLowGfr(w ? fmt(Math.round(0.8 * w)) : null)] : []), L.kActive]]);
+  if (labs.some(r => r.area === "count" && r.g && r.g.level === "anemia")) blocks.push(["count", [L.anemiaAdv]]);
+  const body = blocks.length ? blocks.map(([area, lines]) => `<div style="display:grid;gap:6px"><b style="font-size:15px">${L.area[area]}</b>
+      <div class="group" style="background:var(--card2)">${lines.map(x => `<div class="row"><span class="k">${esc(x)}</span></div>`).join("")}</div></div>`).join("")
+    : `<p class="body2">${L.allNormal}</p>`;
+  return `<div class="card"><div class="eyebrow">${L.plate}</div><p class="body2">${L.plateLede}</p>${body}
+    <p class="foot" style="padding:0">${L.plateSrc}</p></div>`;
+}
 function renderResults() {
   const L = t(), ag = ageGroup(val("age")), tgt = stepTarget(val("age")), steps = val("steps") || 0, sleep = val("sleep") || 0;
   const lvl = steps ? (steps >= tgt ? "at_target" : "below_target") : null;
@@ -431,6 +566,18 @@ function renderResults() {
       ${ring(steps || 0, tgt, "var(--green)", steps ? fmt(Math.round(steps)) : "—", `${L.stepsRing} · ${L.target} ${fmt(tgt)}`)}
       ${ring(sleep || 0, 7, "var(--indigo)", sleep ? fmt(sleep) : "—", `${L.sleepRing} · ${L.target} 7`)}</div>
       <div class="rings"><div style="text-align:center">${sp}</div><div style="text-align:center">${zp}</div></div></div>`;
+  }
+  // the step goal: the guideline target for the age (Paluch 2022), climbing 1,000 a day each week (a PulseBridge rule)
+  if (val("age") != null && steps) {
+    const old = val("age") >= 60, weeks = steps >= tgt ? 0 : Math.ceil((tgt - steps) / 1000);
+    const ladder = weeks ? [[L.now, Math.round(steps)], ...Array.from({ length: weeks }, (_, i) => [`${L.week} ${i + 1}`, Math.min(tgt, Math.round(steps) + 1000 * (i + 1))])] : [];
+    out += `<div class="card"><div class="eyebrow">${L.goal}</div><p class="big">${L.goalTarget(fmt(tgt))}</p><p class="body2">${L.goalWhy(old)}</p>
+      <div class="track" style="height:10px"><div class="fillbar" style="width:${Math.min(100, 100 * steps / tgt).toFixed(1)}%;background:var(--green)"></div></div>
+      ${weeks ? `<p class="body2" style="font-weight:600;color:var(--label)">${L.goalWeeks(weeks)}</p>
+      <div class="chips">${ladder.map(([w, n], i) => `<span class="chip" style="cursor:default${i === ladder.length - 1 ? ";font-weight:600" : ""}">${w}: ${fmt(n)}</span>`).join("")}</div>
+      <p class="foot" style="padding:0">${L.goalRule}</p>` : `<div>${pill("good", L.goalAt)}</div>`}</div>`;
+  } else if (steps || val("age") != null) {
+    out += `<div class="card"><div class="eyebrow">${L.goal}</div><p class="body2">${L.goalNeed}</p></div>`;
   }
   // the test to ask for first
   if (!ag) {
@@ -477,10 +624,14 @@ function renderResults() {
       out += `<div class="card"><div class="eyebrow">${L.diet}</div><p class="body2">${L.dietNeed}</p></div>`;
     }
     // own results
-    const own = [];
-    if (val("hba1c") != null) { const l = level("sugar_hba1c", val("hba1c")); if (l) own.push(`<div class="row"><span class="k">${L.hba1c}</span><span>${pill(l === "normal" ? "good" : l === "prediabetes" ? "warn" : "bad", L.bloodLevel[l])} <span class="v">${fmt(S.hba1c)} %</span></span></div>`); }
-    if (val("cholv") != null) { const l = level("cholesterol", val("cholv")); if (l) own.push(`<div class="row"><span class="k">${L.cholv}</span><span>${pill(l === "desirable" ? "good" : l === "borderline_high" ? "warn" : "bad", L.bloodLevel[l])} <span class="v">${fmt(S.cholv)} mg/dL</span></span></div>`); }
-    if (own.length) out += `<div><p class="sectionLabel">${L.yourBlood}</p><div class="group">${own.join("")}</div><p class="foot">ADA 2024 · NCEP ATP III</p></div>`;
+    const labs = labResults();
+    if (labs.length) out += `<div><p class="sectionLabel">${L.yourBlood}</p><div class="group">${labs.map(r => {
+      const tag = !r.g ? "" : r.g.need ? pill("info", r.g.need === "sex" ? L.needSex : L.needAgeSex)
+        : pill(r.g.severity === 0 ? "good" : r.g.severity === 1 ? "warn" : "bad", L.lvl[r.g.level] || r.g.level);
+      return `<div class="row"><span class="k">${L.lab[r.k]}${r.sub ? `<br><small class="body2" style="font-size:12px">${L.egfrFrom}</small>` : ""}</span>
+        <span>${tag} <span class="v">${r.g && r.g.need ? "" : fmt(Math.round(r.v * 10) / 10)} ${r.g && r.g.need ? "" : r.u}</span></span></div>`; }).join("")}</div>
+      <p class="foot">ADA 2024 · NCEP ATP III · AHA 2017 · KDIGO 2012 · WHO 2011</p></div>`;
+    out += plateCard(labs);
     // people like you
     out += `<div class="card"><div class="eyebrow">${L.like}</div><p class="body2">${esc(g)} · ${fmt(c.people)} ${L.people}</p>
       <div class="stats"><div class="stat"><span class="n">${fmt(pct(c.diabetes, c.sugar_tested))}%</span><span class="t">${L.s1}</span></div>
