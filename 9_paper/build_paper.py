@@ -30,6 +30,9 @@ q = lambda s: pd.read_sql(s, cn)
 R = json.loads((PAPER / "results.json").read_text(encoding="utf8"))
 S = json.loads((WH / "ml_outputs" / "summary.json").read_text(encoding="utf8"))
 REFS = json.loads((PAPER / "refs" / "ieee.json").read_text(encoding="utf8"))
+APP_MODEL = json.loads((WH / "ml_outputs" / "app_model.json").read_text(encoding="utf8"))
+SUS_FILE = PAPER / "sus" / "results" / "sus_summary.json"      # written by sus/analyze_sus.py from the real responses only
+SUS = json.loads(SUS_FILE.read_text(encoding="utf8")) if SUS_FILE.exists() else None
 VIS = pd.read_csv(TAB / "T_visibility_map.csv").rename(columns={"Unnamed: 0": "target"}).set_index("target")
 
 
@@ -61,8 +64,23 @@ def numbers():
         "found_random": f"{sc['found_random_expected']:.0f}",
         "flag_found": f0(fl["found"]), "flag_cases": f0(fl["cases"]), "flag_normal": f0(fl["normal_tests"]),
         "flag_precision": f"{fl['precision']:.2f}",
-        **compute_numbers(),
+        "app_auc_min": f"{min(m['roc_auc'] for m in APP_MODEL.values()):.3f}", "app_auc_max": f"{max(m['roc_auc'] for m in APP_MODEL.values()):.3f}",
+        **compute_numbers(), **sus_numbers(),
     }
+
+
+def sus_numbers():
+    if not SUS:
+        return {}
+    tasks = SUS.get("tasks", {}).values()
+    tries = sum(t["n"] for t in tasks)
+    alone = sum(t["n"] * t["alone_pct"] for t in tasks) / tries if tries else None
+    p = SUS["t_test_vs_68"]["p"]
+    return {"sus_n": f0(SUS["scored"]), "sus_mean": f"{SUS['sus_mean']:.1f}", "sus_sd": f"{SUS['sus_sd']:.1f}",
+            "sus_ci_lo": f"{SUS['ci95'][0]:.1f}", "sus_ci_hi": f"{SUS['ci95'][1]:.1f}", "sus_median": f"{SUS['sus_median']:.1f}",
+            "sus_above": f"{SUS['at_or_above_68_pct']:.0f}", "sus_t": f"{SUS['t_test_vs_68']['t']:.2f}",
+            "sus_p": "< 0.001" if p < 0.001 else f"{p:.3f}", "sus_alpha": f"{SUS['cronbach_alpha']:.2f}",
+            "sus_alone": f"{alone:.0f}" if alone is not None else "n/a"}
 
 
 def compute_numbers():
@@ -441,9 +459,25 @@ def eq_runs(text):
     return out
 
 
+def conditional(md, flags):
+    """Keep a paragraph that starts with {{IF:x}} only when flag x is set, and one with {{IFNOT:x}} only when it is not."""
+    out = []
+    for para in re.split(r"\n\s*\n", md.strip()):
+        m = re.match(r"\s*\{\{IF(NOT)?:([a-z]+)\}\}", para)
+        if m:
+            if bool(flags[m.group(2)]) == bool(m.group(1)):
+                continue
+            para = para[m.end():]
+        out.append(para)
+    if not flags.get("sus"):
+        print("note: no SUS results yet, the usability section prints a placeholder")
+    return "\n\n".join(out)
+
+
 # ---------------------------------------------------------------- parse manuscript
 def build():
     md = (PAPER / "manuscript.md").read_text(encoding="utf8")
+    md = conditional(md, {"sus": SUS is not None})
     N = numbers()
     tabs = re.findall(r"\{\{TAB:([a-z]+)\|", md)
     figs = re.findall(r"\{\{FIG:([a-z]+)\|", md)

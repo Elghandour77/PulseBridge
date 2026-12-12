@@ -36,6 +36,11 @@ DOI_FIX = {
     "elhasnony2022": "10.3390/s22031184",
     "shams2021": "10.1016/j.compbiomed.2021.104606",
     "singh2020": "10.3390/jimaging6060052",
+    # application and usability (checked on the publisher pages, December 2026)
+    "herrmann2024": "10.1016/j.jshs.2023.10.010",
+    "bull2020": "10.1136/bjsports-2020-102955",
+    "bangor2008": "10.1080/10447310802205776",
+    "alghannam2018": "10.1080/10447318.2017.1388099",
 }
 
 # References without a usable DOI, written by hand from the publication itself
@@ -98,6 +103,14 @@ MANUAL = {
                   "author": [{"literal": "National Heart, Lung, and Blood Institute"}], "number": "NIH Publication No. 98-4083",
                   "publisher": "National Institutes of Health", "publisher-place": "Bethesda, MD, USA",
                   "issued": {"date-parts": [[1998]]}, "URL": "https://www.ncbi.nlm.nih.gov/books/NBK2003/"},
+    "brooke1996": {"type": "chapter", "title": "SUS: A ‘quick and dirty’ usability scale",
+                   "author": [{"family": "Brooke", "given": "John"}],
+                   "container-title": "Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and I. L. McClelland, Eds",
+                   "publisher": "Taylor & Francis", "publisher-place": "London, U.K.", "page": "189-194", "issued": {"date-parts": [[1996]]}},
+    "lewis2018": {"type": "article-journal", "title": "Item benchmarks for the System Usability Scale",
+                  "author": [{"family": "Lewis", "given": "James R."}, {"family": "Sauro", "given": "Jeff"}],
+                  "container-title": "Journal of Usability Studies", "volume": "13", "issue": "3", "page": "158-167",
+                  "issued": {"date-parts": [[2018]]}, "URL": "https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Lewis_May2018.pdf"},
     "dga2020": {"type": "report", "title": "Dietary Guidelines for Americans, 2020–2025", "edition": "9",
                 "author": [{"literal": "U.S. Department of Agriculture and U.S. Department of Health and Human Services"}],
                 "publisher": "U.S. Department of Agriculture", "publisher-place": "Washington, DC, USA",

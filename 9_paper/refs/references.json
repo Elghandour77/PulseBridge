@@ -3914,6 +3914,409 @@
  },
  {
   "type": "article-journal",
+  "title": "A new predictive equation for resting energy expenditure in healthy individuals",
+  "author": [
+   {
+    "family": "Mifflin",
+    "given": "MD"
+   },
+   {
+    "family": "St Jeor",
+    "given": "ST"
+   },
+   {
+    "family": "Hill",
+    "given": "LA"
+   },
+   {
+    "family": "Scott",
+    "given": "BJ"
+   },
+   {
+    "family": "Daugherty",
+    "given": "SA"
+   },
+   {
+    "family": "Koh",
+    "given": "YO"
+   }
+  ],
+  "container-title": "The American Journal of Clinical Nutrition",
+  "volume": "51",
+  "issue": "2",
+  "page": "241-247",
+  "issued": {
+   "date-parts": [
+    [
+     1990
+    ]
+   ]
+  },
+  "DOI": "10.1093/ajcn/51.2.241",
+  "URL": "http://dx.doi.org/10.1093/ajcn/51.2.241",
+  "publisher": "Elsevier BV",
+  "id": "mifflin1990",
+  "citation-key": "mifflin1990"
+ },
+ {
+  "type": "article-journal",
+  "title": "2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities",
+  "author": [
+   {
+    "family": "Herrmann",
+    "given": "Stephen D."
+   },
+   {
+    "family": "Willis",
+    "given": "Erik A."
+   },
+   {
+    "family": "Ainsworth",
+    "given": "Barbara E."
+   },
+   {
+    "family": "Barreira",
+    "given": "Tiago V."
+   },
+   {
+    "family": "Hastert",
+    "given": "Mary"
+   },
+   {
+    "family": "Kracht",
+    "given": "Chelsea L."
+   },
+   {
+    "family": "Schuna",
+    "given": "John M."
+   },
+   {
+    "family": "Cai",
+    "given": "Zhenghua"
+   },
+   {
+    "family": "Quan",
+    "given": "Minghui"
+   },
+   {
+    "family": "Tudor-Locke",
+    "given": "Catrine"
+   },
+   {
+    "family": "Whitt-Glover",
+    "given": "Melicia C."
+   },
+   {
+    "family": "Jacobs",
+    "given": "David R."
+   }
+  ],
+  "container-title": "Journal of Sport and Health Science",
+  "volume": "13",
+  "issue": "1",
+  "page": "6-12",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.jshs.2023.10.010",
+  "URL": "http://dx.doi.org/10.1016/j.jshs.2023.10.010",
+  "publisher": "Elsevier BV",
+  "id": "herrmann2024",
+  "citation-key": "herrmann2024"
+ },
+ {
+  "type": "article-journal",
+  "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour",
+  "author": [
+   {
+    "family": "Bull",
+    "given": "Fiona C"
+   },
+   {
+    "family": "Al-Ansari",
+    "given": "Salih S"
+   },
+   {
+    "family": "Biddle",
+    "given": "Stuart"
+   },
+   {
+    "family": "Borodulin",
+    "given": "Katja"
+   },
+   {
+    "family": "Buman",
+    "given": "Matthew P"
+   },
+   {
+    "family": "Cardon",
+    "given": "Greet"
+   },
+   {
+    "family": "Carty",
+    "given": "Catherine"
+   },
+   {
+    "family": "Chaput",
+    "given": "Jean-Philippe"
+   },
+   {
+    "family": "Chastin",
+    "given": "Sebastien"
+   },
+   {
+    "family": "Chou",
+    "given": "Roger"
+   },
+   {
+    "family": "Dempsey",
+    "given": "Paddy C"
+   },
+   {
+    "family": "DiPietro",
+    "given": "Loretta"
+   },
+   {
+    "family": "Ekelund",
+    "given": "Ulf"
+   },
+   {
+    "family": "Firth",
+    "given": "Joseph"
+   },
+   {
+    "family": "Friedenreich",
+    "given": "Christine M"
+   },
+   {
+    "family": "Garcia",
+    "given": "Leandro"
+   },
+   {
+    "family": "Gichu",
+    "given": "Muthoni"
+   },
+   {
+    "family": "Jago",
+    "given": "Russell"
+   },
+   {
+    "family": "Katzmarzyk",
+    "given": "Peter T"
+   },
+   {
+    "family": "Lambert",
+    "given": "Estelle"
+   },
+   {
+    "family": "Leitzmann",
+    "given": "Michael"
+   },
+   {
+    "family": "Milton",
+    "given": "Karen"
+   },
+   {
+    "family": "Ortega",
+    "given": "Francisco B"
+   },
+   {
+    "family": "Ranasinghe",
+    "given": "Chathuranga"
+   },
+   {
+    "family": "Stamatakis",
+    "given": "Emmanuel"
+   },
+   {
+    "family": "Tiedemann",
+    "given": "Anne"
+   },
+   {
+    "family": "Troiano",
+    "given": "Richard P"
+   },
+   {
+    "family": "van der Ploeg",
+    "given": "Hidde P"
+   },
+   {
+    "family": "Wari",
+    "given": "Vicky"
+   },
+   {
+    "family": "Willumsen",
+    "given": "Juana F"
+   }
+  ],
+  "container-title": "British Journal of Sports Medicine",
+  "volume": "54",
+  "issue": "24",
+  "page": "1451-1462",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "DOI": "10.1136/bjsports-2020-102955",
+  "URL": "http://dx.doi.org/10.1136/bjsports-2020-102955",
+  "publisher": "BMJ",
+  "id": "bull2020",
+  "citation-key": "bull2020"
+ },
+ {
+  "type": "report",
+  "title": "Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report",
+  "author": [
+   {
+    "literal": "National Heart, Lung, and Blood Institute"
+   }
+  ],
+  "number": "NIH Publication No. 98-4083",
+  "publisher": "National Institutes of Health",
+  "publisher-place": "Bethesda, MD, USA",
+  "issued": {
+   "date-parts": [
+    [
+     1998
+    ]
+   ]
+  },
+  "URL": "https://www.ncbi.nlm.nih.gov/books/NBK2003/",
+  "id": "nhlbi1998",
+  "citation-key": "nhlbi1998"
+ },
+ {
+  "type": "chapter",
+  "title": "SUS: A ‘quick and dirty’ usability scale",
+  "author": [
+   {
+    "family": "Brooke",
+    "given": "John"
+   }
+  ],
+  "container-title": "Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and I. L. McClelland, Eds",
+  "publisher": "Taylor & Francis",
+  "publisher-place": "London, U.K.",
+  "page": "189-194",
+  "issued": {
+   "date-parts": [
+    [
+     1996
+    ]
+   ]
+  },
+  "id": "brooke1996",
+  "citation-key": "brooke1996"
+ },
+ {
+  "type": "article-journal",
+  "title": "An Empirical Evaluation of the System Usability Scale",
+  "author": [
+   {
+    "family": "Bangor",
+    "given": "Aaron"
+   },
+   {
+    "family": "Kortum",
+    "given": "Philip T."
+   },
+   {
+    "family": "Miller",
+    "given": "James T."
+   }
+  ],
+  "container-title": "International Journal of Human–Computer Interaction",
+  "volume": "24",
+  "issue": "6",
+  "page": "574-594",
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "DOI": "10.1080/10447310802205776",
+  "URL": "http://dx.doi.org/10.1080/10447310802205776",
+  "publisher": "Informa UK Limited",
+  "id": "bangor2008",
+  "citation-key": "bangor2008"
+ },
+ {
+  "type": "article-journal",
+  "title": "Towards a Standard Arabic System Usability Scale: Psychometric Evaluation using Communication Disorder App",
+  "author": [
+   {
+    "family": "AlGhannam",
+    "given": "Bareeq A."
+   },
+   {
+    "family": "Albustan",
+    "given": "Sana A."
+   },
+   {
+    "family": "Al-Hassan",
+    "given": "Abeer A."
+   },
+   {
+    "family": "Albustan",
+    "given": "Lamees A."
+   }
+  ],
+  "container-title": "International Journal of Human–Computer Interaction",
+  "volume": "34",
+  "issue": "9",
+  "page": "799-804",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "DOI": "10.1080/10447318.2017.1388099",
+  "URL": "http://dx.doi.org/10.1080/10447318.2017.1388099",
+  "publisher": "Informa UK Limited",
+  "id": "alghannam2018",
+  "citation-key": "alghannam2018"
+ },
+ {
+  "type": "article-journal",
+  "title": "Item benchmarks for the System Usability Scale",
+  "author": [
+   {
+    "family": "Lewis",
+    "given": "James R."
+   },
+   {
+    "family": "Sauro",
+    "given": "Jeff"
+   }
+  ],
+  "container-title": "Journal of Usability Studies",
+  "volume": "13",
+  "issue": "3",
+  "page": "158-167",
+  "issued": {
+   "date-parts": [
+    [
+     2018
+    ]
+   ]
+  },
+  "URL": "https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Lewis_May2018.pdf",
+  "id": "lewis2018",
+  "citation-key": "lewis2018"
+ },
+ {
+  "type": "article-journal",
   "title": "CKD Awareness Among US Adults by Future Risk of Kidney Failure",
   "author": [
    {
@@ -4105,74 +4508,6 @@
   "publisher": "Elsevier BV",
   "id": "chu2020",
   "citation-key": "chu2020"
- },
- {
-  "type": "article-journal",
-  "title": "A new predictive equation for resting energy expenditure in healthy individuals",
-  "author": [
-   {
-    "family": "Mifflin",
-    "given": "MD"
-   },
-   {
-    "family": "St Jeor",
-    "given": "ST"
-   },
-   {
-    "family": "Hill",
-    "given": "LA"
-   },
-   {
-    "family": "Scott",
-    "given": "BJ"
-   },
-   {
-    "family": "Daugherty",
-    "given": "SA"
-   },
-   {
-    "family": "Koh",
-    "given": "YO"
-   }
-  ],
-  "container-title": "The American Journal of Clinical Nutrition",
-  "volume": "51",
-  "issue": "2",
-  "page": "241-247",
-  "issued": {
-   "date-parts": [
-    [
-     1990
-    ]
-   ]
-  },
-  "DOI": "10.1093/ajcn/51.2.241",
-  "URL": "http://dx.doi.org/10.1093/ajcn/51.2.241",
-  "publisher": "Elsevier BV",
-  "id": "mifflin1990",
-  "citation-key": "mifflin1990"
- },
- {
-  "type": "report",
-  "title": "Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report",
-  "author": [
-   {
-    "literal": "National Heart, Lung, and Blood Institute"
-   }
-  ],
-  "number": "NIH Publication No. 98-4083",
-  "publisher": "National Institutes of Health",
-  "publisher-place": "Bethesda, MD, USA",
-  "issued": {
-   "date-parts": [
-    [
-     1998
-    ]
-   ]
-  },
-  "URL": "https://www.ncbi.nlm.nih.gov/books/NBK2003/",
-  "id": "nhlbi1998",
-  "citation-key": "nhlbi1998"
  },
  {
   "type": "article-journal",

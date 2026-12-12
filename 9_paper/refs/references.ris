@@ -1479,6 +1479,167 @@ ID  - vancalster2019
 ER  - 
 
 TY  - JOUR
+AU  - Mifflin, MD
+AU  - St Jeor, ST
+AU  - Hill, LA
+AU  - Scott, BJ
+AU  - Daugherty, SA
+AU  - Koh, YO
+TI  - A new predictive equation for resting energy expenditure in healthy individuals
+JO  - The American Journal of Clinical Nutrition
+PY  - 1990
+VL  - 51
+IS  - 2
+DO  - 10.1093/ajcn/51.2.241
+UR  - http://dx.doi.org/10.1093/ajcn/51.2.241
+PB  - Elsevier BV
+SP  - 241
+EP  - 247
+ID  - mifflin1990
+ER  - 
+
+TY  - JOUR
+AU  - Herrmann, Stephen D.
+AU  - Willis, Erik A.
+AU  - Ainsworth, Barbara E.
+AU  - Barreira, Tiago V.
+AU  - Hastert, Mary
+AU  - Kracht, Chelsea L.
+AU  - Schuna, John M.
+AU  - Cai, Zhenghua
+AU  - Quan, Minghui
+AU  - Tudor-Locke, Catrine
+AU  - Whitt-Glover, Melicia C.
+AU  - Jacobs, David R.
+TI  - 2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities
+JO  - Journal of Sport and Health Science
+PY  - 2024
+VL  - 13
+IS  - 1
+DO  - 10.1016/j.jshs.2023.10.010
+UR  - http://dx.doi.org/10.1016/j.jshs.2023.10.010
+PB  - Elsevier BV
+SP  - 6
+EP  - 12
+ID  - herrmann2024
+ER  - 
+
+TY  - JOUR
+AU  - Bull, Fiona C
+AU  - Al-Ansari, Salih S
+AU  - Biddle, Stuart
+AU  - Borodulin, Katja
+AU  - Buman, Matthew P
+AU  - Cardon, Greet
+AU  - Carty, Catherine
+AU  - Chaput, Jean-Philippe
+AU  - Chastin, Sebastien
+AU  - Chou, Roger
+AU  - Dempsey, Paddy C
+AU  - DiPietro, Loretta
+AU  - Ekelund, Ulf
+AU  - Firth, Joseph
+AU  - Friedenreich, Christine M
+AU  - Garcia, Leandro
+AU  - Gichu, Muthoni
+AU  - Jago, Russell
+AU  - Katzmarzyk, Peter T
+AU  - Lambert, Estelle
+AU  - Leitzmann, Michael
+AU  - Milton, Karen
+AU  - Ortega, Francisco B
+AU  - Ranasinghe, Chathuranga
+AU  - Stamatakis, Emmanuel
+AU  - Tiedemann, Anne
+AU  - Troiano, Richard P
+AU  - van der Ploeg, Hidde P
+AU  - Wari, Vicky
+AU  - Willumsen, Juana F
+TI  - World Health Organization 2020 guidelines on physical activity and sedentary behaviour
+JO  - British Journal of Sports Medicine
+PY  - 2020
+VL  - 54
+IS  - 24
+DO  - 10.1136/bjsports-2020-102955
+UR  - http://dx.doi.org/10.1136/bjsports-2020-102955
+PB  - BMJ
+SP  - 1451
+EP  - 1462
+ID  - bull2020
+ER  - 
+
+TY  - RPRT
+AU  - National Heart, Lung, and Blood Institute
+TI  - Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report
+PY  - 1998
+UR  - https://www.ncbi.nlm.nih.gov/books/NBK2003/
+PB  - National Institutes of Health
+CY  - Bethesda, MD, USA
+ID  - nhlbi1998
+ER  - 
+
+TY  - CHAP
+AU  - Brooke, John
+TI  - SUS: A ‘quick and dirty’ usability scale
+T2  - Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and I. L. McClelland, Eds
+PY  - 1996
+PB  - Taylor & Francis
+CY  - London, U.K.
+SP  - 189
+EP  - 194
+ID  - brooke1996
+ER  - 
+
+TY  - JOUR
+AU  - Bangor, Aaron
+AU  - Kortum, Philip T.
+AU  - Miller, James T.
+TI  - An Empirical Evaluation of the System Usability Scale
+JO  - International Journal of Human–Computer Interaction
+PY  - 2008
+VL  - 24
+IS  - 6
+DO  - 10.1080/10447310802205776
+UR  - http://dx.doi.org/10.1080/10447310802205776
+PB  - Informa UK Limited
+SP  - 574
+EP  - 594
+ID  - bangor2008
+ER  - 
+
+TY  - JOUR
+AU  - AlGhannam, Bareeq A.
+AU  - Albustan, Sana A.
+AU  - Al-Hassan, Abeer A.
+AU  - Albustan, Lamees A.
+TI  - Towards a Standard Arabic System Usability Scale: Psychometric Evaluation using Communication Disorder App
+JO  - International Journal of Human–Computer Interaction
+PY  - 2018
+VL  - 34
+IS  - 9
+DO  - 10.1080/10447318.2017.1388099
+UR  - http://dx.doi.org/10.1080/10447318.2017.1388099
+PB  - Informa UK Limited
+SP  - 799
+EP  - 804
+ID  - alghannam2018
+ER  - 
+
+TY  - JOUR
+AU  - Lewis, James R.
+AU  - Sauro, Jeff
+TI  - Item benchmarks for the System Usability Scale
+JO  - Journal of Usability Studies
+PY  - 2018
+VL  - 13
+IS  - 3
+UR  - https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Lewis_May2018.pdf
+SP  - 158
+EP  - 167
+ID  - lewis2018
+ER  - 
+
+TY  - JOUR
 AU  - Chu, Chi D.
 AU  - McCulloch, Charles E.
 AU  - Banerjee, Tanushree
@@ -1533,36 +1694,6 @@ PB  - Elsevier BV
 SP  - 174
 EP  - 183
 ID  - chu2020
-ER  - 
-
-TY  - JOUR
-AU  - Mifflin, MD
-AU  - St Jeor, ST
-AU  - Hill, LA
-AU  - Scott, BJ
-AU  - Daugherty, SA
-AU  - Koh, YO
-TI  - A new predictive equation for resting energy expenditure in healthy individuals
-JO  - The American Journal of Clinical Nutrition
-PY  - 1990
-VL  - 51
-IS  - 2
-DO  - 10.1093/ajcn/51.2.241
-UR  - http://dx.doi.org/10.1093/ajcn/51.2.241
-PB  - Elsevier BV
-SP  - 241
-EP  - 247
-ID  - mifflin1990
-ER  - 
-
-TY  - RPRT
-AU  - National Heart, Lung, and Blood Institute
-TI  - Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report
-PY  - 1998
-UR  - https://www.ncbi.nlm.nih.gov/books/NBK2003/
-PB  - National Institutes of Health
-CY  - Bethesda, MD, USA
-ID  - nhlbi1998
 ER  - 
 
 TY  - JOUR

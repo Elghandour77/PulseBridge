@@ -283,24 +283,48 @@
   "n": 71,
   "text": "B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, and E. W. Steyerberg, “Calibration: the Achilles heel of predictive analytics,” BMC Medicine, vol. 17, no. 1, Art. no. 230, 2019, doi: 10.1186/s12916-019-1466-7."
  },
- "chu2020": {
-  "n": 72,
-  "text": "C. D. Chu et al., “CKD Awareness Among US Adults by Future Risk of Kidney Failure,” American Journal of Kidney Diseases, vol. 76, no. 2, pp. 174–183, 2020, doi: 10.1053/j.ajkd.2020.01.007."
- },
  "mifflin1990": {
-  "n": 73,
+  "n": 72,
   "text": "M. Mifflin, S. St Jeor, L. Hill, B. Scott, S. Daugherty, and Y. Koh, “A new predictive equation for resting energy expenditure in healthy individuals,” The American Journal of Clinical Nutrition, vol. 51, no. 2, pp. 241–247, 1990, doi: 10.1093/ajcn/51.2.241."
  },
- "nhlbi1998": {
+ "herrmann2024": {
+  "n": 73,
+  "text": "S. D. Herrmann et al., “2024 Adult Compendium of Physical Activities: A third update of the energy costs of human activities,” Journal of Sport and Health Science, vol. 13, no. 1, pp. 6–12, 2024, doi: 10.1016/j.jshs.2023.10.010."
+ },
+ "bull2020": {
   "n": 74,
+  "text": "F. C. Bull et al., “World Health Organization 2020 guidelines on physical activity and sedentary behaviour,” British Journal of Sports Medicine, vol. 54, no. 24, pp. 1451–1462, 2020, doi: 10.1136/bjsports-2020-102955."
+ },
+ "nhlbi1998": {
+  "n": 75,
   "text": "National Heart, Lung, and Blood Institute, “Clinical guidelines on the identification, evaluation, and treatment of overweight and obesity in adults: The evidence report,” National Institutes of Health, Bethesda, MD, USA, NIH Publication No. 98-4083, 1998. [Online]. Available: https://www.ncbi.nlm.nih.gov/books/NBK2003/"
  },
+ "brooke1996": {
+  "n": 76,
+  "text": "J. Brooke, “SUS: A ‘quick and dirty’ usability scale,” in Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and I. L. McClelland, Eds. London, U.K.: Taylor & Francis, 1996, pp. 189–194."
+ },
+ "bangor2008": {
+  "n": 77,
+  "text": "A. Bangor, P. T. Kortum, and J. T. Miller, “An Empirical Evaluation of the System Usability Scale,” International Journal of Human–Computer Interaction, vol. 24, no. 6, pp. 574–594, 2008, doi: 10.1080/10447310802205776."
+ },
+ "alghannam2018": {
+  "n": 78,
+  "text": "B. A. AlGhannam, S. A. Albustan, A. A. Al-Hassan, and L. A. Albustan, “Towards a Standard Arabic System Usability Scale: Psychometric Evaluation using Communication Disorder App,” International Journal of Human–Computer Interaction, vol. 34, no. 9, pp. 799–804, 2018, doi: 10.1080/10447318.2017.1388099."
+ },
+ "lewis2018": {
+  "n": 79,
+  "text": "J. R. Lewis and J. Sauro, “Item benchmarks for the System Usability Scale,” Journal of Usability Studies, vol. 13, no. 3, pp. 158–167, 2018. [Online]. Available: https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Lewis_May2018.pdf"
+ },
+ "chu2020": {
+  "n": 80,
+  "text": "C. D. Chu et al., “CKD Awareness Among US Adults by Future Risk of Kidney Failure,” American Journal of Kidney Diseases, vol. 76, no. 2, pp. 174–183, 2020, doi: 10.1053/j.ajkd.2020.01.007."
+ },
  "sterne2009": {
-  "n": 75,
+  "n": 81,
   "text": "J. A. C. Sterne et al., “Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls,” BMJ, vol. 338, p. b2393, 2009, doi: 10.1136/bmj.b2393."
  },
  "chikwetu2023": {
-  "n": 76,
+  "n": 82,
   "text": "L. Chikwetu, Y. Miao, M. K. Woldetensae, D. Bell, D. M. Goldenholz, and J. Dunn, “Does deidentification of data from wearable devices give us a false sense of security? A systematic review,” The Lancet Digital Health, vol. 5, no. 4, pp. e239–e247, 2023, doi: 10.1016/s2589-7500(22)00234-5."
  }
 }
