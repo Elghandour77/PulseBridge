@@ -408,21 +408,6 @@ EP  - 22
 ID  - christodoulou2019
 ER  - 
 
-TY  - CONF
-AU  - Grinsztajn, Leo
-AU  - Oyallon, Edouard
-AU  - Varoquaux, Gael
-TI  - Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?
-T2  - Advances in Neural Information Processing Systems 35
-PY  - 2022
-DO  - 10.52202/068431-0037
-UR  - http://dx.doi.org/10.52202/068431-0037
-PB  - Neural Information Processing Systems Foundation, Inc. (NeurIPS)
-SP  - 507
-EP  - 520
-ID  - grinsztajn2022
-ER  - 
-
 TY  - JOUR
 AU  - Shwartz-Ziv, Ravid
 AU  - Armon, Amitai
@@ -832,19 +817,6 @@ SP  - 52
 ID  - singh2020
 ER  - 
 
-TY  - CONF
-AU  - Lundberg, Scott M.
-AU  - Lee, Su-In
-TI  - A unified approach to interpreting model predictions
-T2  - Advances in Neural Information Processing Systems 30 (NIPS 2017)
-PY  - 2017
-VL  - 30
-UR  - https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html
-SP  - 4765
-EP  - 4774
-ID  - lundberg2017
-ER  - 
-
 TY  - JOUR
 AU  - Lundberg, Scott M.
 AU  - Erion, Gabriel
@@ -908,22 +880,6 @@ PY  - 2021
 UR  - https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf
 CY  - Online
 ID  - armbrust2021
-ER  - 
-
-TY  - CONF
-AU  - Buneman, Peter
-AU  - Khanna, Sanjeev
-AU  - Tan, Wang-Chiew
-TI  - Why and Where: A Characterization of Data Provenance
-T2  - Database Theory — ICDT 2001 (Lecture Notes in Computer Science, vol. 1973)
-PY  - 2001
-DO  - 10.1007/3-540-44503-x_20
-UR  - http://dx.doi.org/10.1007/3-540-44503-x_20
-PB  - Springer Berlin Heidelberg
-SN  - ['9783540414568', '9783540445036']
-SP  - 316
-EP  - 330
-ID  - buneman2001
 ER  - 
 
 TY  - JOUR
@@ -1055,6 +1011,21 @@ UR  - http://dx.doi.org/10.1371/journal.pcbi.1003285
 PB  - Public Library of Science (PLoS)
 SP  - e1003285
 ID  - sandve2013
+ER  - 
+
+TY  - JOUR
+AU  - Fayyad, Usama
+AU  - Piatetsky-Shapiro, Gregory
+AU  - Smyth, Padhraic
+TI  - From data mining to knowledge discovery in databases
+JO  - AI Magazine
+PY  - 1996
+VL  - 17
+IS  - 3
+DO  - 10.1609/aimag.v17i3.1230
+SP  - 37
+EP  - 54
+ID  - fayyad1996
 ER  - 
 
 TY  - RPRT

@@ -65,8 +65,20 @@ def numbers():
         "flag_found": f0(fl["found"]), "flag_cases": f0(fl["cases"]), "flag_normal": f0(fl["normal_tests"]),
         "flag_precision": f"{fl['precision']:.2f}",
         "app_auc_min": f"{min(m['roc_auc'] for m in APP_MODEL.values()):.3f}", "app_auc_max": f"{max(m['roc_auc'] for m in APP_MODEL.values()):.3f}",
-        **compute_numbers(), **sus_numbers(),
+        **compute_numbers(), **sus_numbers(), **best_numbers(),
     }
+
+
+def best_numbers():
+    d = pd.read_csv(TAB / "T_model_metrics.csv")
+    b = d.loc[d.groupby("target").roc_auc_mean.idxmax()].sort_values("roc_auc_mean", ascending=False)
+    top, low = b.iloc[0], b.iloc[-1]
+    return {"best_top": f"{top.roc_auc_mean:.3f}", "best_top_sd": f"{top.roc_auc_std:.3f}", "best_top_name": TNAME[top.target].lower(),
+            "best_top_model": MNAME[top.model], "best_low": f"{low.roc_auc_mean:.3f}", "best_low_name": TNAME[low.target].lower(),
+            "best_n_lr": WORD[int((b.model == "logistic").sum())], "best_n_70": WORD[int((b.roc_auc_mean >= 0.70).sum())]}
+
+
+WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 
 
 def sus_numbers():
@@ -229,6 +241,31 @@ def t_metrics():
     return h, r, [18, 47, 35]
 
 
+def t_journey():
+    """What happened to every source row on its way from Bronze to Silver (audit.vw_reconciliation), grouped by kind of data."""
+    v = q("SELECT * FROM audit.vw_reconciliation")
+    g = lambda m: v[m]
+    groups = [("People (DEMO_H)", v.bronze_table == "cdc_people", "Adults aged 20–79 kept (P2)"),
+              ("Check-up results (10 files, 15 measures; one row per value)", v.silver_table.str.startswith("silver.checkup"), "Blank = not tested (C1); out-of-range values would be rejected (C2); eGFR is then computed from creatinine (C4)"),
+              ("Diagnosed-condition answers (3 files)", v.bronze_table.str.endswith("question") | v.bronze_table.str.endswith("questions"), "Coded yes / no / unknown (P4–P6)"),
+              ("Wrist days (PhysioNet steps × CDC wear)", v.bronze_table == "physionet_daily_steps", "Joined on person and day (W1)"),
+              ("One-day dietary recall (DR1TOT_H)", v.bronze_table == "cdc_food_day", "Unreliable or missing recalls not loaded (F1)"),
+              ("Linked mortality file", v.bronze_table == "nchs_deaths", "Linked adults only (O1); no exam date rejected (O2)"),
+              ("Fitbit days and nights", v.bronze_table.str.startswith("fitbit"), "Days in both exports kept once (W4, W5)"),
+              ("Guideline levels", v.bronze_table == "guidelines", "Stored as data, one row per level")]
+    h = ["Data", "Bronze rows", "Silver rows", "Not applicable", "Out of study", "Dupl.", "Rejected", "What happened"]
+    r = []
+    for name, m, what in groups:
+        x = v[m][["bronze_rows", "silver_rows", "not_applicable", "out_of_study", "duplicates", "rejected", "balance"]].sum()
+        assert x.balance == 0, name
+        r.append([name] + [f"{int(x[k]):,}" for k in ["bronze_rows", "silver_rows", "not_applicable", "out_of_study", "duplicates", "rejected"]] + [what])
+    w = q("""SELECT COUNT(DISTINCT person_id) AS people, COUNT(*) AS days, SUM(CAST(full_day AS int)) AS full_days FROM silver.watch_day WHERE person_id LIKE 'NHANES%'""").iloc[0]
+    fx = len(q("SELECT person_id FROM gold.vw_ml_features"))
+    r.append(["Modelling population", "", "", "", "", "", "", f"{int(w.days):,} wear days of {int(w.people):,} adults; {int(w.full_days):,} complete days (W2); "
+              f"{fx:,} adults with ≥ 3 complete days (A1)"])
+    return h, r, [22, 9, 9, 9, 9, 6, 8, 28]
+
+
 def t_dataset():
     fx = q("SELECT * FROM gold.vw_ml_features")
     days = q("""SELECT AVG(CAST(s.full_days AS float)) m, MIN(s.full_days) lo, MAX(s.full_days) hi
@@ -382,19 +419,21 @@ def t_death():
 def t_compare():
     x = VIS
     dia = f"{x.loc['sugar in the diabetes range', '3 + watch']:.3f}"
-    h = ["Study", "Signal", "Outcome", "Their AUC", "Ours"]
-    r = [[c("yu2010"), "Anthropometrics, history", "Diabetes", "0.835", dia],
-         [c("avram2020"), "PPG + demographics, BMI", "Diabetes", "0.830", dia],
-         [c("ballinger2018"), "Heart rate (LSTM)", "Diabetes", "0.845", dia],
-         [c("ballinger2018"), "Heart rate (LSTM)", "High cholesterol", "0.744", f"{x.loc['high cholesterol', '3 + watch']:.3f}"],
-         [c("ballinger2018"), "Heart rate (LSTM)", "High BP (ours: stage 2)", "0.809", f"{x.loc['blood pressure stage 2', '3 + watch']:.3f}"],
-         [c("smirnova2020"), "Hip accelerometer, 50–85 y", "Mortality", "0.771", f"{x.loc['died by 2019', '3 + watch']:.3f}"]]
-    return h, r, [13, 33, 26, 14, 14]
+    h = ["Study", "Data and model", "Glucose input", "Outcome", "Their AUC", "Ours"]
+    r = [[c("hasan2020"), "Pima, weighted ensemble", "Yes", "Diabetes", "0.950", dia],
+         [c("salem2022"), "Pima, tuned fuzzy KNN", "Yes", "Diabetes", "0.941", dia],
+         [c("yu2010"), "NHANES 1999–2004, SVM; body, family history, hypertension", "No", "Diabetes", "0.835", dia],
+         [c("avram2020"), "Smartphone PPG + demographics, BMI; DNN", "No", "Diabetes", "0.830", dia],
+         [c("ballinger2018"), "Wearable heart rate; LSTM", "No", "Diabetes", "0.845", dia],
+         [c("ballinger2018"), "Wearable heart rate; LSTM", "No", "High cholesterol", "0.744", f"{x.loc['high cholesterol', '3 + watch']:.3f}"],
+         [c("ballinger2018"), "Wearable heart rate; LSTM", "No", "High BP (ours: stage 2)", "0.809", f"{x.loc['blood pressure stage 2', '3 + watch']:.3f}"],
+         [c("smirnova2020"), "NHANES 2003–2006, 50–85 y, hip accelerometer; LR", "No", "Mortality", "0.771", f"{x.loc['died by 2019', '3 + watch']:.3f}"]]
+    return h, r, [9, 37, 9, 21, 12, 12]
 
 
 TABLES = {k[2:]: v for k, v in globals().items() if k.startswith("t_")}
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
-WIDE = {"related", "models", "preprocessing", "system", "histograms", "boxplots"}   # span both columns
+WIDE = {"related", "models", "preprocessing", "system", "histograms", "boxplots", "journey"}   # span both columns
 UNNUMBERED = {"Declarations", "Acknowledgment", "References"}
 
 

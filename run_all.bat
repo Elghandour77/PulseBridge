@@ -64,10 +64,11 @@ set "LAST=%OUT%\11_dictionary.txt"
 call :sql %DB% 2_sql\40_dictionary.sql "%LAST%" || goto :fail
 call :backup Gold "%OUT%\22_backup_gold.txt" || goto :fail
 
-echo [7/8] Reports (English and Arabic): Bronze, Silver, Gold, lineage, data journey
+echo [7/8] Reports (English and Arabic): Bronze, Silver, Gold, lineage, data journey; Gold data dictionary
 set "LAST=%OUT%\12_reports.txt"
 "%PY%" -X utf8 3_reports\reports.py --server "%SERVER%" > "%LAST%" 2>&1 || goto :fail
 type "%LAST%"
+"%PY%" -X utf8 -W ignore 4_deliver\gold_dictionary.py >> "%LAST%" 2>&1 || goto :fail
 
 echo [8/8] Machine learning: feature view, EDA and models notebooks (results saved in the ml schema)
 set "LAST=%OUT%\13_ml.txt"

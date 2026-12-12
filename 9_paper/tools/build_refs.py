@@ -103,6 +103,11 @@ MANUAL = {
                   "author": [{"literal": "National Heart, Lung, and Blood Institute"}], "number": "NIH Publication No. 98-4083",
                   "publisher": "National Institutes of Health", "publisher-place": "Bethesda, MD, USA",
                   "issued": {"date-parts": [[1998]]}, "URL": "https://www.ncbi.nlm.nih.gov/books/NBK2003/"},
+    # DOI checked (doi.org -> aaai.org/ojs/index.php/aimagazine/article/view/1230); the registrar serves no CSL metadata
+    "fayyad1996": {"type": "article-journal", "title": "From data mining to knowledge discovery in databases",
+                   "author": [{"family": "Fayyad", "given": "Usama"}, {"family": "Piatetsky-Shapiro", "given": "Gregory"}, {"family": "Smyth", "given": "Padhraic"}],
+                   "container-title": "AI Magazine", "volume": "17", "issue": "3", "page": "37-54", "issued": {"date-parts": [[1996]]},
+                   "DOI": "10.1609/aimag.v17i3.1230"},
     "brooke1996": {"type": "chapter", "title": "SUS: A ‘quick and dirty’ usability scale",
                    "author": [{"family": "Brooke", "given": "John"}],
                    "container-title": "Usability Evaluation in Industry, P. W. Jordan, B. Thomas, B. A. Weerdmeester, and I. L. McClelland, Eds",

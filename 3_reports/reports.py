@@ -302,16 +302,15 @@ SUMMARY_COLS = {"weight": "weight_kg", "height": "height_cm", "bmi": "bmi, bmi_l
                 "egfr": "egfr, egfr_level", "urine_acr": "urine_acr, urine_acr_level", "hemoglobin": "hemoglobin, hemoglobin_level"}
 
 
-def lineage(db):
-    files = db.rows("""SELECT f.load_order, f.source_id AS source, m.original_file, f.landing_file, f.bronze_table, f.cdc_file
+def landing_files(db):
+    return db.rows("""SELECT f.load_order, f.source_id AS source, m.original_file, f.landing_file, f.bronze_table, f.cdc_file
                        FROM meta.landing_file f JOIN audit.extract_manifest m ON m.landing_file = f.landing_file ORDER BY f.load_order""")
+
+
+def column_lineage(db, files=None):
+    """Where every column of gold.person_summary comes from: (gold columns, rules, Silver, Bronze, original file). Also used by 4_deliver/gold_dictionary.py."""
+    files = files or landing_files(db)
     measures = db.rows("SELECT measure, measured_by, comes_from FROM meta.measure WHERE in_checkup = 1 ORDER BY measure")
-    flow = []
-    for r in files:
-        b = r["bronze_table"].split(".", 1)[1]
-        s = "silver.checkup" if b not in SILVER_OF else SILVER_OF[b]
-        flow.append({"source": r["source"], "original_file": r["original_file"].split(";")[0] + (" (+1)" if ";" in r["original_file"] else ""),
-                     "landing_file": r["landing_file"], "bronze_table": r["bronze_table"], "silver_table": s, "gold_table": GOLD_OF.get(s, "")})
     cdc_of = {r["bronze_table"].split(".", 1)[1]: r["cdc_file"] for r in files}
     cols = [("person_id, dataset", "P1", "silver.person.person_id", "cdc_people.SEQN, fitbit_daily_steps.Id", "DEMO_H, Fitbit zip"),
             ("age, age_group", "P2", "silver.person.age", "cdc_people.RIDAGEYR", "DEMO_H"),
@@ -336,6 +335,19 @@ def lineage(db):
              ("kcal_need", "E1", "weight, height, age, sex, avg_steps", "", ""),
              ("kcal_target", "E2", "kcal_need, bmi", "", ""),
              ("died, years_followed", "O1, O2", "silver.outcome", "nchs_deaths.ELIGSTAT, MORTSTAT, PERMTH_EXM", "NHANES_2013_2014_MORT_2019_PUBLIC.dat")]
+    return cols
+
+
+def lineage(db):
+    files = landing_files(db)
+    cols = column_lineage(db, files)
+    cdc_of = {r["bronze_table"].split(".", 1)[1]: r["cdc_file"] for r in files}
+    flow = []
+    for r in files:
+        b = r["bronze_table"].split(".", 1)[1]
+        s = "silver.checkup" if b not in SILVER_OF else SILVER_OF[b]
+        flow.append({"source": r["source"], "original_file": r["original_file"].split(";")[0] + (" (+1)" if ";" in r["original_file"] else ""),
+                     "landing_file": r["landing_file"], "bronze_table": r["bronze_table"], "silver_table": s, "gold_table": GOLD_OF.get(s, "")})
     col_rows = [dict(zip(["gold_column", "rules", "from_silver", "from_bronze", "original_file"], c)) for c in cols]
     return [H("flow", L("From every file to Gold", "من كل ملف لحد Gold"),
               L("Each original file becomes one CSV, one Bronze table, then lands in a Silver table and a Gold table. Nothing reaches Gold any other way.",

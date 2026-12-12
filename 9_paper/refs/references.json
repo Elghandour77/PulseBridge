@@ -1068,39 +1068,6 @@
   "citation-key": "christodoulou2019"
  },
  {
-  "type": "paper-conference",
-  "title": "Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?",
-  "author": [
-   {
-    "family": "Grinsztajn",
-    "given": "Leo"
-   },
-   {
-    "family": "Oyallon",
-    "given": "Edouard"
-   },
-   {
-    "family": "Varoquaux",
-    "given": "Gael"
-   }
-  ],
-  "container-title": "Advances in Neural Information Processing Systems 35",
-  "page": "507-520",
-  "issued": {
-   "date-parts": [
-    [
-     2022
-    ]
-   ]
-  },
-  "DOI": "10.52202/068431-0037",
-  "URL": "http://dx.doi.org/10.52202/068431-0037",
-  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
-  "event": "Advances in Neural Information Processing Systems 35",
-  "id": "grinsztajn2022",
-  "citation-key": "grinsztajn2022"
- },
- {
   "type": "article-journal",
   "title": "Tabular data: Deep learning is not all you need",
   "author": [
@@ -2153,34 +2120,6 @@
   "citation-key": "singh2020"
  },
  {
-  "type": "paper-conference",
-  "title": "A unified approach to interpreting model predictions",
-  "author": [
-   {
-    "family": "Lundberg",
-    "given": "Scott M."
-   },
-   {
-    "family": "Lee",
-    "given": "Su-In"
-   }
-  ],
-  "container-title": "Advances in Neural Information Processing Systems 30 (NIPS 2017)",
-  "container-title-short": "Proc. Adv. Neural Inf. Process. Syst.",
-  "volume": "30",
-  "page": "4765-4774",
-  "issued": {
-   "date-parts": [
-    [
-     2017
-    ]
-   ]
-  },
-  "URL": "https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html",
-  "id": "lundberg2017",
-  "citation-key": "lundberg2017"
- },
- {
   "type": "article-journal",
   "title": "From local explanations to global understanding with explainable AI for trees",
   "author": [
@@ -2342,42 +2281,6 @@
   "URL": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf",
   "id": "armbrust2021",
   "citation-key": "armbrust2021"
- },
- {
-  "type": "paper-conference",
-  "title": "Why and Where: A Characterization of Data Provenance",
-  "author": [
-   {
-    "family": "Buneman",
-    "given": "Peter"
-   },
-   {
-    "family": "Khanna",
-    "given": "Sanjeev"
-   },
-   {
-    "family": "Tan",
-    "given": "Wang-Chiew"
-   }
-  ],
-  "container-title": "Database Theory — ICDT 2001 (Lecture Notes in Computer Science, vol. 1973)",
-  "page": "316-330",
-  "issued": {
-   "date-parts": [
-    [
-     2001
-    ]
-   ]
-  },
-  "DOI": "10.1007/3-540-44503-x_20",
-  "URL": "http://dx.doi.org/10.1007/3-540-44503-x_20",
-  "publisher": "Springer Berlin Heidelberg",
-  "ISBN": [
-   "9783540414568",
-   "9783540445036"
-  ],
-  "id": "buneman2001",
-  "citation-key": "buneman2001"
  },
  {
   "type": "article-journal",
@@ -2802,6 +2705,38 @@
   "publisher": "Public Library of Science (PLoS)",
   "id": "sandve2013",
   "citation-key": "sandve2013"
+ },
+ {
+  "type": "article-journal",
+  "title": "From data mining to knowledge discovery in databases",
+  "author": [
+   {
+    "family": "Fayyad",
+    "given": "Usama"
+   },
+   {
+    "family": "Piatetsky-Shapiro",
+    "given": "Gregory"
+   },
+   {
+    "family": "Smyth",
+    "given": "Padhraic"
+   }
+  ],
+  "container-title": "AI Magazine",
+  "volume": "17",
+  "issue": "3",
+  "page": "37-54",
+  "issued": {
+   "date-parts": [
+    [
+     1996
+    ]
+   ]
+  },
+  "DOI": "10.1609/aimag.v17i3.1230",
+  "id": "fayyad1996",
+  "citation-key": "fayyad1996"
  },
  {
   "type": "report",
